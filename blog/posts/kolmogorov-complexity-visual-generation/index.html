@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective | Xi'Log</title>
-  <meta name="description" content="A formal Kolmogorov complexity comparison between programmatic code-to-visual rendering and neural generative models, establishing why hierarchical neuro-symbolic architectures are the future of image and video world models." />
+  <meta name="description" content="A Kolmogorov complexity comparison between programmatic code-to-visual rendering and neural generative models, examining their trade-offs and the motivation for hierarchical neuro-symbolic visual world models." />
   <link rel="stylesheet" href="../../assets/katex/katex.min.css" />
   <link rel="stylesheet" href="../../css/blog.css?v=20261220" />
 </head>
 <body
   data-title-en="Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective | Xi'Log"
-  data-title-zh="程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的形式化分析 | Xi'Log"
+  data-title-zh="程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的分析 | Xi'Log"
 >
   <header class="site-nav-header">
     <nav class="nav-inner" aria-label="Blog navigation">
@@ -86,7 +86,7 @@
     <article data-lang="en">
       <header class="post-header">
         <h1 class="post-title">Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective</h1>
-        <p class="post-subtitle">Formal Bounds, Information Bottlenecks, and the Case for Hybrid Neuro-Symbolic Visual Generation</p>
+        <p class="post-subtitle">Complexity Bounds, Information Bottlenecks, and Hybrid Neuro-Symbolic Visual Generation</p>
         <div class="post-meta-bar">
           <div class="post-meta">
             <span>Date: December 20, 2026</span>
@@ -107,24 +107,24 @@
           <summary>Table of Contents</summary>
           <div class="toc-inner">
             <ul>
-              <li><a href="#en-sec-1">1. Two Paradigms of Visual Content Generation</a></li>
+              <li><a href="#en-sec-1">1. Two Approaches to Visual Generation</a></li>
               <li><a href="#en-sec-2">2. Algorithmic Information Theory &amp; Kolmogorov Complexity</a></li>
               <li>
-                <a href="#en-sec-3">3. Formal Complexity Analysis of Both Paradigms</a>
+                <a href="#en-sec-3">3. Complexity Analysis of the Two Approaches</a>
                 <ul>
-                  <li><a href="#en-sec-3-1">3.1 Pathway 1: Generative Neural Synthesis</a></li>
+                  <li><a href="#en-sec-3-1">3.1 Pathway 1: Neural Visual Synthesis</a></li>
                   <li><a href="#en-sec-3-2">3.2 Pathway 2: Code-to-Visual &amp; Agent-Driven Synthesis</a></li>
                 </ul>
               </li>
               <li>
-                <a href="#en-sec-4">4. Formal Comparison: Organic Ceiling vs. Structured Lower Bound</a>
+                <a href="#en-sec-4">4. Comparison: Organic Budget Ceiling vs. Structured Lower Bound</a>
                 <ul>
-                  <li><a href="#en-sec-4-1">4.1 Breaking the Bounded-Budget Complexity Ceiling in the Organic World</a></li>
+                  <li><a href="#en-sec-4-1">4.1 Exceeding the Action-Budget Ceiling in the Organic World</a></li>
                   <li><a href="#en-sec-4-2">4.2 Approaching the Kolmogorov Lower Bound in the Structured World</a></li>
                   <li><a href="#en-sec-4-3">4.3 Trade-Offs and Learning-Theoretic Caveats</a></li>
                 </ul>
               </li>
-              <li><a href="#en-sec-5">5. Toward Hierarchical Neuro-Symbolic Visual World Models</a></li>
+              <li><a href="#en-sec-5">5. Hierarchical Neuro-Symbolic Visual World Models</a></li>
               <li><a href="#en-sec-6">6. Citation &amp; References</a></li>
             </ul>
           </div>
@@ -133,14 +133,14 @@
 
       <div class="post-content">
         <p>
-          Modern image and video generation is rapidly splitting into two remarkably different paradigms.
-          On one side stand <strong>end-to-end generative neural models</strong>—latent diffusion, flow matching, and GANs—that map text prompts and stochastic noise directly into photorealistic pixel arrays or video tensors.
-          On the other side stand <strong>programmatic, code-to-visual pipelines</strong>, where a human designer or a frontier multimodal LLM agent translates high-level intent into executable code, vector markup, 3D scene scripts, or structured editing macros executed by a deterministic renderer.
+          Current image and video generation mostly follows two different approaches.
+          One is <strong>end-to-end neural generation</strong>—latent diffusion, flow matching, and GANs—which maps text prompts and random noise directly to pixel arrays or video tensors.
+          The other is <strong>programmatic (code-to-visual) generation</strong>, where a human designer or a multimodal LLM agent turns a request into executable code, vector markup, 3D scene scripts, or editing commands run by a deterministic renderer.
         </p>
         <p>
-          Debates between these two camps often remain anecdotal: neural generators excel at photorealism yet struggle with exact geometry, counting, and editing; code-driven pipelines yield crisp, editable graphics yet look stubbornly synthetic on natural scenes.
-          In this post, we formulate both paradigms through the lens of <strong>Kolmogorov complexity</strong> ($K_U$).
-          Doing so reveals that their strengths and failure modes are not engineering accidents—they are consequences of a precise mathematical duality that points directly toward <strong>hierarchical neuro-symbolic visual generation</strong> as the inevitable convergence for future image and video world models.
+          Comparisons between these two approaches are often informal: neural models produce realistic imagery but struggle with exact geometry, counting, and local editing; code-based pipelines produce clean, editable graphics but tend to look synthetic on natural scenes.
+          In this post, we analyze both approaches using <strong>Kolmogorov complexity</strong> ($K_U$).
+          Looking at their complexity bounds shows that these trade-offs come from basic properties of how each system encodes information, and helps explain why <strong>hierarchical neuro-symbolic designs</strong> are a practical direction for image and video world models.
         </p>
 
         <div class="table-wrap">
@@ -162,7 +162,7 @@
               </tr>
               <tr>
                 <td>$p,\, x$</td>
-                <td>Natural language prompt $p$ and generated visual artifact (image or video) $x \in \mathcal{I}_R$.</td>
+                <td>Natural language prompt $p$ and generated image or video $x \in \mathcal{I}_R$.</td>
               </tr>
               <tr>
                 <td>$R$</td>
@@ -174,7 +174,7 @@
               </tr>
               <tr>
                 <td>$A,\, S_{\text{core}}$</td>
-                <td>Intelligent agent $A$ (human or LLM) and minimal formal graphics/physics rendering kernel $S_{\text{core}}$.</td>
+                <td>Agent $A$ (human or LLM) and minimal graphics/physics rendering kernel $S_{\text{core}}$.</td>
               </tr>
               <tr>
                 <td>$a,\, a^*,\, B$</td>
@@ -188,22 +188,22 @@
           </table>
         </div>
 
-        <h2 id="en-sec-1">1. Two Paradigms of Visual Content Generation <a class="heading-anchor" href="#en-sec-1">#</a></h2>
+        <h2 id="en-sec-1">1. Two Approaches to Visual Generation <a class="heading-anchor" href="#en-sec-1">#</a></h2>
         <p>
-          Given a natural language specification $p$, let $\mathcal{V}_R(p) \subseteq \mathcal{I}_R$ denote the set of valid images or videos at resolution $R$ that faithfully satisfy $p$. Contemporary visual synthesis attacks the problem of producing $x \in \mathcal{V}_R(p)$ via two structurally distinct pathways:
+          Given a natural language specification $p$, let $\mathcal{V}_R(p) \subseteq \mathcal{I}_R$ denote the set of valid images or videos at resolution $R$ that satisfy $p$. Most current methods aim to produce some $x \in \mathcal{V}_R(p)$ via one of two pathways:
         </p>
         <ul>
           <li>
-            <strong>Pathway 1 — Generative Neural Synthesis ($\text{Prompt} \xrightarrow{M,\, z} \text{Pixels}$):</strong>
-            A monolithic neural network $M$ (e.g., Diffusion, Flow Matching, or GAN), trained on billions of real-world images or video clips, maps $p$ and a stochastic latent variable $z$ directly into a visual output $x_1 = M(p, z)$ in a bounded number of forward steps ($O(1)$ inference passes). Semantic knowledge, material textures, and implicit rendering physics are distributed across billions of learned weights.
+            <strong>Pathway 1 — Neural Visual Synthesis ($\text{Prompt} \xrightarrow{M,\, z} \text{Pixels}$):</strong>
+            A neural network $M$ (e.g., Diffusion, Flow Matching, or GAN), trained on large-scale image or video datasets, maps $p$ and a stochastic latent variable $z$ directly into a visual output $x_1 = M(p, z)$ in a fixed number of forward steps ($O(1)$ inference passes). Semantic knowledge, material textures, and lighting regularities are stored implicitly across the learned weights.
           </li>
           <li>
             <strong>Pathway 2 — Code-to-Visual &amp; Agent-Driven Synthesis ($\text{Prompt} \xrightarrow{A} \text{Code/Actions} \xrightarrow{S} \text{Pixels}$):</strong>
-            An intelligent agent $A$—either a human artist/engineer or a frontier LLM agent—iteratively invokes traditional rendering or editing software $S$ (e.g., Blender, Three.js, Manim, SVG/HTML, CAD, or Photoshop) to produce an explicit symbolic program or project state $a$. A deterministic graphics or physics engine then renders $a$ (optionally using external assets $E$ and a renderer seed $r_S$) into $x_2 = S(a, E, r_S)$.
+            An agent $A$—either a human artist/engineer or an LLM agent—iteratively uses rendering or editing software $S$ (e.g., Blender, Three.js, Manim, SVG/HTML, CAD, or Photoshop) to produce an explicit script or project file $a$. A deterministic graphics or physics engine then renders $a$ (optionally using external assets $E$ and a renderer seed $r_S$) into $x_2 = S(a, E, r_S)$.
           </li>
         </ul>
         <p>
-          To compare these two pathways rigorously—without conflating visual plausibility, representation compactness, and compute cost—we need a machine-independent language for measuring how much information a single visual artifact contains and where that information originates.
+          To compare these two pathways without mixing up visual realism, representation compactness, and compute cost, we need a machine-independent way to measure how much information a single image or video contains and where that information comes from.
         </p>
 
         <h2 id="en-sec-2">2. Algorithmic Information Theory &amp; Kolmogorov Complexity <a class="heading-anchor" href="#en-sec-2">#</a></h2>
@@ -223,36 +223,36 @@
         </div>
 
         <p>
-          A simple illustration sharpens intuition: a $20{,}000$-bit alternating string <code>0101...01</code> has tiny complexity ($K_U \approx \log_2 n + O(1)$), whereas a truly random coin-flip string is <em>incompressible</em> ($K_U(x) \ge |x|$). Crucially, the first million digits of $\pi$ <em>look</em> statistically random yet possess tiny $K_U$ because a short algorithm generates them exactly. Four foundational properties govern our entire analysis:
+          A few simple examples help build intuition: a $20{,}000$-bit alternating string <code>0101...01</code> has low complexity ($K_U \approx \log_2 n + O(1)$), whereas a truly random coin-flip string is <em>incompressible</em> ($K_U(x) \ge |x|$). By contrast, the first million digits of $\pi$ look statistically random yet have small $K_U$ because a short algorithm generates them exactly. Four basic properties are used throughout the rest of this post:
         </p>
         <ol>
           <li>
             <strong>Invariance Theorem — and the Finite-Object Trap:</strong>
-            For any two universal machines $U$ and $V$, $|K_U(x) - K_V(x)| \le c_{U,V}$, where $c_{U,V}$ is the length of a simulator for $V$ written in $U$. Asymptotically as $|x| \to \infty$, this constant vanishes. For a <em>finite</em> $3\text{ MB}$ image, however, baking a $10\text{ GB}$ diffusion model $M$ into the reference machine $V$ hides $K_U(M)$ inside $c_{U,V}$—effectively cheating with the measuring ruler. We must therefore strictly separate unconditional $K_U(x)$ (under a minimal reference machine $U$) from conditional $K_U(x \mid M)$.
+            For any two universal machines $U$ and $V$, $|K_U(x) - K_V(x)| \le c_{U,V}$, where $c_{U,V}$ is the length of a simulator for $V$ written in $U$. Asymptotically as $|x| \to \infty$, this constant is negligible. For a <em>finite</em> $3\text{ MB}$ image, however, baking a $10\text{ GB}$ diffusion model $M$ into the reference machine $V$ hides $K_U(M)$ inside $c_{U,V}$—effectively burying the model's complexity in the reference machine. We therefore need to distinguish between unconditional $K_U(x)$ (under a minimal reference machine $U$) and conditional $K_U(x \mid M)$.
           </li>
           <li>
             <strong>Uncomputability &amp; Upper Semi-Computability:</strong>
-            No algorithm can compute $K_U(x)$ exactly for arbitrary $x$ (reducible to the Halting Problem). However, $K_U(x)$ is <em>upper semi-computable</em>: every valid lossless program outputting $x$ establishes a concrete upper bound $|P| = |\text{Decoder}| + |\text{Encoded Data}| \ge K_U(x)$. Taking the minimum over candidate programs yields a monotonically tighter sequence $u_1 \ge u_2 \ge \dots \ge K_U(x)$—yet we can never prove we have reached the exact floor.
+            No algorithm can compute $K_U(x)$ exactly for arbitrary $x$ (reducible to the Halting Problem). However, $K_U(x)$ is <em>upper semi-computable</em>: every valid lossless program outputting $x$ gives an upper bound $|P| = |\text{Decoder}| + |\text{Encoded Data}| \ge K_U(x)$. Taking the minimum over candidate programs yields a monotonically tighter sequence $u_1 \ge u_2 \ge \dots \ge K_U(x)$, though we cannot in general prove we have reached the exact minimum.
           </li>
           <li>
             <strong>Algorithmic Data Processing Inequality (Information Non-Increase):</strong>
             For any computable deterministic function $f$,
             $$K_U(f(p)) \le K_U(p) + K_U(f) + c.$$
-            Algorithmic information cannot appear out of thin air: whenever $K_U(x) \gg K_U(p)$, the excess bits must enter through a complex mapping $K_U(f)$ or an external stochastic input.
+            Algorithmic information cannot be created from nothing: whenever $K_U(x) \gg K_U(p)$, the extra bits must come from a complex mapping $K_U(f)$ or an external random input.
           </li>
           <li>
             <strong>Bennett's Logical Depth:</strong>
-            $K_U(x)$ measures <em>program length</em>, not <em>compute time</em>. Bennett's <strong>logical depth</strong> measures the runtime required by a near-shortest program to produce $x$, cleanly distinguishing <em>organized physical complexity</em> (short program + heavy computation, such as path tracing or fluid simulation) from <em>pure randomness</em> (long program + trivial printout).
+            $K_U(x)$ measures <em>program length</em>, not <em>compute time</em>. Bennett's <strong>logical depth</strong> measures the runtime required by a near-shortest program to produce $x$, distinguishing <em>organized physical complexity</em> (short program + heavy computation, such as path tracing or fluid simulation) from <em>pure randomness</em> (long program + trivial printout).
           </li>
         </ol>
 
-        <h2 id="en-sec-3">3. Formal Complexity Analysis of Both Paradigms <a class="heading-anchor" href="#en-sec-3">#</a></h2>
+        <h2 id="en-sec-3">3. Complexity Analysis of the Two Approaches <a class="heading-anchor" href="#en-sec-3">#</a></h2>
         <p>
-          Comparing the formal computation graphs of Pathway 1 and Pathway 2 immediately exposes why their complexity decompositions behave so differently.
+          Comparing the computation graphs of Pathway 1 and Pathway 2 makes it clear why their complexity decompositions behave differently.
         </p>
 
         <figure class="blog-figure">
-          <svg viewBox="0 0 740 310" role="img" aria-label="Computation graphs comparing monolithic neural synthesis and decoupled agent-plus-renderer synthesis">
+          <svg viewBox="0 0 740 310" role="img" aria-label="Computation graphs comparing end-to-end neural synthesis and agent-plus-renderer synthesis">
             <defs>
               <marker id="arrow-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-stroke-strong)" />
@@ -263,8 +263,8 @@
             </defs>
 
             <!-- Pathway 1 Row -->
-            <text x="16" y="24" font-size="12.5" font-weight="700" fill="var(--svg-text)">Pathway 1: Monolithic Generative Neural Synthesis</text>
-            <text x="415" y="24" font-size="11" fill="var(--svg-muted)">World knowledge &amp; rendering entangled in M</text>
+            <text x="16" y="24" font-size="12.5" font-weight="700" fill="var(--svg-text)">Pathway 1: End-to-End Neural Synthesis</text>
+            <text x="415" y="24" font-size="11" fill="var(--svg-muted)">Priors and rendering coupled in M</text>
 
             <rect x="16" y="42" width="110" height="44" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.4" />
             <text x="71" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">Prompt p</text>
@@ -278,7 +278,7 @@
             <line x1="126" y1="116" x2="200" y2="98" stroke="var(--svg-stroke-strong)" stroke-width="1.5" marker-end="url(#arrow-en)" />
 
             <rect x="206" y="48" width="275" height="84" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-warm)" stroke-width="1.6" />
-            <text x="343" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Monolithic Weights M</text>
+            <text x="343" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Model Weights M</text>
             <text x="343" y="93" text-anchor="middle" font-size="11" fill="var(--svg-warm)">K_U(M) ~ 10¹⁰–10¹¹ bits (GBs)</text>
             <text x="343" y="114" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">No narrow bottleneck · Direct parallel synthesis</text>
 
@@ -294,8 +294,8 @@
             <line x1="16" y1="156" x2="724" y2="156" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="5 5" />
 
             <!-- Pathway 2 Row -->
-            <text x="16" y="179" font-size="12.5" font-weight="700" fill="var(--svg-text)">Pathway 2: Decoupled Agent + Formal Renderer</text>
-            <text x="415" y="179" font-size="11" fill="var(--svg-accent)">Agent A discarded after compiling a*</text>
+            <text x="16" y="179" font-size="12.5" font-weight="700" fill="var(--svg-text)">Pathway 2: Agent + Deterministic Renderer</text>
+            <text x="415" y="179" font-size="11" fill="var(--svg-accent)">Agent A not needed after writing a*</text>
 
             <!-- Search Zone Dashed Box -->
             <rect x="12" y="192" width="276" height="106" rx="8" fill="none" stroke="var(--svg-muted)" stroke-width="1.2" stroke-dasharray="4 4" />
@@ -309,7 +309,7 @@
 
             <rect x="138" y="204" width="138" height="66" rx="7" fill="var(--svg-box-alt)" stroke="var(--svg-stroke-strong)" stroke-width="1.4" />
             <text x="207" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Agent A</text>
-            <text x="207" y="244" text-anchor="middle" font-size="10" fill="var(--svg-muted)">LLM or Human Brain</text>
+            <text x="207" y="244" text-anchor="middle" font-size="10" fill="var(--svg-muted)">LLM or Human</text>
             <text x="207" y="259" text-anchor="middle" font-size="10" fill="var(--svg-warm)">K_U(A) ≫ K_U(M)</text>
 
             <!-- Action Bottleneck -->
@@ -333,35 +333,35 @@
             <text x="667" y="260" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">if E = ∅</text>
           </svg>
           <figcaption>
-            <strong>Figure 1.</strong> Formal computation graphs of the two visual synthesis paradigms. Pathway 1 entangles empirical world priors and pixel rendering inside a monolithic parameter block $M$. Pathway 2 decouples massive cognitive search ($A$) from a compact formal rendering kernel ($S_{\text{core}}$) via an explicit programmatic bottleneck $a^*$.
+            <strong>Figure 1.</strong> Computation graphs of the two visual generation pathways. Pathway 1 couples learned visual priors and pixel rendering inside a single parameter block $M$. Pathway 2 separates the search process ($A$) from a compact rendering kernel ($S_{\text{core}}$) via an explicit program or project file $a^*$.
           </figcaption>
         </figure>
 
-        <h3 id="en-sec-3-1">3.1 Pathway 1: Generative Neural Synthesis <a class="heading-anchor" href="#en-sec-3-1">#</a></h3>
+        <h3 id="en-sec-3-1">3.1 Pathway 1: Neural Visual Synthesis <a class="heading-anchor" href="#en-sec-3-1">#</a></h3>
         <p>
-          In Pathway 1, $x_1 = M(p, z)$ admits two fundamentally different valid programs on $U$: (i) packing the model weights $M$, prompt $p$, and noise/seed $z$ to run inference, or (ii) discarding the generative lineage completely and pairing a standard lossless image/video decoder (e.g., PNG, JPEG-XL, FFV1) with the compressed bitstring $\text{Compress}(x_1)$. Because $K_U(x_1)$ is bounded by the shortest valid program among <em>all</em> programs outputting $x_1$, we obtain the two-branch upper bound:
+          In Pathway 1, $x_1 = M(p, z)$ admits two different valid programs on $U$: (i) packing the model weights $M$, prompt $p$, and noise/seed $z$ to run inference, or (ii) ignoring how $x_1$ was generated and pairing a standard lossless image/video decoder (e.g., PNG, JPEG-XL, FFV1) with the compressed bitstring $\text{Compress}(x_1)$. Because $K_U(x_1)$ is bounded by the shortest valid program among <em>all</em> programs outputting $x_1$, we obtain the two-branch upper bound:
         </p>
         $$K_U(x_1) \le \min\Big( K_U(M) + K_U(p) + K_U(z),\; |\text{Compress}(x_1)| \Big) + c.$$
         <p>
-          Why is including $|\text{Compress}(x_1)|$ inside the $\min$ essential? Consider concrete magnitudes for a single $1024 \times 1024$ image $x_1$:
+          Why is including $|\text{Compress}(x_1)|$ inside the $\min$ important? Consider concrete numbers for a single $1024 \times 1024$ image $x_1$:
         </p>
         <ul>
           <li>
-            <strong>Single-sample regime:</strong> A modern diffusion or video generator has weights $|M| \sim 10^{10}\text{–}10^{11}$ bits (several to tens of GB), whereas lossless PNG/WebP compression of $x_1$ requires only $\sim 1\text{ MB}$ ($8 \times 10^6$ bits). Thus the generative bound is vastly loose for a single output, and $|\text{Compress}(x_1)|$ immediately tightens the bound by four orders of magnitude.
+            <strong>Single-sample regime:</strong> A modern diffusion or video generator has weights $|M| \sim 10^{10}\text{–}10^{11}$ bits (several to tens of GB), whereas lossless PNG/WebP compression of $x_1$ takes only $\sim 1\text{ MB}$ ($8 \times 10^6$ bits). For a single output, the generative bound is very loose, and $|\text{Compress}(x_1)|$ gives a bound roughly four orders of magnitude tighter.
           </li>
           <li>
-            <strong>Amortized multi-sample regime:</strong> Conversely, if we generate $N = 10^5$ images $(x_1, \dots, x_N)$ using the same model $M$ and short $64$-bit PRNG seeds $s_i$, the fixed model cost $K_U(M)$ is paid only once and amortized as $K_U(M)/N \to 0$. Now the generative branch dominates $\sum_i |\text{Compress}(x_i)|$—the algorithmic essence of why generative models are distribution-level compressors.
+            <strong>Amortized multi-sample regime:</strong> Conversely, if we generate $N = 10^5$ images $(x_1, \dots, x_N)$ using the same model $M$ and short $64$-bit PRNG seeds $s_i$, the fixed model cost $K_U(M)$ is paid only once and amortizes as $K_U(M)/N \to 0$. In this regime, the generative branch becomes smaller than $\sum_i |\text{Compress}(x_i)|$, reflecting the sense in which generative models act as distribution-level compressors.
           </li>
           <li>
-            <strong>Does $x_1$ contain more information than $p$?</strong> Unconditionally, almost always $K_U(x_1) \gg K_U(p)$ (typically $10^5\text{–}10^7$ bits vs. $\sim 10^2$ bits for a sentence). This does not violate information non-increase: the prompt $p$ acts as a low-bit <em>addressing query</em> retrieving empirical visual priors stored in $M$, while $z$ breaks the severe under-determination of $p$. Conditioned on $M$, however, the complexity collapses to
+            <strong>Does $x_1$ contain more information than $p$?</strong> Unconditionally, we almost always have $K_U(x_1) \gg K_U(p)$ (typically $10^5\text{–}10^7$ bits vs. $\sim 10^2$ bits for a sentence). This does not violate information non-increase: the prompt $p$ acts as a short index that selects visual patterns stored in $M$, while $z$ fills in the details left unspecified by $p$. Conditioned on $M$, however, the complexity reduces to
             $$K_U(x_1 \mid M) \le K_U(p) + K_U(z) + c,$$
-            which adds at most $|s| \approx 64$ bits when a deterministic PRNG seed is used, or substantial entropy when true high-dimensional noise $z$ is injected.
+            which adds at most $|s| \approx 64$ bits when a deterministic PRNG seed is used, or more information when high-dimensional random noise $z$ is injected.
           </li>
         </ul>
 
         <h3 id="en-sec-3-2">3.2 Pathway 2: Code-to-Visual &amp; Agent-Driven Synthesis <a class="heading-anchor" href="#en-sec-3-2">#</a></h3>
         <p>
-          Pathway 2 operates in two stages. During <strong>creation</strong>, agent $A$ interacts with software $S$ in a closed visual feedback loop—inspecting intermediate renders $x_t$ to decide action $a_{t+1}$—producing a raw trajectory $a_{\text{raw}}$. Crucially, once creation finishes, <strong>closed-loop feedback is no longer required for replay</strong>: stripping undone steps and occluded strokes leaves a minimal equivalent project/script $a^*$ executed open-loop by only the subset of graphics primitives actually invoked, $S_{\text{core}}$, yielding $x_2 = S_{\text{core}}(a^*, E, r_S)$.
+          Pathway 2 operates in two stages. During <strong>creation</strong>, agent $A$ interacts with software $S$ in a closed visual feedback loop—inspecting intermediate renders $x_t$ to decide action $a_{t+1}$—producing a raw trajectory $a_{\text{raw}}$. Once creation finishes, <strong>closed-loop feedback is no longer needed for replay</strong>: stripping undone steps and occluded strokes leaves a minimal equivalent project/script $a^*$ executed open-loop by only the subset of graphics primitives actually invoked, $S_{\text{core}}$, yielding $x_2 = S_{\text{core}}(a^*, E, r_S)$.
         </p>
         <p>
           Consequently, Pathway 2 admits <strong>three</strong> unconditional upper bounds:
@@ -372,10 +372,10 @@
           K_U(x_2) &\le |\text{Compress}(x_2)| + c && \text{(Pixel Compression)}
         \end{aligned}$$
         <p>
-          The middle inequality—the <strong>Decoupled Replay Bound</strong>—is the structural pivot of the entire comparison. Although $K_U(A)$ (a frontier trillion-parameter LLM or a human brain) is even larger than $K_U(M)$, <strong>$A$ vanishes completely once $a^*$ is compiled</strong>. All that remains is the compact mathematical kernel $S_{\text{core}}$ (rasterization, Bezier curves, compositing, path-tracing optics: $10^4\text{–}10^6$ bits, $4\text{–}6$ orders of magnitude smaller than $M$).
+          The middle inequality—the <strong>Decoupled Replay Bound</strong>—is the main reason the two pathways behave so differently. Although $K_U(A)$ (a large LLM or a human brain) can be even larger than $K_U(M)$, <strong>$A$ is no longer needed once $a^*$ is written</strong>. Replay only requires the compact rendering kernel $S_{\text{core}}$ (rasterization, Bezier curves, compositing, path-tracing optics: $10^4\text{–}10^6$ bits, $4\text{–}6$ orders of magnitude smaller than $M$).
         </p>
         <p>
-          Within Pathway 2, two starkly different complexity regimes emerge depending on how $a^*$ and $E$ are used:
+          Within Pathway 2, the complexity behaves very differently depending on how $a^*$ and $E$ are used:
         </p>
         <ul>
           <li>
@@ -383,23 +383,23 @@
             Typical of LLM agents writing SVG, HTML, Manim, or Blender scripts. With deterministic rendering ($K_U(r_S) = O(1)$), $K_U(x_2)$ can be orders of magnitude smaller than PNG size—and scaling resolution $R$ by $100\times$ only updates integer dimensions in $a^*$, growing complexity by merely $O(\log R)$.
           </li>
           <li>
-            <strong>Regime B (Heavy Manual Painting / Photobashing, massive $a^*$ or photographic $E$):</strong>
-            When a human artist spends dozens of hours laying down $50{,}000$ organic stylus strokes or importing photographic textures $E$, $K_U(a^*) + K_U(E)$ inflates to pixel-compression scale or beyond. Moreover, because painted-over strokes are irreversibly erased during flattening, the raw creation log suffers massive information dissipation: $K_U(a_{\text{raw}}) \gg K_U(x_2)$.
+            <strong>Regime B (Heavy Manual Painting / Photobashing, large $a^*$ or photographic $E$):</strong>
+            When a human artist spends dozens of hours laying down $50{,}000$ organic stylus strokes or importing photographic textures $E$, $K_U(a^*) + K_U(E)$ grows to pixel-compression scale or larger. Also, because painted-over strokes are overwritten during flattening, the raw creation log contains much more information than the final image: $K_U(a_{\text{raw}}) \gg K_U(x_2)$.
           </li>
         </ul>
 
-        <h2 id="en-sec-4">4. Formal Comparison: Organic Ceiling vs. Structured Lower Bound <a class="heading-anchor" href="#en-sec-4">#</a></h2>
+        <h2 id="en-sec-4">4. Comparison: Organic Budget Ceiling vs. Structured Lower Bound <a class="heading-anchor" href="#en-sec-4">#</a></h2>
         <p>
-          To formalize why the two paradigms dominate complementary domains, we explicitly define two target regimes at resolution $R$ and compare the reachable sets $\mathcal{R}_1(p) := \{ M(p, z) : z \in \mathcal{Z} \}$ and $\mathcal{R}_2(B) := \{ S_{\text{core}}(a, r_S) : |a| \le B \}$ (for Pathway 2 without external photographic assets, $E = \emptyset$, under a prefix-free action bit budget $B$ and $K_U(r_S) = O(1)$).
+          To make the trade-off between the two pathways precise, we define two target regimes at resolution $R$ and compare the reachable sets $\mathcal{R}_1(p) := \{ M(p, z) : z \in \mathcal{Z} \}$ and $\mathcal{R}_2(B) := \{ S_{\text{core}}(a, r_S) : |a| \le B \}$ (for Pathway 2 without external photographic assets, $E = \emptyset$, under a prefix-free action bit budget $B$ and $K_U(r_S) = O(1)$).
         </p>
 
         <div class="formal-box">
           <div class="formal-box-title"><span class="box-label">Definition 2</span> Organic vs. Structured Visual Worlds</div>
           <ul>
             <li>
-              <strong>Organic World $\mathcal{V}_R^{\text{org}}(p)$:</strong> Real-world photographic images and videos containing non-algorithmic empirical micro-variations (skin pores, asymmetric wrinkles, organic foliage, weathered surfaces). Formally, relative to any compact analytical graphics kernel $S_{\text{core}}$, every authentic sample satisfies a high complexity floor $\Theta_{\text{org}}(R)$ (typically $10^5\text{–}10^7$ bits at standard visual scales):
+              <strong>Organic World $\mathcal{V}_R^{\text{org}}(p)$:</strong> Real-world photographic images and videos containing irregular, non-algorithmic details (skin pores, asymmetric wrinkles, organic foliage, weathered surfaces). Formally, relative to any compact analytical graphics kernel $S_{\text{core}}$, every real sample satisfies a high complexity lower bound $\Theta_{\text{org}}(R)$ (typically $10^5\text{–}10^7$ bits at standard visual scales):
               $$\forall x \in \mathcal{V}_R^{\text{org}}(p),\quad K_U(x \mid S_{\text{core}}) \ge \Theta_{\text{org}}(R).$$
-              <em>(This excludes low-$K_U$ procedural noise shaders such as Perlin noise, focusing on high-entropy empirical reality.)</em>
+              <em>(This excludes low-$K_U$ procedural noise shaders such as Perlin noise, focusing on high-entropy real-world imagery.)</em>
             </li>
             <li>
               <strong>Structured World $\mathcal{X}_{\text{struct}}$:</strong> Rule-governed visual families $\{x^{(R)}\}$ (diagrams, UIs, CAD, typography, analytical 3D scenes) generated by a resolution-independent program $a^*$ on $S_{\text{core}}$, i.e., $x^{(R)} = S_{\text{core}}(a^*, R)$, whose true complexity grows at most logarithmically in $R$:
@@ -408,16 +408,16 @@
           </ul>
         </div>
 
-        <h3 id="en-sec-4-1">4.1 Breaking the Bounded-Budget Complexity Ceiling in the Organic World <a class="heading-anchor" href="#en-sec-4-1">#</a></h3>
+        <h3 id="en-sec-4-1">4.1 Exceeding the Action-Budget Ceiling in the Organic World <a class="heading-anchor" href="#en-sec-4-1">#</a></h3>
 
         <div class="formal-box">
-          <div class="formal-box-title"><span class="box-label">Lemma 1 &amp; Corollary 1</span> Action-Channel Bottleneck and Organic Impossibility</div>
+          <div class="formal-box-title"><span class="box-label">Lemma 1 &amp; Corollary 1</span> Action-Channel Bound and Reachability Limit</div>
           <p>
             For every output $x_2 \in \mathcal{R}_2(B)$ produced by Pathway 2 without external photographic assets ($E = \emptyset$) under action budget $|a| \le B$, there exists a small constant $c'$ independent of $B$ such that:
           </p>
           $$\sup_{x_2 \in \mathcal{R}_2(B)} K_U(x_2 \mid S_{\text{core}}) \le B + c'.$$
           <p>
-            Consequently, whenever the organic empirical complexity threshold exceeds the action budget ($\Theta_{\text{org}}(R) \gt B + c'$), Pathway 2 cannot reach any authentic organic sample:
+            Consequently, whenever the organic complexity threshold exceeds the action budget ($\Theta_{\text{org}}(R) \gt B + c'$), Pathway 2 cannot reach any sample in $\mathcal{V}_R^{\text{org}}(p)$:
           </p>
           $$\mathcal{R}_2(B) \cap \mathcal{V}_R^{\text{org}}(p) = \emptyset.$$
           <p>
@@ -426,13 +426,13 @@
         </div>
 
         <p>
-          Lemma 1 exposes an ironclad bottleneck: no matter how intelligent agent $A$ is, every bit of visual detail not already derivable from $S_{\text{core}}$ must squeeze through the narrow channel $a$ of width $B$. When an LLM agent emits $2{,}000$ tokens of Blender or Photoshop commands ($\lesssim 10^4$ compressed bits), the rendered output is mathematically trapped below $10^4 + c'$ bits relative to $S_{\text{core}}$—visually manifesting as the unmistakable "clean CG / synthetic" aesthetic.
+          Lemma 1 highlights a straightforward bottleneck: regardless of how capable agent $A$ is, any visual detail that cannot be derived from $S_{\text{core}}$ must pass through the action sequence $a$ of length at most $B$. If an LLM agent emits $2{,}000$ tokens of Blender or Photoshop commands ($\lesssim 10^4$ compressed bits), the rendered output has complexity at most $10^4 + c'$ bits relative to $S_{\text{core}}$. Visually, this limited detail budget is why purely scripted scenes often look overly clean or synthetic.
         </p>
 
         <div class="formal-box">
-          <div class="formal-box-title"><span class="box-label">Proposition 1</span> Neural Synthesis Breaks the Local Budget Ceiling</div>
+          <div class="formal-box-title"><span class="box-label">Proposition 1</span> Neural Synthesis Exceeds the Online Budget Bound</div>
           <p>
-            Because Pathway 1 bypasses any narrow symbolic bottleneck $B$ and injects empirical statistical priors directly from $M$ in parallel across dense spatial-temporal grids, its conditional complexity is governed by $K_U(M \mid S_{\text{core}}) \gg \Theta_{\text{org}}(R) \gt B + c'$. Thus Pathway 1 breaks through Pathway 2's online budget ceiling:
+            Because Pathway 1 does not pass through a narrow symbolic channel $B$ and instead draws directly on learned statistical priors from $M$ across dense spatial-temporal grids, its conditional complexity is governed by $K_U(M \mid S_{\text{core}}) \gg \Theta_{\text{org}}(R) \gt B + c'$. As a result, Pathway 1 can exceed Pathway 2's online budget bound:
           </p>
           $$\sup_{x_1 \in \mathcal{R}_1(p)} K_U(x_1 \mid S_{\text{core}}) \;\ge\; \Theta_{\text{org}}(R) \;\gt\; B + c' \;\ge\; \sup_{x_2 \in \mathcal{R}_2(B)} K_U(x_2 \mid S_{\text{core}}),$$
           <p>
@@ -441,10 +441,10 @@
         </div>
 
         <p>
-          <strong>Why do real-world photographs and videos resist compact programmatic synthesis?</strong> One might object that physical reality itself obeys compact equations (Maxwell, Navier–Stokes, quantum mechanics). Yet two barriers block compact programmatic synthesis of real video: (1) <em>Contingent initial and boundary conditions</em>—while the laws $S_{\text{physics}}$ have tiny $K_U$, real-world scenes encode high-entropy historical particulars accumulated over billions of years of chaotic evolution (a specific person's wrinkles, every crack on an asphalt road); and (2) <em>Astronomical logical depth</em>—even simple micro-scale rules (turbulence, cloth folding) exhibit computational irreducibility, making forward simulation intractable.
+          <strong>Why are real photographs and videos hard to synthesize from short programs?</strong> Physical laws themselves (such as Maxwell's equations or the Navier–Stokes equations) have short descriptions, so it might seem that real scenes should also have short programs. Two factors prevent this in practice: (1) <em>High-entropy initial and boundary conditions</em>—even though the laws $S_{\text{physics}}$ have small $K_U$, a real scene depends on many contingent physical details (a specific person's wrinkles, surface wear, cracks on a road) that cannot be derived from compact rules; and (2) <em>Very high logical depth</em>—even when local micro-scale rules are simple (turbulence, cloth folding), simulating them forward to realistic visual detail is computationally prohibitive.
         </p>
         <p>
-          Even Hollywood VFX—often cited as evidence that photorealistic video can be constructed purely via graphics pipelines—actually confirms our bound $L_2 = |S_{\text{core}}| + |a| + |E|$: visual-effects studios achieve photorealism precisely by inflating <em>both</em> $|a|$ (hundreds of artist-months) and $|E|$ (photogrammetry Megascans, LiDAR scans, motion capture, and real HDRIs—importing empirical entropy directly from physical reality rather than synthesizing it from compact procedural rules).
+          Film VFX is sometimes cited as evidence that photorealistic video can be built purely with graphics pipelines, but it actually fits the bound $L_2 = |S_{\text{core}}| + |a| + |E|$. VFX studios achieve photorealism by making <em>both</em> $|a|$ and $|E|$ very large—investing hundreds of artist-months and importing real-world measurements such as photogrammetry scans, LiDAR data, motion capture, and HDRIs, rather than generating scenes from short procedural scripts.
         </p>
 
         <h3 id="en-sec-4-2">4.2 Approaching the Kolmogorov Lower Bound in the Structured World <a class="heading-anchor" href="#en-sec-4-2">#</a></h3>
@@ -459,13 +459,13 @@
           </p>
           $$L_2(x^{(R)}) := |S_{\text{core}}| + |\hat{a}| + \log_2 R + c$$
           <p>
-            satisfying: (i) conditionally on $(S_{\text{core}}, R)$, redundancy is strictly bounded by $L_2(x^{(R)} \mid S_{\text{core}}, R) - K_U(x^{(R)} \mid S_{\text{core}}, R) = \varepsilon + O(1)$; and (ii) in the high-resolution regime ($R$ large) or amortized over $N$ structured scenes,
+            satisfying: (i) conditionally on $(S_{\text{core}}, R)$, redundancy is bounded by $L_2(x^{(R)} \mid S_{\text{core}}, R) - K_U(x^{(R)} \mid S_{\text{core}}, R) = \varepsilon + O(1)$; and (ii) when $R$ is large or $|S_{\text{core}}|$ is amortized over $N$ structured scenes,
           </p>
           $$K_U(x^{(R)}) \;\le\; L_2(x^{(R)}) = O(\log R) + C_2 \;\ll\; \min\Big( L_1^{\text{pix}}(x^{(R)}),\; L_1^{\text{gen}}(x^{(R)}) \Big).$$
         </div>
 
         <p>
-          Pathway 1 fails both halves of this inequality on $\mathcal{X}_{\text{struct}}$: its generative description $L_1^{\text{gen}} = |M| + |p| + |z| \ge K_U(M) \sim 10^{10}$ bits carries an astronomical constant redundancy for individual scenes (and often suffers exact-structure errors or neural quantization noise, inflating $K_U(x_1) \gg K_U(x^{(R)})$), while falling back to lossless pixel compression $L_1^{\text{pix}} = |\text{Compress}(x^{(R)})|$ scales polynomially with resolution (typically $\Omega(\sqrt{R})$ to $\Omega(R)$ for anti-aliased contours, continuous gradients, and raytraced shading) rather than $O(\log R)$.
+          Pathway 1 is inefficient on both branches for $\mathcal{X}_{\text{struct}}$: its generative description $L_1^{\text{gen}} = |M| + |p| + |z| \ge K_U(M) \sim 10^{10}$ bits carries a huge constant overhead for individual scenes (and often introduces small structural or pixel-level errors, raising $K_U(x_1)$ above $K_U(x^{(R)})$), while falling back to lossless pixel compression $L_1^{\text{pix}} = |\text{Compress}(x^{(R)})|$ scales polynomially with resolution (typically $\Omega(\sqrt{R})$ to $\Omega(R)$ for anti-aliased contours, continuous gradients, and raytraced shading) rather than $O(\log R)$.
         </p>
 
         <figure class="blog-figure">
@@ -534,16 +534,16 @@
             <text x="556" y="280" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Resolution R = W × H (log scale) →</text>
 
             <!-- Footer legend strip -->
-            <text x="370" y="304" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">Duality: Pathway 2 tracks the O(log R) lower bound on structured scenes; Pathway 1 surpasses the budget ceiling B on organic scenes.</text>
+            <text x="370" y="304" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">Summary: Pathway 2 tracks the O(log R) lower bound on structured scenes; Pathway 1 exceeds the budget ceiling B on organic scenes.</text>
           </svg>
           <figcaption>
-            <strong>Figure 2.</strong> Schematic scaling of Kolmogorov complexity and description lengths across resolution $R$. <em>Left:</em> On structured scenes, programmatic synthesis $L_2$ grows only logarithmically, staying close to the Kolmogorov lower bound $K_U(x^{(R)})$. <em>Right:</em> On authentic organic scenes, the empirical complexity floor $\Theta_{\text{org}}(R)$ lies well above Pathway 2's bounded-action ceiling $B + c'$, requiring the high-capacity empirical prior $M$ of Pathway 1.
+            <strong>Figure 2.</strong> Schematic scaling of Kolmogorov complexity and description lengths across resolution $R$. <em>Left:</em> On structured scenes, programmatic synthesis $L_2$ grows only logarithmically, staying close to the Kolmogorov lower bound $K_U(x^{(R)})$. <em>Right:</em> On real organic scenes, the empirical complexity floor $\Theta_{\text{org}}(R)$ exceeds Pathway 2's bounded-action ceiling $B + c'$, requiring the learned prior $M$ of Pathway 1.
           </figcaption>
         </figure>
 
         <h3 id="en-sec-4-3">4.3 Trade-Offs and Learning-Theoretic Caveats <a class="heading-anchor" href="#en-sec-4-3">#</a></h3>
         <p>
-          The table below synthesizes the full complexity-theoretic comparison between the two pathways.
+          The table below summarizes the main differences between the two pathways.
         </p>
 
         <div class="table-wrap">
@@ -552,38 +552,38 @@
               <tr>
                 <th>Dimension</th>
                 <th>Pathway 1: Neural Generator ($M$)</th>
-                <th>Pathway 2: Agent ($A$) + Formal Renderer ($S$)</th>
+                <th>Pathway 2: Agent ($A$) + Deterministic Renderer ($S$)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Computation Graph</strong></td>
-                <td>Single-stage monolithic map: $x_1 = M(p, z)$</td>
-                <td>Decoupled two-stage: $A \to a^*$, then $x_2 = S_{\text{core}}(a^*, E, r_S)$</td>
+                <td>Single-stage mapping: $x_1 = M(p, z)$</td>
+                <td>Two-stage: $A \to a^*$, then $x_2 = S_{\text{core}}(a^*, E, r_S)$</td>
               </tr>
               <tr>
                 <td><strong>Priors vs. Rendering</strong></td>
-                <td>Entangled inside massive weights $M$ ($10^{10}+$ bits)</td>
-                <td>Decoupled: huge prior $A$ discarded; compact laws $S_{\text{core}}$ ($10^4\text{–}10^6$ bits)</td>
+                <td>Coupled inside model weights $M$ ($10^{10}+$ bits)</td>
+                <td>Separated: large prior $A$ discarded; small kernel $S_{\text{core}}$ ($10^4\text{–}10^6$ bits)</td>
               </tr>
               <tr>
                 <td><strong>Typical Single-Sample $K_U(x)$</strong></td>
                 <td>Near lossless pixel compression ($10^5\text{–}10^7$ bits)</td>
-                <td><strong>Code/3D:</strong> Ultra-low ($O(\log R) + C_2$)<br /><strong>Painterly/Photobash:</strong> High ($K_U(a^*) + K_U(E)$)</td>
+                <td><strong>Code/3D:</strong> Very low ($O(\log R) + C_2$)<br /><strong>Painterly/Photobash:</strong> High ($K_U(a^*) + K_U(E)$)</td>
               </tr>
               <tr>
                 <td><strong>Resolution Scaling ($R \uparrow$)</strong></td>
-                <td>Grows substantially with synthesized micro-detail</td>
+                <td>Grows substantially with synthesized detail</td>
                 <td>$O(\log R)$ in procedural/vector/3D mode ($E = \emptyset$)</td>
               </tr>
               <tr>
                 <td><strong>Primary Bottleneck</strong></td>
                 <td>Symbolic precision, exact counting, compositional fidelity</td>
-                <td>Narrow action channel $B$ blocks organic micro-textures</td>
+                <td>Narrow action channel $B$ limits organic micro-textures</td>
               </tr>
               <tr>
                 <td><strong>Resource Trade-Off</strong></td>
-                <td><strong>Space for time:</strong> huge $K_U(M)$ enables $O(1)$ sampling</td>
+                <td><strong>Space for time:</strong> large $K_U(M)$ enables $O(1)$ sampling</td>
                 <td><strong>Search &amp; logical depth for brevity:</strong> $A$ finds short $a^*$; $S_{\text{core}}$ simulates physics</td>
               </tr>
               <tr>
@@ -593,7 +593,7 @@
               </tr>
               <tr>
                 <td><strong>Local Edit Complexity $K_U(x' \mid x)$</strong></td>
-                <td>High (requires re-invoking $M$; global pixel drift risk)</td>
+                <td>High (requires re-invoking $M$; risk of unintended edits)</td>
                 <td>$K_U(x'_2 \mid a^*, S_{\text{core}}) = O(1)$ (parametric edit &amp; re-render)</td>
               </tr>
             </tbody>
@@ -601,44 +601,44 @@
         </div>
 
         <div class="formal-box is-remark">
-          <div class="formal-box-title"><span class="box-label">Critical Caveat</span> Why Training Directly on Explicit Authoring Representations Is Not Universally Superior</div>
+          <div class="formal-box-title"><span class="box-label">Caveat</span> Why Training Directly on Code or Project Files Is Not Always Better</div>
           <p>
-            Proposition 2 naturally invites a representation-learning hypothesis: if human-authored code, vector hierarchies, or layered project files offer far more compact descriptions than raw pixels, generative models trained directly in this explicit authoring space might systematically outperform pixel-space modeling. While highly effective in structured domains, four theoretical and practical limitations prevent this paradigm from serving as a universal replacement:
+            Proposition 2 raises a natural question for representation learning: if human-authored code, vector hierarchies, or layered project files are much more compact than raw pixels, would training generative models directly in this explicit authoring space work better than pixel-space modeling? This approach works well in structured domains, but four limitations keep it from replacing pixel- or latent-space modeling in general:
           </p>
           <ol>
             <li>
-              <strong>A good learnable representation $\neq$ the literal incompressible $K_U$ minimum:</strong> The literal shortest program $p^*$ achieving $K_U(x)$ is maximally incompressible (algorithmically random, like a <code>.7z</code> archive)—flipping one bit causes total collapse, making it <em>horrible</em> for neural networks to fit. Modular code and scene graphs excel in ML precisely because they strip away pixel redundancy while retaining <em>structured, human-interpretable redundancy</em> and causal disentanglement.
+              <strong>A learnable representation $\neq$ the literal incompressible $K_U$ minimum:</strong> The literal shortest program $p^*$ achieving $K_U(x)$ is nearly incompressible (algorithmically random, like a <code>.7z</code> archive)—flipping a single bit breaks the output, which makes it very hard for neural networks to learn. Modular code and scene graphs work well for learning because they remove pixel redundancy while keeping <em>structured, human-readable redundancy</em> and clear causal structure.
             </li>
             <li>
-              <strong>Freehand artistic trajectories $\neq$ compact symbolic code:</strong> While vector and 3D scripts are compact, raw painterly stroke histories accumulate extensive revision, undo, and overpainting dissipation ($K_U(a_{\text{raw}}) \gg K_U(x)$) alongside fine motor noise.
+              <strong>Freehand artistic trajectories $\neq$ compact symbolic code:</strong> While vector and 3D scripts are compact, raw painterly stroke histories contain many revisions, undos, and overwritten strokes ($K_U(a_{\text{raw}}) \gg K_U(x)$) alongside fine motor noise.
             </li>
             <li>
-              <strong>Gauge symmetry (non-uniqueness) &amp; discrete fragility:</strong> Thousands of distinct scripts render to the identical pixel array $x$ (penalizing valid alternatives under token cross-entropy unless paired with rendering-space RL feedback), and a single misplaced sign or bracket can catastrophically break the rendered frame.
+              <strong>Gauge symmetry (non-uniqueness) &amp; discrete fragility:</strong> Many distinct scripts render to the same pixel array $x$ (which penalizes valid alternatives under token cross-entropy unless paired with rendering-space RL feedback), and a single misplaced sign or bracket can break the rendered frame.
             </li>
             <li>
-              <strong>Data scarcity &amp; inverse graphics:</strong> Internet-scale pixel/video data is abundant, whereas clean paired $(\text{prompt}, \text{clean code})$ supervision is scarce, and inverting pixels to programs is severely ill-posed.
+              <strong>Data scarcity &amp; inverse graphics:</strong> Internet-scale pixel and video data is abundant, whereas clean paired $(\text{prompt}, \text{clean code})$ data is scarce, and inverting pixels back to clean programs is ill-posed.
             </li>
           </ol>
         </div>
 
-        <h2 id="en-sec-5">5. Toward Hierarchical Neuro-Symbolic Visual World Models <a class="heading-anchor" href="#en-sec-5">#</a></h2>
+        <h2 id="en-sec-5">5. Hierarchical Neuro-Symbolic Visual World Models <a class="heading-anchor" href="#en-sec-5">#</a></h2>
         <p>
-          Our formal complexity analysis rules out both extremes. Pure pixel-level fitting wastes massive capacity rediscovering deterministic geometry, camera projection, and long-horizon identity conservation, while failing on exact compositional edits. Conversely, purely symbolic programmatic synthesis hits an unbreakable budget ceiling $B + c' \lt \Theta_{\text{org}}(R)$ on real-world photography and video.
+          The analysis above shows why neither extreme is enough on its own. Pure pixel-space modeling spends a lot of capacity re-learning basic geometry, camera projection, and long-horizon consistency, and still struggles with exact edits. Purely symbolic generation, on the other hand, runs into the budget limit $B + c' \lt \Theta_{\text{org}}(R)$ on natural photography and video.
         </p>
         <p>
-          This leads directly to the most principled evolutionary path for modern visual generation and world models: <strong>neither pure pixel-space modeling nor purely symbolic programmatic authoring, but a hierarchical neuro-symbolic hybrid representation</strong>:
+          This points toward a more balanced design for visual generation and world models—a <strong>hierarchical neuro-symbolic representation</strong> that splits the work between two layers:
         </p>
         <ul>
           <li>
-            <strong>Upper Layer (Structural Skeleton):</strong> A compact, editable explicit representation $a$—encoding 3D geometry, camera trajectories, kinematic/physical constraints, object identities, and layout scripts—executed by a lightweight formal engine $S_{\text{core}}$ to anchor low-$K_U$ macroscopic logic, geometric fidelity, and long-horizon spatio-temporal consistency.
+            <strong>Upper Layer (Explicit Structure):</strong> A compact, editable representation $a$—encoding 3D geometry, camera trajectories, physical constraints, object identities, and layout scripts—executed by a lightweight engine $S_{\text{core}}$ to maintain low-$K_U$ global structure, geometric accuracy, and long-horizon spatio-temporal consistency.
           </li>
           <li>
-            <strong>Lower Layer (Organic Flesh):</strong> A high-capacity neural latent space and generative prior $M_\theta$ (such as latent diffusion, flow-matching video models, or neural renderers) conditioned on the rendered structural scaffold to synthesize high-entropy organic micro-textures, photorealistic illumination, and stochastic dynamics beyond the symbolic budget $B$.
+            <strong>Lower Layer (Neural Appearance &amp; Detail):</strong> A high-capacity neural generator $M_\theta$ (such as latent diffusion, flow-matching video models, or a neural renderer), conditioned on the rendered structural guide from $S_{\text{core}}$, to synthesize high-entropy surface textures, realistic lighting, and fine-grained motion beyond the symbolic budget $B$.
           </li>
         </ul>
 
         <figure class="blog-figure">
-          <svg viewBox="0 0 740 280" role="img" aria-label="Hierarchical neuro-symbolic visual generation architecture combining upper structural skeleton and lower neural generative prior">
+          <svg viewBox="0 0 740 280" role="img" aria-label="Hierarchical neuro-symbolic visual generation architecture combining an upper explicit structure layer and a lower neural detail layer">
             <defs>
               <marker id="arrow-h-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
@@ -657,9 +657,9 @@
             <path d="M 116 122 L 146 122 L 146 68 L 168 68" fill="none" stroke="var(--svg-accent)" stroke-width="1.7" marker-end="url(#arrow-h-en)" />
             <path d="M 116 146 L 146 146 L 146 204 L 168 204" fill="none" stroke="var(--svg-warm)" stroke-width="1.7" marker-end="url(#arrow-w-en)" />
 
-            <!-- Upper Tier: Structural Skeleton -->
+            <!-- Upper Tier: Explicit Structure -->
             <rect x="174" y="18" width="404" height="104" rx="8" fill="var(--svg-box-accent)" stroke="var(--svg-accent)" stroke-width="1.6" />
-            <text x="188" y="39" font-size="10.6" font-weight="750" fill="var(--svg-accent)">UPPER LAYER · STRUCTURAL SKELETON (Low K_U · Editable)</text>
+            <text x="188" y="39" font-size="10.6" font-weight="750" fill="var(--svg-accent)">UPPER LAYER · EXPLICIT STRUCTURE (Low K_U · Editable)</text>
 
             <rect x="188" y="52" width="174" height="56" rx="6" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.2" />
             <text x="275" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">Explicit Program a</text>
@@ -669,7 +669,7 @@
             <line x1="362" y1="80" x2="390" y2="80" stroke="var(--svg-accent)" stroke-width="1.6" marker-end="url(#arrow-h-en)" />
 
             <rect x="396" y="52" width="168" height="56" rx="6" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.2" />
-            <text x="480" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">Formal Engine S_core</text>
+            <text x="480" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">Render Kernel S_core</text>
             <text x="480" y="90" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">Coarse render / Depth /</text>
             <text x="480" y="102" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">Warped conditioning guide</text>
 
@@ -677,9 +677,9 @@
             <line x1="480" y1="122" x2="480" y2="152" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#arrow-h-en)" />
             <text x="470" y="142" text-anchor="end" font-size="9.8" font-weight="600" fill="var(--svg-accent)">Structural guide S_core(a, r_S)</text>
 
-            <!-- Lower Tier: Organic Flesh -->
+            <!-- Lower Tier: Neural Detail -->
             <rect x="174" y="158" width="404" height="96" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-warm)" stroke-width="1.6" />
-            <text x="188" y="179" font-size="10.6" font-weight="750" fill="var(--svg-warm)">LOWER LAYER · ORGANIC FLESH (High Entropy · Realism)</text>
+            <text x="188" y="179" font-size="10.6" font-weight="750" fill="var(--svg-warm)">LOWER LAYER · NEURAL DETAIL (High Entropy · Realism)</text>
 
             <rect x="188" y="192" width="376" height="48" rx="6" fill="var(--svg-box)" stroke="var(--svg-warm)" stroke-width="1.2" />
             <text x="376" y="213" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">Generative Neural Prior M_θ (Diffusion / Flow Matching)</text>
@@ -692,37 +692,37 @@
             <text x="671" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-accent)">Output x</text>
             <text x="671" y="160" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Exact + Realistic</text>
 
-            <text x="370" y="272" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">Hybrid Equation: x = M_θ( S_core(a, r_S), p, z ) — separating macroscopic program bits from organic neural priors.</text>
+            <text x="370" y="272" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">Hybrid Model: x = M_θ( S_core(a, r_S), p, z ) — combining compact structural programs with neural priors.</text>
           </svg>
           <figcaption>
-            <strong>Figure 3.</strong> The hierarchical neuro-symbolic paradigm. An explicit structural program $a$ rendered by $S_{\text{core}}$ locks down macroscopic geometry, camera trajectories, and physical constraints; a neural generative prior $M_\theta$ fills in high-entropy organic detail beyond the symbolic budget $B$.
+            <strong>Figure 3.</strong> A hierarchical neuro-symbolic design. An explicit program $a$ rendered by $S_{\text{core}}$ specifies global geometry, camera trajectories, and physical constraints; a neural generative prior $M_\theta$ fills in high-entropy visual details beyond the symbolic budget $B$.
           </figcaption>
         </figure>
 
         <p>
-          Formally, this hybrid pipeline writes visual synthesis as a conditional neural refinement over a compact programmatic scaffold:
+          In this hybrid setup, visual generation can be written as conditional neural synthesis guided by a programmatic render:
         </p>
         $$x = M_\theta\!\Big(S_{\text{core}}(a, r_S),\; p,\; z\Big),$$
         <p>
-          yielding a clean algorithmic complexity decomposition:
+          which gives the complexity decomposition:
         </p>
         $$K_U(x \mid M_\theta, S_{\text{core}}) \;\le\; \underbrace{K_U(a)}_{\text{explicit macro-structure}} \;+\; \underbrace{K_U(p, z \mid a)}_{\text{residual organic stochasticity}} \;+\; c.$$
         <p>
-          Each component now operates strictly inside its optimal regime:
+          Each part then handles the kind of information it is best suited for:
         </p>
         <ul>
           <li>
-            <strong>Bit allocation by complexity density:</strong> Low-entropy, high-precision macroscopic variables (3D pose, camera motion, physics rules, layout, text) are allocated explicitly to $a$, achieving near-optimal $O(\log R)$ compression, $O(1)$ editability, and zero geometric drift.
+            <strong>Matching representation to structure:</strong> Low-entropy, precise global variables (3D pose, camera motion, physics rules, layout, text) stay in $a$, giving $O(\log R)$ scaling, $O(1)$ editability, and consistent geometry.
           </li>
           <li>
-            <strong>Organic realism without blowing up $B$:</strong> High-entropy empirical micro-textures and lighting nuances are absorbed seamlessly by the learned prior $M_\theta$, bypassing Corollary 1's reachability barrier in $O(1)$ neural passes.
+            <strong>Realistic detail without inflating $B$:</strong> High-entropy surface textures and lighting details are filled in by the learned prior $M_\theta$, getting around the budget limit of Corollary 1 in $O(1)$ forward passes.
           </li>
           <li>
-            <strong>Unified test-time compute:</strong> At inference time, compute splits naturally between <em>symbolic search</em> (agent planning to refine $a^*$) and <em>probabilistic latent refinement</em> (conditional sampling/guidance in $M_\theta$ to reconcile the structural evidence with the natural visual manifold).
+            <strong>Split test-time compute:</strong> At inference time, compute divides naturally between <em>symbolic search</em> (refining $a^*$) and <em>conditional neural sampling</em> (using $M_\theta$ to align generated pixels with the structural guide).
           </li>
         </ul>
         <p>
-          Seen through the lens of Kolmogorov complexity, the apparent tension between "code-to-visual" and "neural rendering" resolves completely. Neither replaces the other: <strong>symbolic programs compress the structured laws of a scene down toward its Kolmogorov lower bound, while neural priors supply the empirical complexity of the organic world.</strong> Unifying both layers into a single hierarchical architecture is the mathematical blueprint for next-generation image, video, and embodied world models.
+          From a Kolmogorov complexity viewpoint, programmatic rendering and neural generation are complementary rather than competing replacements. <strong>Symbolic programs represent the structured parts of a scene concisely and cleanly, while neural priors supply the high-entropy visual details of the natural world.</strong> Combining them in a hierarchical architecture is a natural way to build more controllable and realistic image, video, and embodied world models.
         </p>
 
         <h2 id="en-sec-6">6. Citation &amp; References <a class="heading-anchor" href="#en-sec-6">#</a></h2>
@@ -778,8 +778,8 @@
          ========================================================= -->
     <article data-lang="zh">
       <header class="post-header">
-        <h1 class="post-title">程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的形式化分析</h1>
-        <p class="post-subtitle">形式化上下界、信息瓶颈与分层神经符号混合架构的必然性</p>
+        <h1 class="post-title">程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的分析</h1>
+        <p class="post-subtitle">复杂度上下界、信息瓶颈与分层神经符号混合架构</p>
         <div class="post-meta-bar">
           <div class="post-meta">
             <span>日期：2026 年 12 月 20 日</span>
@@ -800,24 +800,24 @@
           <summary>目录</summary>
           <div class="toc-inner">
             <ul>
-              <li><a href="#zh-sec-1">1. 当代视觉内容生成的两条核心范式</a></li>
+              <li><a href="#zh-sec-1">1. 视觉内容生成的两条主要路线</a></li>
               <li><a href="#zh-sec-2">2. 算法信息论与柯尔莫哥洛夫复杂度</a></li>
               <li>
-                <a href="#zh-sec-3">3. 两条生成路径的形式化复杂度分析</a>
+                <a href="#zh-sec-3">3. 两条路径的复杂度分析</a>
                 <ul>
                   <li><a href="#zh-sec-3-1">3.1 路径一：端到端神经视觉生成</a></li>
-                  <li><a href="#zh-sec-3-2">3.2 路径二：程序化代码渲染与智能体操控</a></li>
+                  <li><a href="#zh-sec-3-2">3.2 路径二：程序化代码与智能体渲染</a></li>
                 </ul>
               </li>
               <li>
-                <a href="#zh-sec-4">4. 形式化对比：有机世界复杂度上限 vs. 结构化世界下限</a>
+                <a href="#zh-sec-4">4. 对比分析：有机世界的预算上限与结构化世界的下界</a>
                 <ul>
-                  <li><a href="#zh-sec-4-1">4.1 前者如何突破有机世界的交互预算复杂度上限</a></li>
-                  <li><a href="#zh-sec-4-2">4.2 后者如何逼近结构化世界的柯尔莫哥洛夫下限</a></li>
-                  <li><a href="#zh-sec-4-3">4.3 优劣势总结与学习理论层面的关键修正</a></li>
+                  <li><a href="#zh-sec-4-1">4.1 神经生成如何越过有机世界的预算上限</a></li>
+                  <li><a href="#zh-sec-4-2">4.2 程序化路径如何接近结构化世界的复杂度下界</a></li>
+                  <li><a href="#zh-sec-4-3">4.3 对比总结与学习理论层面的补充说明</a></li>
                 </ul>
               </li>
-              <li><a href="#zh-sec-5">5. 必然归宿：分层神经符号混合表征与世界模型</a></li>
+              <li><a href="#zh-sec-5">5. 分层神经符号混合架构与世界模型</a></li>
               <li><a href="#zh-sec-6">6. 引用与参考文献</a></li>
             </ul>
           </div>
@@ -826,14 +826,14 @@
 
       <div class="post-content">
         <p>
-          当前的图像与视频内容生成正分化为两条截然不同的技术路线。
-          一侧是以扩散模型（Diffusion）、流匹配（Flow Matching）和 GAN 为代表的<strong>端到端神经生成范式</strong>，将自然语言提示与随机噪声直接映射为逼真的像素矩阵或视频张量；
-          另一侧则是<strong>程序化生成范式（Code-to-Visual）</strong>，由人类创作者或前沿多模态大模型智能体（Agent）将高层语义需求编译为可执行代码、矢量描述、3D 场景脚本或专业软件操作序列，再由确定性渲染引擎输出视觉结果。
+          目前的图像与视频生成大致有两条不同的技术路线。
+          一类是以扩散模型（Diffusion）、流匹配（Flow Matching）和 GAN 为代表的<strong>端到端神经生成</strong>，直接将文本提示和随机噪声映射为像素图像或视频张量；
+          另一类是<strong>程序化生成（Code-to-Visual）</strong>，由人类创作者或多模态大模型智能体（Agent）把需求写成代码、矢量描述、3D 场景脚本或软件操作序列，再交给确定性渲染引擎生成画面。
         </p>
         <p>
-          业内关于两条路线的争论常停留在经验直觉层面：神经生成画面逼真，却常在精确几何、文字排版、计数与局部编辑上失守；程序化渲染精准可控、逻辑严密，面对真实自然场景却总带着难以消除的“CG 合成感”。
-          本文将借助<strong>柯尔莫哥洛夫复杂度</strong>（$K_U$）构建一套统一的形式化分析框架。
-          严谨的数学推导表明，两条路径的能力边界并非偶然的工程短板，而是算法信息论下的必然对偶——这一结论直接指明了<strong>分层神经符号混合架构</strong>是未来图像与视频世界模型最合理的演化方向。
+          关于这两条路线的讨论往往停留在经验层面：神经生成的画面更逼真，但容易在精确几何、文字排版、计数和局部编辑上出错；程序化方法可控、好修改，但在自然场景下往往带有明显的“合成感”。
+          本文尝试用<strong>柯尔莫哥洛夫复杂度</strong>（$K_U$）来分析这两类方法。
+          从复杂度上下界来看，各自的优缺点并非偶然，而是信息编码方式本身带来的权衡；这也说明，把两者结合起来的<strong>分层神经符号混合架构</strong>，是图像与视频世界模型比较务实的发展方向。
         </p>
 
         <div class="table-wrap">
@@ -841,7 +841,7 @@
             <thead>
               <tr>
                 <th>符号</th>
-                <th>形式化含义</th>
+                <th>含义</th>
               </tr>
             </thead>
             <tbody>
@@ -867,7 +867,7 @@
               </tr>
               <tr>
                 <td>$A,\, S_{\text{core}}$</td>
-                <td>创作智能体 $A$（人类或前沿 LLM Agent），及实际调用的最小图形/物理渲染内核 $S_{\text{core}}$。</td>
+                <td>智能体 $A$（人类或 LLM Agent），及实际调用的最小图形/物理渲染内核 $S_{\text{core}}$。</td>
               </tr>
               <tr>
                 <td>$a,\, a^*,\, B$</td>
@@ -881,22 +881,22 @@
           </table>
         </div>
 
-        <h2 id="zh-sec-1">1. 当代视觉内容生成的两条核心范式 <a class="heading-anchor" href="#zh-sec-1">#</a></h2>
+        <h2 id="zh-sec-1">1. 视觉内容生成的两条主要路线 <a class="heading-anchor" href="#zh-sec-1">#</a></h2>
         <p>
-          给定自然语言描述 $p$，记 $\mathcal{V}_R(p) \subseteq \mathcal{I}_R$ 为在分辨率 $R$ 下在语义与真实度上均严格满足 $p$ 的合法视觉内容集合。生成目标 $x \in \mathcal{V}_R(p)$ 的主流方法可分为两条结构迥异的路径：
+          给定自然语言描述 $p$，记 $\mathcal{V}_R(p) \subseteq \mathcal{I}_R$ 为在分辨率 $R$ 下满足 $p$ 的合法图像或视频集合。要生成目标 $x \in \mathcal{V}_R(p)$，目前主要有两条结构不同的路径：
         </p>
         <ul>
           <li>
             <strong>路径一：端到端神经视觉生成（$\text{提示词} \xrightarrow{M,\, z} \text{像素}$）</strong>
-            基于海量真实图文/视频数据训练出的巨型神经网络 $M$（Diffusion、Flow Matching 或 GAN），输入提示词 $p$ 与随机潜变量 $z$，在常数步前向推理内直接输出像素或视频张量 $x_1 = M(p, z)$。世界知识、物体纹理与隐式渲染规律高度纠缠地分布在数十亿乃至上百亿参数中。
+            利用大规模真实图文或视频数据训练出的神经网络 $M$（如 Diffusion、Flow Matching 或 GAN），输入提示词 $p$ 与随机潜变量 $z$，经过常数步前向推理直接输出像素或视频张量 $x_1 = M(p, z)$。语义知识、表面纹理和光影规律都隐式地保存在模型参数中。
           </li>
           <li>
             <strong>路径二：程序化代码与智能体渲染（$\text{提示词} \xrightarrow{A} \text{代码/操作} \xrightarrow{S} \text{像素}$）</strong>
-            由人类或前沿多模态智能体 $A$ 逐步操控传统渲染或编辑软件 $S$（如 Blender、Three.js、Manim、SVG/HTML、CAD 或 Photoshop），生成显式的符号脚本或分层工程文件 $a$，最终由确定性渲染引擎执行 $x_2 = S(a, E, r_S)$ 输出结果。
+            由人类或 LLM 智能体 $A$ 逐步调用图形渲染或编辑软件 $S$（如 Blender、Three.js、Manim、SVG/HTML、CAD 或 Photoshop），生成显式的代码脚本或分层工程文件 $a$，再由确定性渲染引擎计算得到 $x_2 = S(a, E, r_S)$。
           </li>
         </ul>
         <p>
-          为了不混淆“视觉真实感”“表征紧致度”与“计算代价”，我们需要引入不依赖概率分布与特定硬件的算法信息度量工具。
+          为了把“视觉真实感”“表示紧致度”和“计算开销”区分开来，我们需要一个不依赖概率分布和具体硬件的度量工具，来刻画单个视觉对象本身包含多少信息，以及这些信息来自哪里。
         </p>
 
         <h2 id="zh-sec-2">2. 算法信息论与柯尔莫哥洛夫复杂度 <a class="heading-anchor" href="#zh-sec-2">#</a></h2>
@@ -916,36 +916,36 @@
         </div>
 
         <p>
-          直观来看，重复 $10{,}000$ 次的 <code>01</code> 串复杂度极低（$K_U \approx \log_2 n + O(1)$）；抛硬币生成的完全随机串不可压缩（$K_U(x) \ge |x|$）；而圆周率 $\pi$ 的前百万位虽看似随机，但因为存在极短计算公式，其 $K_U$ 实际非常小。本文后续推导依赖以下四条核心性质：
+          直观来看，重复 $10{,}000$ 次的 <code>01</code> 串复杂度很低（$K_U \approx \log_2 n + O(1)$）；抛硬币生成的完全随机串不可压缩（$K_U(x) \ge |x|$）；而圆周率 $\pi$ 的前百万位虽看似随机，但因为存在很短的计算公式，其 $K_U$ 实际非常小。后面的分析会用到下面四条基本性质：
         </p>
         <ol>
           <li>
             <strong>不变性定理与“有限对象陷阱”：</strong>
-            任意两台通用图灵机 $U, V$ 测出的复杂度最多相差与 $x$ 无关的常数：$|K_U(x) - K_V(x)| \le c_{U,V}$。但在处理仅有几 MB 的有限图片时，若将 $10\text{ GB}$ 的大模型 $M$ 写死进参考机器 $V$，这个“常数” $c_{U,V} \ge K_U(M)$ 比图片本身大数千倍，本质上是把模型信息量藏进了度量尺子。因此，讨论有限视觉对象时必须严格区分无条件 $K_U(x)$ 与条件复杂度 $K_U(x \mid M)$。
+            任意两台通用图灵机 $U, V$ 测出的复杂度最多相差一个与 $x$ 无关的常数：$|K_U(x) - K_V(x)| \le c_{U,V}$。但在处理仅有几 MB 的有限图片时，如果把 $10\text{ GB}$ 的大模型 $M$ 内置进参考机器 $V$，这个“常数” $c_{U,V} \ge K_U(M)$ 比图片本身大数千倍，相当于把模型的信息量藏进了参考机器里。因此，讨论有限视觉对象时需要明确区分无条件复杂度 $K_U(x)$ 与条件复杂度 $K_U(x \mid M)$。
           </li>
           <li>
             <strong>不可计算性与上半可计算性：</strong>
-            不存在通用算法对任意 $x$ 精确算出 $K_U(x)$（等价于图灵停机问题）。但 $K_U(x)$ 具有<strong>上半可计算性</strong>：任何能无损还原 $x$ 的合法程序（总长 $= |\text{解码器/引擎}| + |\text{编码数据}|$）都构成有效上界；不断取最小值可单调逼近真值 $u_1 \ge u_2 \ge \dots \ge K_U(x)$，但永远无法证明当前上界已触底。
+            不存在通用算法对任意 $x$ 精确算出 $K_U(x)$（可归约到图灵停机问题）。但 $K_U(x)$ 具有<strong>上半可计算性</strong>：任何能无损还原 $x$ 的合法程序（总长 $= |\text{解码器/引擎}| + |\text{编码数据}|$）都构成有效上界；不断取最小值可单调逼近真值 $u_1 \ge u_2 \ge \dots \ge K_U(x)$，但无法一般性地证明当前上界已经达到最小值。
           </li>
           <li>
             <strong>算法数据处理不等式（信息不增原理）：</strong>
-            对任意可计算确定性函数 $f$，恒有
+            对任意可计算确定性函数 $f$，有
             $$K_U(f(p)) \le K_U(p) + K_U(f) + c.$$
-            算法信息绝不能无中生有；若输出满足 $K_U(x) \gg K_U(p)$，多出的比特必然来自庞大的映射 $K_U(f)$ 或外部随机源。
+            算法信息不能无中生有；如果输出满足 $K_U(x) \gg K_U(p)$，多出的信息量必然来自复杂的映射 $K_U(f)$ 或外部随机输入。
           </li>
           <li>
             <strong>贝内特逻辑深度（Logical Depth）：</strong>
-            $K_U(x)$ 只衡量<strong>程序长度</strong>而非<strong>运行时间</strong>。逻辑深度衡量“近最短程序输出 $x$ 所需的计算步数”，用以区分<strong>有组织的物理复杂性</strong>（短程序 + 长计算，如光线追踪或流体模拟）与<strong>纯粹的随机杂乱</strong>（长程序 + 直接打印）。
+            $K_U(x)$ 只衡量<strong>程序长度</strong>而非<strong>运行时间</strong>。逻辑深度衡量“近最短程序输出 $x$ 所需的计算步数”，用来区分<strong>有结构的计算复杂性</strong>（短程序 + 长计算，如光线追踪或流体模拟）和<strong>纯随机性</strong>（长程序 + 直接输出）。
           </li>
         </ol>
 
-        <h2 id="zh-sec-3">3. 两条生成路径的形式化复杂度分析 <a class="heading-anchor" href="#zh-sec-3">#</a></h2>
+        <h2 id="zh-sec-3">3. 两条路径的复杂度分析 <a class="heading-anchor" href="#zh-sec-3">#</a></h2>
         <p>
-          将两条路径抽象为严格的形式化计算图，可以一眼看清二者在信息流拓扑与复杂度分解上的本质分歧。
+          把两条路径画成计算图，可以比较直观地看出它们在信息流和复杂度分解上的差别。
         </p>
 
         <figure class="blog-figure">
-          <svg viewBox="0 0 740 310" role="img" aria-label="两条视觉生成路径的形式化计算图对比">
+          <svg viewBox="0 0 740 310" role="img" aria-label="两条视觉生成路径的计算图对比">
             <defs>
               <marker id="arrow-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-stroke-strong)" />
@@ -956,8 +956,8 @@
             </defs>
 
             <!-- 路径一 -->
-            <text x="16" y="24" font-size="12.5" font-weight="700" fill="var(--svg-text)">路径一：端到端神经视觉生成（单阶段黑盒）</text>
-            <text x="452" y="24" font-size="11" fill="var(--svg-muted)">世界先验与像素渲染高度纠缠于 M 中</text>
+            <text x="16" y="24" font-size="12.5" font-weight="700" fill="var(--svg-text)">路径一：端到端神经视觉生成</text>
+            <text x="452" y="24" font-size="11" fill="var(--svg-muted)">先验知识与渲染耦合在 M 中</text>
 
             <rect x="16" y="42" width="110" height="44" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.4" />
             <text x="71" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">提示词 p</text>
@@ -971,7 +971,7 @@
             <line x1="126" y1="116" x2="200" y2="98" stroke="var(--svg-stroke-strong)" stroke-width="1.5" marker-end="url(#arrow-zh)" />
 
             <rect x="206" y="48" width="275" height="84" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-warm)" stroke-width="1.6" />
-            <text x="343" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">巨型静态模型权重 M</text>
+            <text x="343" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">神经模型权重 M</text>
             <text x="343" y="93" text-anchor="middle" font-size="11" fill="var(--svg-warm)">K_U(M) ~ 10¹⁰–10¹¹ 比特（GB 级）</text>
             <text x="343" y="114" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">无窄符号通道 · 像素/潜空间并行注入纹理</text>
 
@@ -987,8 +987,8 @@
             <line x1="16" y1="156" x2="724" y2="156" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="5 5" />
 
             <!-- 路径二 -->
-            <text x="16" y="179" font-size="12.5" font-weight="700" fill="var(--svg-text)">路径二：智能体 + 传统渲染内核（两阶段解耦）</text>
-            <text x="452" y="179" font-size="11" fill="var(--svg-accent)">产出 a* 后，重放阶段可彻底丢弃智能体 A</text>
+            <text x="16" y="179" font-size="12.5" font-weight="700" fill="var(--svg-text)">路径二：智能体 + 确定性渲染内核</text>
+            <text x="452" y="179" font-size="11" fill="var(--svg-accent)">得到 a* 后，重放阶段不再需要智能体 A</text>
 
             <rect x="12" y="192" width="276" height="106" rx="8" fill="none" stroke="var(--svg-muted)" stroke-width="1.2" stroke-dasharray="4 4" />
             <text x="150" y="290" text-anchor="middle" font-size="10" fill="var(--svg-muted)">创作/搜索阶段（重放还原时不再需要）</text>
@@ -1001,7 +1001,7 @@
 
             <rect x="138" y="204" width="138" height="66" rx="7" fill="var(--svg-box-alt)" stroke="var(--svg-stroke-strong)" stroke-width="1.4" />
             <text x="207" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">智能体 A</text>
-            <text x="207" y="244" text-anchor="middle" font-size="10" fill="var(--svg-muted)">前沿 LLM 或人类大脑</text>
+            <text x="207" y="244" text-anchor="middle" font-size="10" fill="var(--svg-muted)">LLM 或人类创作者</text>
             <text x="207" y="259" text-anchor="middle" font-size="10" fill="var(--svg-warm)">K_U(A) ≫ K_U(M)</text>
 
             <line x1="276" y1="237" x2="318" y2="237" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#arrow-accent-zh)" />
@@ -1023,35 +1023,35 @@
             <text x="667" y="260" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">（当 E = ∅）</text>
           </svg>
           <figcaption>
-            <strong>图 1.</strong> 两条视觉生成路径的形式化计算图。路径一将经验世界先验与像素渲染高度纠缠在巨型参数 $M$ 内部；路径二通过显式中间程序 $a^*$ 将昂贵的智能搜索（$A$）与极简的形式渲染内核（$S_{\text{core}}$）彻底解耦。
+            <strong>图 1.</strong> 两条视觉生成路径的计算图对比。路径一将视觉先验和像素渲染耦合在同一组模型参数 $M$ 中；路径二通过显式程序或工程文件 $a^*$，将创作阶段的搜索过程（$A$）与轻量的渲染内核（$S_{\text{core}}$）分开。
           </figcaption>
         </figure>
 
         <h3 id="zh-sec-3-1">3.1 路径一：端到端神经视觉生成 <a class="heading-anchor" href="#zh-sec-3-1">#</a></h3>
         <p>
-          对于 $x_1 = M(p, z)$，在通用图灵机 $U$ 上至少存在两种完全合法的无损还原程序：（1）打包模型权重 $M$、提示词 $p$ 和随机源 $z$ 重新推理；（2）完全不管其生成历史，直接打包通用无损解压器（如 PNG、无损 WebP、FFV1）与压缩文件 $\text{Compress}(x_1)$。因为 $K_U(x_1)$ 是<strong>全世界所有能输出 $x_1$ 的程序中的最短长度</strong>，必然同时小于等于两者，从而得到双分支上界：
+          对于 $x_1 = M(p, z)$，在通用图灵机 $U$ 上至少存在两种合法的无损还原程序：（1）打包模型权重 $M$、提示词 $p$ 和随机源 $z$ 重新推理；（2）不管生成过程，直接打包通用无损解压器（如 PNG、无损 WebP、FFV1）与压缩文件 $\text{Compress}(x_1)$。因为 $K_U(x_1)$ 是<strong>所有能输出 $x_1$ 的程序中最短的那个</strong>，必然同时小于等于两者，从而得到双分支上界：
         </p>
         $$K_U(x_1) \le \min\Big( K_U(M) + K_U(p) + K_U(z),\; |\text{Compress}(x_1)| \Big) + c.$$
         <p>
-          为什么必须在 $\min$ 中保留 $|\text{Compress}(x_1)|$？代入真实量级便一目了然：
+          为什么要在 $\min$ 中保留 $|\text{Compress}(x_1)|$？看两个具体量级就比较清楚：
         </p>
         <ul>
           <li>
-            <strong>单样本场景：</strong> 主流文生图/视频大模型权重 $|M| \sim 10^{10}\text{–}10^{11}$ 比特（数 GB 至数十 GB），而单张 $1024 \times 1024$ 图像的无损 PNG 仅约 $1\text{ MB}$（$8 \times 10^6$ 比特）。此时生成路径上界极度宽松，起紧致约束作用的是右侧的 $|\text{Compress}(x_1)|$。
+            <strong>单样本场景：</strong> 主流文生图或视频模型权重 $|M| \sim 10^{10}\text{–}10^{11}$ 比特（数 GB 至数十 GB），而单张 $1024 \times 1024$ 图像的无损 PNG 仅约 $1\text{ MB}$（$8 \times 10^6$ 比特）。此时左侧的生成路径上界非常宽松，真正起约束作用的是右侧的 $|\text{Compress}(x_1)|$。
           </li>
           <li>
-            <strong>大批量摊销场景：</strong> 若用同一个 $M$ 配合短 $64$ 位种子 $s_i$ 生成 $N = 10^5$ 张图片，$K_U(M)$ 仅支付一次并摊薄为 $K_U(M)/N \to 0$，生成路径总长将反杀逐张无损压缩之和——这正是“生成模型本质上是数据分布压缩器”的算法信息论解释。
+            <strong>大批量摊销场景：</strong> 若用同一个 $M$ 配合短 $64$ 位种子 $s_i$ 生成 $N = 10^5$ 张图片，$K_U(M)$ 只支付一次并摊薄为 $K_U(M)/N \to 0$，生成路径总长就会小于逐张无损压缩之和。这也从算法信息论的角度说明了，为什么生成模型可以看作数据分布的压缩器。
           </li>
           <li>
-            <strong>输出 $x_1$ 包含的信息比输入 $p$ 多吗？</strong> 在标准无条件意义下，绝大多数情况下 $K_U(x_1) \gg K_U(p)$（往往相差 $3\text{–}5$ 个数量级）。这并未违反信息不增原理：$p$ 充当低比特的<strong>检索索引</strong>，从庞大的先验知识库 $M$ 中提取并组合海量视觉细节，而 $z$ 负责打破自然语言的高度欠约束。一旦将模型 $M$ 作为已知条件，条件复杂度立即收缩为
+            <strong>输出 $x_1$ 包含的信息比输入 $p$ 多吗？</strong> 在无条件意义下，绝大多数情况下都有 $K_U(x_1) \gg K_U(p)$（往往相差 $3\text{–}5$ 个数量级）。这并不违反信息不增原理：$p$ 相当于一个短索引，用来从先验模型 $M$ 中提取并组合视觉细节，而 $z$ 负责补足自然语言没有写明的部分。一旦将模型 $M$ 作为已知条件，条件复杂度收缩为
             $$K_U(x_1 \mid M) \le K_U(p) + K_U(z) + c,$$
-            使用 $64$-bit 伪随机种子时最多仅比 $p$ 多出几十比特，而注入真随机高维噪声时仍可引入可观的新增熵。
+            使用 $64$-bit 伪随机种子时最多只比 $p$ 多出几十比特，而注入真随机高维噪声时仍会引入较大的额外信息量。
           </li>
         </ul>
 
-        <h3 id="zh-sec-3-2">3.2 路径二：程序化代码渲染与智能体操控 <a class="heading-anchor" href="#zh-sec-3-2">#</a></h3>
+        <h3 id="zh-sec-3-2">3.2 路径二：程序化代码与智能体渲染 <a class="heading-anchor" href="#zh-sec-3-2">#</a></h3>
         <p>
-          路径二在结构上分为两阶段。在<strong>创作阶段</strong>，智能体 $A$ 与软件 $S$ 构成闭环视觉反馈（边画边看、不断修正），产生原始操作轨迹 $a_{\text{raw}}$。但关键在于，一旦创作完成，<strong>重放阶段完全不再需要闭环反馈与智能体 $A$</strong>：剔除撤销步骤和被完全遮挡的废笔触后，得到最小等价工程/脚本 $a^*$，由实际调用的最小图形/物理内核 $S_{\text{core}}$ 开环确定性执行：$x_2 = S_{\text{core}}(a^*, E, r_S)$。
+          路径二在结构上分为两阶段。在<strong>创作阶段</strong>，智能体 $A$ 与软件 $S$ 构成闭环视觉反馈（边画边看、不断修正），产生原始操作轨迹 $a_{\text{raw}}$。不过一旦创作完成，<strong>重放阶段就不再需要闭环反馈和智能体 $A$</strong>：剔除撤销步骤和被遮挡的无效笔触后，得到最小等价工程/脚本 $a^*$，由实际调用的最小图形/物理内核 $S_{\text{core}}$ 开环确定性执行：$x_2 = S_{\text{core}}(a^*, E, r_S)$。
         </p>
         <p>
           因此，路径二拥有<strong>三条</strong>无条件复杂度上界：
@@ -1062,34 +1062,34 @@
           K_U(x_2) &\le |\text{Compress}(x_2)| + c && \text{（直接像素压缩）}
         \end{aligned}$$
         <p>
-          第二条<strong>脱钩重放上界</strong>是整场对比的转折点：尽管 $K_U(A)$（万亿参数大模型或人类大脑）甚至比 $K_U(M)$ 更庞大，但<strong>编译出 $a^*$ 后即可彻底丢弃 $A$</strong>，仅保留极简的数学与光学渲染内核 $S_{\text{core}}$（贝塞尔光栅化、图层混合、光线追踪方程，约 $10^4\text{–}10^6$ 比特，比 $M$ 小 $4\text{–}6$ 个数量级）。
+          第二条<strong>脱钩重放上界</strong>是两种路线差异的关键所在：尽管智能体 $A$（大语言模型或人类大脑）本身的复杂度 $K_U(A)$ 可能比 $K_U(M)$ 更大，但<strong>一旦写出了 $a^*$，重放时就不再需要 $A$</strong>，只需要保留小得多的渲染内核 $S_{\text{core}}$（如贝塞尔曲线光栅化、图层混合、光线追踪等核心代码，约 $10^4\text{–}10^6$ 比特，比 $M$ 小 $4\text{–}6$ 个数量级）。
         </p>
         <p>
-          路径二内部依据 $a^*$ 与 $E$ 的形态分化为两种截然不同的状态：
+          在路径二内部，根据 $a^*$ 和 $E$ 的使用方式，复杂度会出现两种不同的情况：
         </p>
         <ul>
           <li>
             <strong>形态 A（程序化 / 矢量 / 3D 脚本，$E = \emptyset$，$a^*$ 精简）：</strong>
-            典型代表是 LLM Agent 编写 SVG、HTML、Manim 或 Blender 代码。若渲染种子确定（$K_U(r_S) = O(1)$），$K_U(x_2)$ 可远小于 PNG 文件体积；即便将分辨率 $R$ 放大 $100$ 倍，也仅需修改脚本中的宽高整数，复杂度仅增长 $O(\log R)$。
+            典型例子是 LLM Agent 编写 SVG、HTML、Manim 或 Blender 代码。若渲染种子确定（$K_U(r_S) = O(1)$），$K_U(x_2)$ 可远小于 PNG 文件体积；即便将分辨率 $R$ 放大 $100$ 倍，也只需修改脚本中的宽高整数，复杂度仅增长 $O(\log R)$。
           </li>
           <li>
-            <strong>形态 B（重度手绘厚涂 / 照片拼贴，海量 $a^*$ 或真实照片素材 $E$）：</strong>
-            当人类画师耗时数十小时绘制数万条高熵笔触，或导入真实扫描素材 $E$ 时，$K_U(a^*) + K_U(E)$ 膨胀至像素压缩同量级甚至更高；且由于反复覆写遮盖，原始创作轨迹往往伴随剧烈的信息耗散：$K_U(a_{\text{raw}}) \gg K_U(x_2)$。
+            <strong>形态 B（重度手绘厚涂 / 照片拼贴，大量笔触操作 $a^*$ 或真实照片素材 $E$）：</strong>
+            当人类画师耗时数十小时绘制数万条高熵笔触，或导入真实扫描素材 $E$ 时，$K_U(a^*) + K_U(E)$ 会增长到像素压缩同量级甚至更高；同时由于反复覆写遮盖，原始创作轨迹包含的信息量往往远大于最终画面：$K_U(a_{\text{raw}}) \gg K_U(x_2)$。
           </li>
         </ul>
 
-        <h2 id="zh-sec-4">4. 形式化对比：有机世界复杂度上限 vs. 结构化世界下限 <a class="heading-anchor" href="#zh-sec-4">#</a></h2>
+        <h2 id="zh-sec-4">4. 对比分析：有机世界的预算上限与结构化世界的下界 <a class="heading-anchor" href="#zh-sec-4">#</a></h2>
         <p>
-          为严格论证两条路径的互补性，我们形式化刻画分辨率 $R$ 下的两类视觉世界，并比较两条路径的可达输出集：$\mathcal{R}_1(p) := \{ M(p, z) : z \in \mathcal{Z} \}$ 与无外部照片素材（$E = \emptyset$）、短渲染种子（$K_U(r_S) = O(1)$）、前缀码动作预算为 $B$ 的路径二可达集 $\mathcal{R}_2(B) := \{ S_{\text{core}}(a, r_S) : |a| \le B \}$。
+          为了把两条路径各自的适用范围说清楚，下面先定义分辨率 $R$ 下的两类目标场景，并比较两条路径的可达输出集：$\mathcal{R}_1(p) := \{ M(p, z) : z \in \mathcal{Z} \}$ 与无外部照片素材（$E = \emptyset$）、短渲染种子（$K_U(r_S) = O(1)$）、前缀码动作预算为 $B$ 的路径二可达集 $\mathcal{R}_2(B) := \{ S_{\text{core}}(a, r_S) : |a| \le B \}$。
         </p>
 
         <div class="formal-box">
-          <div class="formal-box-title"><span class="box-label">定义 2</span> 有机世界与结构化世界的形式化划分</div>
+          <div class="formal-box-title"><span class="box-label">定义 2</span> 有机世界与结构化世界</div>
           <ul>
             <li>
-              <strong>有机世界目标集 $\mathcal{V}_R^{\text{org}}(p)$：</strong> 富含非解析经验微细节的真实自然界摄影与视频（皮肤毛孔、不对称皱纹、杂乱植被、风化表面）。相对于任意精简解析图形内核 $S_{\text{core}}$，其中任意真实样本都满足高复杂度门槛 $\Theta_{\text{org}}(R)$（常规视觉尺度下通常在 $10^5\text{–}10^7$ 比特量级）：
+              <strong>有机世界目标集 $\mathcal{V}_R^{\text{org}}(p)$：</strong> 包含大量不规则自然细节的真实摄影与视频（皮肤毛孔、不对称皱纹、杂乱植被、风化表面）。相对于任意精简解析图形内核 $S_{\text{core}}$，其中任意真实样本都满足较高的复杂度下界 $\Theta_{\text{org}}(R)$（常规视觉尺度下通常在 $10^5\text{–}10^7$ 比特量级）：
               $$\forall x \in \mathcal{V}_R^{\text{org}}(p),\quad K_U(x \mid S_{\text{core}}) \ge \Theta_{\text{org}}(R).$$
-              <em>（该定义排除了低 $K_U$ 的 Perlin 噪声等伪随机程序化纹理，聚焦高经验熵的真实自然界对象。）</em>
+              <em>（该定义排除了低 $K_U$ 的 Perlin 噪声等伪随机程序化纹理，聚焦高经验熵的真实自然对象。）</em>
             </li>
             <li>
               <strong>结构化世界目标族 $\mathcal{X}_{\text{struct}}$：</strong> 由精确几何、排版、符号规则或解析光学生成的同场景不同分辨率序列 $\{x^{(R)}\}$，满足 $x^{(R)} = S_{\text{core}}(a^*, R)$（场景程序 $a^*$ 不随分辨率 $R$ 增长），其真实柯尔莫哥洛夫复杂度至多呈对数增长：
@@ -1098,16 +1098,16 @@
           </ul>
         </div>
 
-        <h3 id="zh-sec-4-1">4.1 前者如何突破有机世界的交互预算复杂度上限 <a class="heading-anchor" href="#zh-sec-4-1">#</a></h3>
+        <h3 id="zh-sec-4-1">4.1 神经生成如何越过有机世界的预算上限 <a class="heading-anchor" href="#zh-sec-4-1">#</a></h3>
 
         <div class="formal-box">
-          <div class="formal-box-title"><span class="box-label">引理 1 与推论 1</span> 动作通道信息瓶颈与有机世界不可达性</div>
+          <div class="formal-box-title"><span class="box-label">引理 1 与推论 1</span> 动作通道上界与可达性限制</div>
           <p>
             对路径二在无外部照片资产（$E = \emptyset$）且动作预算 $|a| \le B$ 下生成的任意输出 $x_2 \in \mathcal{R}_2(B)$，存在与 $B$ 无关的微小常数 $c'$ 使得：
           </p>
           $$\sup_{x_2 \in \mathcal{R}_2(B)} K_U(x_2 \mid S_{\text{core}}) \le B + c'.$$
           <p>
-            由此推论，只要真实有机图像的经验复杂度门槛超过交互预算（$\Theta_{\text{org}}(R) \gt B + c'$），路径二便绝对无法抵达有机世界目标集：
+            由此可得，只要真实有机图像的复杂度门槛超过交互预算（$\Theta_{\text{org}}(R) \gt B + c'$），路径二就无法生成 $\mathcal{V}_R^{\text{org}}(p)$ 中的样本：
           </p>
           $$\mathcal{R}_2(B) \cap \mathcal{V}_R^{\text{org}}(p) = \emptyset.$$
           <p>
@@ -1116,46 +1116,46 @@
         </div>
 
         <p>
-          引理 1 揭示了一条冷酷的数学铁律：无论智能体 $A$ 多么聪明，所有不能由固定内核 $S_{\text{core}}$ 推导出的新细节，都必须一比特一比特挤过宽度为 $B$ 的窄通道 $a$。若 LLM Agent 输出 $2{,}000$ 个 token 的软件指令（压缩后 $\lesssim 10^4$ 比特），其渲染结果相对于内核的复杂度就被死死锁在 $10^4 + c'$ 比特以内——在视觉上直接表现为“过于规整、缺乏有机微纹理的 CG 感”。
+          引理 1 说明了一个直接的限制：不管智能体 $A$ 的能力有多强，凡是不能从固定内核 $S_{\text{core}}$ 推导出来的画面细节，都必须通过长度不超过 $B$ 的操作序列 $a$ 来传递。如果 LLM Agent 输出约 $2{,}000$ 个 token 的渲染脚本（压缩后 $\lesssim 10^4$ 比特），生成结果相对于内核的复杂度就不会超过 $10^4 + c'$ 比特。在画面上，这往往表现为细节不足、过于规整的合成感。
         </p>
 
         <div class="formal-box">
-          <div class="formal-box-title"><span class="box-label">命题 1</span> 神经视觉生成突破在线交互预算上限</div>
+          <div class="formal-box-title"><span class="box-label">命题 1</span> 神经视觉生成越过在线动作预算上限</div>
           <p>
-            路径一绕开了窄符号通道 $B$，借助离线预训练积累的庞大经验先验 $K_U(M \mid S_{\text{core}}) \gg \Theta_{\text{org}}(R) \gt B + c'$ 直接在稠密像素/潜空间并行注入高熵细节，从而突破路径二的预算上限：
+            路径一不经过窄符号通道 $B$，而是直接利用预训练模型 $M$ 中的统计先验（$K_U(M \mid S_{\text{core}}) \gg \Theta_{\text{org}}(R) \gt B + c'$）在像素或潜空间中并行生成细节，因此可以越过路径二的在线预算上限：
           </p>
           $$\sup_{x_1 \in \mathcal{R}_1(p)} K_U(x_1 \mid S_{\text{core}}) \;\ge\; \Theta_{\text{org}}(R) \;\gt\; B + c' \;\ge\; \sup_{x_2 \in \mathcal{R}_2(B)} K_U(x_2 \mid S_{\text{core}}),$$
           <p>
-            在 $O(1)$ 步前向推理内即可实现 $\mathcal{R}_1(p) \cap \mathcal{V}_R^{\text{org}}(p) \neq \emptyset$（并未违反信息守恒，而是以离线参数空间 $K_U(M)$ 置换了在线交互预算 $B$）。
+            只需 $O(1)$ 步前向推理就有可能使 $\mathcal{R}_1(p) \cap \mathcal{V}_R^{\text{org}}(p) \neq \emptyset$。这并不违反信息不增原理，本质上是用离线训练好的模型参数 $K_U(M)$ 替代了在线交互预算 $B$。
           </p>
         </div>
 
         <p>
-          <strong>为何真实自然图像与视频难以由简短程序从零合成？</strong> 尽管底层物理定律 $S_{\text{physics}}$（麦克斯韦方程、流体力学等）本身的 $K_U$ 很短，但存在两道不可逾越的物理与计算鸿沟：（1）<strong>高熵偶然初值与边界条件</strong>——真实画面编码了宇宙与生物界几十亿年混沌演化沉淀下来的偶然状态（某张面孔独有的皱纹、墙面风化裂痕），无法由简短规则推导；（2）<strong>天文级的逻辑深度（计算不可约性）</strong>——即便湍流、布料褶皱等微观规则简短，正向模拟出真实视频的计算步数也大到完全不可行。
+          <strong>为什么真实自然图像和视频很难用短程序从零合成？</strong> 尽管底层物理方程 $S_{\text{physics}}$（如麦克斯韦方程、流体力学方程）本身的描述很短，但在实际中仍有两方面的困难：（1）<strong>高熵的初始与边界条件</strong>——真实画面包含大量偶然形成的物理细节（例如人脸上的皱纹、墙面的风化裂纹），这些具体状态无法从简短规则推导出来；（2）<strong>很高的逻辑深度</strong>——即便湍流、布料褶皱等局部规律本身不复杂，直接正向模拟出逼真的视频画面在计算上也难以承受。
         </p>
         <p>
-          即便是常被当作反例的好莱坞写实特效（VFX / Unreal Engine / Houdini），也恰恰印证了我们的公式 $L_2 = |S_{\text{core}}| + |a| + |E|$：电影工业实现肉眼难辨真假的写实效果，靠的绝非紧凑的纯程序化描述，而是同时大幅抬高了 $|a|$（数百名艺术家耗时数月精雕细琢）与 $|E|$（大规模导入 Megascans 实拍扫描贴图、LiDAR、真人动捕与 HDRI——本质上是直接从现实世界采样搬运高熵经验信息）。
+          电影特效（如 VFX、Unreal Engine、Houdini）有时被拿来当作反例，但它其实同样符合公式 $L_2 = |S_{\text{core}}| + |a| + |E|$：影视工业做出写实画面，并不是靠简短的纯程序化脚本，而是同时大幅增加了 $|a|$（大量美术与特效人员长时间制作）和 $|E|$（导入 Megascans 实拍扫描贴图、LiDAR 扫描、真人动捕与 HDRI 等真实采集数据），相当于直接从现实世界引入了高熵信息。
         </p>
 
-        <h3 id="zh-sec-4-2">4.2 后者如何逼近结构化世界的柯尔莫哥洛夫下限 <a class="heading-anchor" href="#zh-sec-4-2">#</a></h3>
+        <h3 id="zh-sec-4-2">4.2 程序化路径如何接近结构化世界的复杂度下界 <a class="heading-anchor" href="#zh-sec-4-2">#</a></h3>
         <p>
-          由定义 1，对任意对象 $x$，$K_U(x)$ 是所有合法无损描述/程序长度的<strong>理论下限</strong>（$|P| \ge K_U(x)$）。定义任意表示 $P$ 距离该下限的<strong>描述冗余度</strong>为 $\Delta_U(P, x) := |P| - K_U(x) \ge 0$。
+          由定义 1，对任意对象 $x$，$K_U(x)$ 是所有合法无损描述/程序长度的<strong>理论下界</strong>（$|P| \ge K_U(x)$）。定义任意表示 $P$ 距离该下界的<strong>描述冗余度</strong>为 $\Delta_U(P, x) := |P| - K_U(x) \ge 0$。
         </p>
 
         <div class="formal-box">
-          <div class="formal-box-title"><span class="box-label">命题 2</span> 程序化显式表征逼近结构化世界的柯尔莫哥洛夫下限</div>
+          <div class="formal-box-title"><span class="box-label">命题 2</span> 程序化表示接近结构化世界的复杂度下界</div>
           <p>
-            设目标为结构化图像族 $x^{(R)} = S_{\text{core}}(a^*, R) \in \mathcal{X}_{\text{struct}}$。若强推理智能体 $A$ 在图灵完备脚本接口上将 $p$ 逆向编译为等价程序 $\hat{a}$（编码次优度 $\varepsilon := |\hat{a}| - K_U(x^{(R)} \mid S_{\text{core}}, R) \ge 0$），则路径二输出的显式程序 $P_2 = (S_{\text{core}}, \hat{a}, R)$ 总长为：
+            设目标为结构化图像族 $x^{(R)} = S_{\text{core}}(a^*, R) \in \mathcal{X}_{\text{struct}}$。如果智能体 $A$ 在图灵完备的脚本接口上将 $p$ 编译为等价程序 $\hat{a}$（编码次优度 $\varepsilon := |\hat{a}| - K_U(x^{(R)} \mid S_{\text{core}}, R) \ge 0$），则路径二输出的显式程序 $P_2 = (S_{\text{core}}, \hat{a}, R)$ 总长为：
           </p>
           $$L_2(x^{(R)}) := |S_{\text{core}}| + |\hat{a}| + \log_2 R + c,$$
           <p>
-            它满足：（1）给定 $(S_{\text{core}}, R)$ 时，条件冗余度仅为 $L_2(x^{(R)} \mid S_{\text{core}}, R) - K_U(x^{(R)} \mid S_{\text{core}}, R) = \varepsilon + O(1)$；（2）在高分辨率 $R$ 足够大或跨 $N$ 张结构化场景摊销 $|S_{\text{core}}|$ 时，形成严格分层不等式：
+            它满足：（1）给定 $(S_{\text{core}}, R)$ 时，条件冗余度为 $L_2(x^{(R)} \mid S_{\text{core}}, R) - K_U(x^{(R)} \mid S_{\text{core}}, R) = \varepsilon + O(1)$；（2）当分辨率 $R$ 足够大，或将 $|S_{\text{core}}|$ 摊销到 $N$ 个结构化场景上时，有：
           </p>
           $$K_U(x^{(R)}) \;\le\; L_2(x^{(R)}) = O(\log R) + C_2 \;\ll\; \min\Big( L_1^{\text{pix}}(x^{(R)}),\; L_1^{\text{gen}}(x^{(R)}) \Big).$$
         </div>
 
         <p>
-          反观路径一，在结构化世界上两端皆不占优：其模型生成描述 $L_1^{\text{gen}} = |M| + |p| + |z| \ge K_U(M) \sim 10^{10}$ 比特对单图带有天文数字级别的常数冗余（且常因缺少符号引擎导致文字/几何误差或引入神经高频噪点，使 $K_U(x_1) \gg K_U(x^{(R)})$）；退回无损像素压缩 $L_1^{\text{pix}} = |\text{Compress}(x^{(R)})|$ 时，面对连续渐变、抗锯齿与 3D 折射光影，其长度通常随分辨率呈多项式增长（典型为 $\Omega(\sqrt{R})$ 至 $\Omega(R)$），远逊于路径二的 $O(\log R)$。
+          相比之下，路径一在结构化场景上的两条上界都不够紧凑：按模型生成来算，$L_1^{\text{gen}} = |M| + |p| + |z| \ge K_U(M) \sim 10^{10}$ 比特对单张图像有巨大的固定开销（而且容易出现文字或几何偏差以及轻微噪声，反而抬高 $K_U(x_1)$）；如果改用无损像素压缩 $L_1^{\text{pix}} = |\text{Compress}(x^{(R)})|$，面对连续渐变、抗锯齿和 3D 光影时，压缩长度通常随分辨率呈多项式增长（常见为 $\Omega(\sqrt{R})$ 到 $\Omega(R)$），高于路径二的 $O(\log R)$。
         </p>
 
         <figure class="blog-figure">
@@ -1203,23 +1203,23 @@
             <text x="692" y="92" text-anchor="end" font-size="10.2" font-weight="700" fill="var(--svg-warm)">有机复杂度门槛 Θ_org(R)</text>
 
             <text x="526" y="56" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-text)">路径一可达区域 R₁(p)</text>
-            <text x="526" y="71" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">由巨量先验 K_U(M) ≫ Θ_org(R) 支撑</text>
+            <text x="526" y="71" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">依赖先验 K_U(M) ≫ Θ_org(R)</text>
 
             <line x1="572" y1="143" x2="572" y2="194" stroke="var(--svg-warm)" stroke-width="1.4" stroke-dasharray="2 2" />
             <text x="580" y="173" font-size="9.8" font-weight="600" fill="var(--svg-warm)">R₂(B) ∩ V_Rᵒʳᵍ = ∅</text>
 
             <text x="556" y="280" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">分辨率 R = W × H（对数尺度） →</text>
 
-            <text x="370" y="304" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">核心对偶：路径二在结构化世界紧贴 O(log R) 下限；路径一在有机世界突破预算天花板 B。</text>
+            <text x="370" y="304" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">小结：路径二在结构化场景接近 O(log R) 下界；路径一在有机场景越过预算上限 B。</text>
           </svg>
           <figcaption>
-            <strong>图 2.</strong> 复杂度与描述长度随分辨率 $R$ 演化的对偶图景。<em>左图：</em>在结构化世界中，程序化表征 $L_2$ 仅随分辨率对数增长，紧贴柯尔莫哥洛夫下限 $K_U(x^{(R)})$；<em>右图：</em>在真实有机世界中，经验复杂度门槛 $\Theta_{\text{org}}(R)$ 远高于路径二的动作预算上限 $B + c'$，必须借助路径一的高容量先验 $M$ 才能跨越。
+            <strong>图 2.</strong> 复杂度与描述长度随分辨率 $R$ 变化的示意图。<em>左图：</em>在结构化场景中，程序化描述长度 $L_2$ 随分辨率对数增长，接近柯尔莫哥洛夫下界 $K_U(x^{(R)})$；<em>右图：</em>在真实有机场景中，复杂度门槛 $\Theta_{\text{org}}(R)$ 高于路径二的动作预算上限 $B + c'$，需要借助路径一的神经先验 $M$ 来覆盖。
           </figcaption>
         </figure>
 
-        <h3 id="zh-sec-4-3">4.3 优劣势总结与学习理论层面的关键修正 <a class="heading-anchor" href="#zh-sec-4-3">#</a></h3>
+        <h3 id="zh-sec-4-3">4.3 对比总结与学习理论层面的补充说明 <a class="heading-anchor" href="#zh-sec-4-3">#</a></h3>
         <p>
-          下表从复杂度视角系统对比两条路径的核心特征与优劣势：
+          下表总结了两条路径在复杂度和工程特性上的主要差异：
         </p>
 
         <div class="table-wrap">
@@ -1228,24 +1228,24 @@
               <tr>
                 <th>对比维度</th>
                 <th>路径一：端到端神经生成 ($M$)</th>
-                <th>路径二：智能体 ($A$) + 传统渲染内核 ($S$)</th>
+                <th>路径二：智能体 ($A$) + 确定性渲染内核 ($S$)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>核心计算结构</strong></td>
-                <td>单阶段黑盒映射：$x_1 = M(p, z)$</td>
-                <td>两阶段解耦：$A \to a^*$，再 $x_2 = S_{\text{core}}(a^*, E, r_S)$</td>
+                <td>单阶段直接映射：$x_1 = M(p, z)$</td>
+                <td>两阶段：$A \to a^*$，再 $x_2 = S_{\text{core}}(a^*, E, r_S)$</td>
               </tr>
               <tr>
                 <td><strong>先验与渲染机制</strong></td>
-                <td>高度纠缠在巨量权重 $M$（$10^{10}+$ bit）中</td>
-                <td>彻底解耦：巨量先验 $A$ 可丢弃，保留极简内核 $S_{\text{core}}$（$10^4\text{–}10^6$ bit）</td>
+                <td>耦合在模型权重 $M$（$10^{10}+$ bit）中</td>
+                <td>两阶段分离：先验 $A$ 可丢弃，只保留轻量内核 $S_{\text{core}}$（$10^4\text{–}10^6$ bit）</td>
               </tr>
               <tr>
                 <td><strong>单样本典型 $K_U(x)$</strong></td>
-                <td>接近图像极限无损压缩（$10^5\text{–}10^7$ bit）</td>
-                <td><strong>代码/3D 模式：</strong>极低（$O(\log R) + C_2$）<br /><strong>厚涂/照片拼贴：</strong>高（$K_U(a^*) + K_U(E)$）</td>
+                <td>接近图像无损压缩（$10^5\text{–}10^7$ bit）</td>
+                <td><strong>代码/3D 模式：</strong>很低（$O(\log R) + C_2$）<br /><strong>厚涂/照片拼贴：</strong>高（$K_U(a^*) + K_U(E)$）</td>
               </tr>
               <tr>
                 <td><strong>分辨率放缩 ($R \uparrow$)</strong></td>
@@ -1255,11 +1255,11 @@
               <tr>
                 <td><strong>主要信息瓶颈</strong></td>
                 <td>符号精确性、精准计数与复杂组合约束</td>
-                <td>窄操作通道 $B$ 锁死有机微纹理上限</td>
+                <td>窄操作通道 $B$ 限制了有机细节上限</td>
               </tr>
               <tr>
                 <td><strong>资源权衡机制</strong></td>
-                <td><strong>空间换时间：</strong>巨量 $K_U(M)$ 换 $O(1)$ 步快速采样</td>
+                <td><strong>空间换时间：</strong>较大的 $K_U(M)$ 换取 $O(1)$ 步快速采样</td>
                 <td><strong>搜索与逻辑深度换简洁：</strong>$A$ 寻找短 $a^*$，$S_{\text{core}}$ 物理计算展开</td>
               </tr>
               <tr>
@@ -1269,52 +1269,52 @@
               </tr>
               <tr>
                 <td><strong>局部精确编辑 $K_U(x' \mid x)$</strong></td>
-                <td>较高（需重调庞大 $M$，易引发非目标区域漂移）</td>
-                <td>极低：$K_U(x'_2 \mid a^*, S_{\text{core}}) = O(1)$（改参数重渲染）</td>
+                <td>较高（需重新调用 $M$，易引发非目标区域变化）</td>
+                <td>很低：$K_U(x'_2 \mid a^*, S_{\text{core}}) = O(1)$（改参数重渲染）</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="formal-box is-remark">
-          <div class="formal-box-title"><span class="box-label">关键修正</span> 为什么直接拟合显式程序或创作表征并非普适最优解？</div>
+          <div class="formal-box-title"><span class="box-label">补充说明</span> 为什么直接拟合代码或工程表征并不总是更好？</div>
           <p>
-            由命题 2 可以自然引出一个表征学习层面的设想：既然人类编写的代码、矢量层级或分层工程文件在结构化场景下远比原始像素紧致，且更贴近对象的内在生成规律，直接训练模型去拟合这类显式创作表征，是否会系统性地优于在像素空间建模？这一思路在结构化领域确实优势显著，但从理论与工程角度审视，仍受限于四项根本约束：
+            由命题 2 可以自然引出一个表征学习方面的问题：既然代码、矢量层级或分层工程文件在结构化场景下比原始像素紧凑得多，直接训练模型去拟合这类显式创作表征，是否就会系统性地优于在像素空间建模？这一思路在结构化场景中很有效，但有四个原因限制了它成为通用的替代方案：
           </p>
           <ol>
             <li>
-              <strong>“好拟合的紧致表征” $\neq$ 字面意义上的 $K_U$ 极限下界：</strong> 真正达到 $K_U(x)$ 极限的最短程序 $p^*$ 本身是极致不可压缩、算法随机且零冗余的（如同 <code>.7z</code> 压缩流）——错 1 比特即彻底崩毁，反而是神经网络最难拟合的对象。模块化代码与场景图之所以优异，是因为它们在消除像素渲染冗余的同时，保留了<strong>可读、平滑、因果解耦的“良性结构冗余”</strong>。
+              <strong>“好拟合的紧致表征” $\neq$ 字面意义上的 $K_U$ 最小值：</strong> 真正达到 $K_U(x)$ 最小值的程序 $p^*$ 几乎不可压缩、接近随机且没有冗余（类似 <code>.7z</code> 压缩流）——改动 1 比特就会导致输出完全出错，反而不利于神经网络拟合。模块化代码和场景图之所以好学，是因为它们去掉了像素层的冗余，同时保留了<strong>结构清晰、局部可解释的良性冗余</strong>。
             </li>
             <li>
-              <strong>自由手绘轨迹 $\neq$ 紧致符号代码：</strong> 矢量图与 3D 脚本固然紧凑，但写实厚涂画作的原始笔触记录包含大量草稿试错、撤销与覆写遮盖所带来的信息耗散（$K_U(a_{\text{raw}}) \gg K_U(x)$），其冗余度往往高于最终像素。
+              <strong>自由手绘轨迹 $\neq$ 紧致符号代码：</strong> 矢量图与 3D 脚本比较紧凑，但写实手绘的原始笔触记录包含大量修改、撤销和覆盖过程（$K_U(a_{\text{raw}}) \gg K_U(x)$），冗余度往往高于最终像素。
             </li>
             <li>
-              <strong>规范对称性（多对一非唯一性）与离散脆弱性：</strong> 同一张图对应无数种等价代码或笔触顺序，纯表征空间交叉熵监督容易误罚等价解法（常需结合像素空间的渲染闭环或强化学习）；同时代码空间错一个负号或括号就会导致整帧崩溃。
+              <strong>规范对称性（多对一非唯一性）与离散脆弱性：</strong> 同一张图对应许多种等价代码或笔触顺序，纯表征空间的交叉熵监督容易误罚等价解法（常需结合渲染闭环或强化学习）；此外，代码中一个负号或括号出错就可能导致渲染失败或整帧变形。
             </li>
             <li>
-              <strong>数据稀缺与逆图形学病态性：</strong> 互联网上有万亿级像素/视频，却极缺干净的 $(\text{提示词}, \text{工程代码})$ 配对数据，且从成品像素反推干净程序（Inverse Graphics）高度病态。
+              <strong>数据稀缺与逆图形学困难：</strong> 互联网上有大规模的像素和视频数据，却缺少干净的 $(\text{提示词}, \text{工程代码})$ 配对数据，而且从成品像素反推干净程序（Inverse Graphics）是一个病态逆问题。
             </li>
           </ol>
         </div>
 
-        <h2 id="zh-sec-5">5. 必然归宿：分层神经符号混合表征与世界模型 <a class="heading-anchor" href="#zh-sec-5">#</a></h2>
+        <h2 id="zh-sec-5">5. 分层神经符号混合架构与世界模型 <a class="heading-anchor" href="#zh-sec-5">#</a></h2>
         <p>
-          上述形式化分析同时排除了两种极端：纯像素拟合浪费海量容量去死记确定性的几何投影、字体光栅化与长程物体一致性，且难以支持精确局部编辑；而纯粹的显式程序化构建又在真实有机图像与视频面前撞上不可逾越的预算壁垒 $B + c' \lt \Theta_{\text{org}}(R)$。
+          上面的分析说明，两种单一方案各有明显短板：纯像素拟合需要消耗大量模型容量去学习几何投影、文字渲染和长程一致性，并且很难做精确的局部编辑；而纯程序化方法在真实自然图像和视频上会受到预算上限 $B + c' \lt \Theta_{\text{org}}(R)$ 的制约。
         </p>
         <p>
-          这也顺理成章地指向了当前视觉生成与世界模型最合理的演化方向——<strong>既非纯像素空间拟合，也非纯显式符号编码，而是“分层神经符号混合表征”</strong>：
+          因此，一种比较自然的折中思路是采用<strong>分层神经符号混合架构</strong>，将不同类型的信息拆分到两个层级：
         </p>
         <ul>
           <li>
-            <strong>上层（结构骨架）：</strong> 用紧凑、可编辑的显式表征 $a$（3D 几何、相机轨迹、物理约束、布局脚本、物体身份标识）配合轻量级形式内核 $S_{\text{core}}$，锁定低 $K_U$ 的宏观逻辑、几何精度与长程时空一致性；
+            <strong>上层（显式结构层）：</strong> 用紧凑、可编辑的显式表征 $a$（如 3D 几何、相机轨迹、物理约束、布局脚本和物体身份信息）配合轻量渲染内核 $S_{\text{core}}$，负责低 $K_U$ 的宏观结构、几何精度和长程时空一致性；
           </li>
           <li>
-            <strong>下层（有机血肉）：</strong> 用高容量的神经潜空间与生成先验 $M_\theta$（如 Latent Diffusion、视频流匹配模型或神经渲染器），以结构化骨架为条件，拟合和补全突破预算 $B$ 的高熵有机纹理、真实光影与随机微观动态。
+            <strong>下层（神经外观与细节层）：</strong> 用高容量的神经生成模型 $M_\theta$（如 Latent Diffusion、视频流匹配模型或神经渲染器），以上层渲染出的结构信息为条件，补全超出预算 $B$ 的高熵纹理、真实光影和局部细节动态。
           </li>
         </ul>
 
         <figure class="blog-figure">
-          <svg viewBox="0 0 740 280" role="img" aria-label="分层神经符号混合视觉生成架构图：上层结构骨架与下层有机血肉协同">
+          <svg viewBox="0 0 740 280" role="img" aria-label="分层神经符号混合视觉生成架构图：上层显式结构层与下层神经细节层协同">
             <defs>
               <marker id="arrow-h-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
@@ -1333,7 +1333,7 @@
 
             <!-- 上层 -->
             <rect x="174" y="18" width="404" height="104" rx="8" fill="var(--svg-box-accent)" stroke="var(--svg-accent)" stroke-width="1.6" />
-            <text x="188" y="39" font-size="10.8" font-weight="750" fill="var(--svg-accent)">上层 · 结构骨架（低 K_U · 可编辑 · 宏观逻辑一致）</text>
+            <text x="188" y="39" font-size="10.8" font-weight="750" fill="var(--svg-accent)">上层 · 显式结构层（低 K_U · 可编辑 · 宏观一致）</text>
 
             <rect x="188" y="52" width="174" height="56" rx="6" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.2" />
             <text x="275" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">紧凑显式表征 a</text>
@@ -1343,7 +1343,7 @@
             <line x1="362" y1="80" x2="390" y2="80" stroke="var(--svg-accent)" stroke-width="1.6" marker-end="url(#arrow-h-zh)" />
 
             <rect x="396" y="52" width="168" height="56" rx="6" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.2" />
-            <text x="480" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">形式渲染内核 S_core</text>
+            <text x="480" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">渲染内核 S_core</text>
             <text x="480" y="90" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">几何投影 / 深度重投影 /</text>
             <text x="480" y="102" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">结构引导条件帧</text>
 
@@ -1352,11 +1352,11 @@
 
             <!-- 下层 -->
             <rect x="174" y="158" width="404" height="96" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-warm)" stroke-width="1.6" />
-            <text x="188" y="179" font-size="10.8" font-weight="750" fill="var(--svg-warm)">下层 · 有机血肉（高熵先验 · 真实纹理与自然光影）</text>
+            <text x="188" y="179" font-size="10.8" font-weight="750" fill="var(--svg-warm)">下层 · 神经细节层（高熵先验 · 纹理与光影）</text>
 
             <rect x="188" y="192" width="376" height="48" rx="6" fill="var(--svg-box)" stroke="var(--svg-warm)" stroke-width="1.2" />
-            <text x="376" y="213" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">高容量神经生成先验 M_θ（潜空间扩散 / 流匹配 / 神经渲染）</text>
-            <text x="376" y="229" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">在结构骨架之上补全突破预算 B 的有机微观纹理与真实光影动态</text>
+            <text x="376" y="213" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">神经生成先验 M_θ（潜空间扩散 / 流匹配 / 神经渲染）</text>
+            <text x="376" y="229" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">以结构渲染为条件，补全超出预算 B 的微观纹理与光影动态</text>
 
             <line x1="578" y1="206" x2="610" y2="156" stroke="var(--svg-warm)" stroke-width="1.8" marker-end="url(#arrow-w-zh)" />
             <rect x="616" y="100" width="110" height="72" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.6" />
@@ -1364,37 +1364,37 @@
             <text x="671" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-accent)">图像 / 视频 x</text>
             <text x="671" y="160" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">精准可控 + 逼真</text>
 
-            <text x="370" y="272" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">混合形式化方程：x = M_θ( S_core(a, r_S), p, z ) —— 宏观程序比特与微观神经先验按复杂度分层协同。</text>
+            <text x="370" y="272" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">混合形式：x = M_θ( S_core(a, r_S), p, z ) —— 宏观结构用显式程序，微观细节由神经先验补全。</text>
           </svg>
           <figcaption>
-            <strong>图 3.</strong> 分层神经符号混合架构。上层由紧凑显式程序 $a$ 与形式内核 $S_{\text{core}}$ 锚定宏观几何、相机运动与物理约束；下层由神经生成先验 $M_\theta$ 补全突破符号预算 $B$ 的高熵有机纹理与真实光影。
+            <strong>图 3.</strong> 分层神经符号混合架构示意图。上层用紧凑的显式程序 $a$ 和渲染内核 $S_{\text{core}}$ 控制宏观几何、相机运动与物理约束；下层用神经生成先验 $M_\theta$ 补全超出符号预算 $B$ 的高熵纹理与光影细节。
           </figcaption>
         </figure>
 
         <p>
-          形式化地，混合架构将视觉生成写为基于程序化结构骨架的条件神经精修：
+          形式上，这种混合架构可以把视觉生成写为以程序化渲染结果为条件的神经生成过程：
         </p>
         $$x = M_\theta\!\Big(S_{\text{core}}(a, r_S),\; p,\; z\Big),$$
         <p>
-          其算法复杂度自然分解为两个正交的层次：
+          对应的复杂度可以分解为两部分：
         </p>
         $$K_U(x \mid M_\theta, S_{\text{core}}) \;\le\; \underbrace{K_U(a)}_{\text{显式宏观结构比特}} \;+\; \underbrace{K_U(p, z \mid a)}_{\text{残差有机随机细节}} \;+\; c.$$
         <p>
-          这一架构使每一类组件都精准落在自身最优的复杂度区间内：
+          这样，两类组件各自处理更适合自己的部分：
         </p>
         <ul>
           <li>
-            <strong>按复杂度密度精准分配比特：</strong> 低熵、高精度的宏观控制量（3D 几何、相机轨迹、物理律、文字布局）交由显式程序 $a$ 承载，获得 $O(\log R)$ 的紧致压缩、$O(1)$ 的可编辑性与严格的长程一致性。
+            <strong>按结构特征分工：</strong> 低熵、需要精确控制的宏观变量（如 3D 几何、相机轨迹、物理约束和文字布局）交给显式程序 $a$，实现 $O(\log R)$ 放缩、$O(1)$ 可编辑性和稳定的几何一致性。
           </li>
           <li>
-            <strong>无须撑爆预算 $B$ 即可拥抱有机真实：</strong> 高熵经验纹理、次表面散射光照与自然微动态交由神经先验 $M_\theta$ 在 $O(1)$ 步内并行补全，绕开推论 1 的不可达壁垒。
+            <strong>在不放大预算 $B$ 的前提下保留真实细节：</strong> 高熵的表面纹理、复杂光照和细微动态交给神经先验 $M_\theta$ 在 $O(1)$ 步前向推理中补全，避开推论 1 中的预算限制。
           </li>
           <li>
-            <strong>统一的测试时算力（Test-Time Compute）分配：</strong> 推理算力可自然拆分为上层的<strong>符号规划搜索</strong>（优化更简洁准确的 $a^*$）与下层的<strong>概率潜空间条件精修</strong>（使神经生成流形与结构化证据严格对齐）。
+            <strong>推理算力的合理分配：</strong> 测试时算力（Test-Time Compute）可以分成两部分——上层用于<strong>符号搜索与规划</strong>（寻找更准确简洁的 $a^*$），下层用于<strong>条件采样与精修</strong>（让神经生成结果与结构条件保持一致）。
           </li>
         </ul>
         <p>
-          站在柯尔莫哥洛夫复杂度的制高点回望，“程序化渲染”与“神经视觉生成”从未是零和博弈。<strong>符号程序负责把结构化世界的规律压缩至逼近其柯尔莫哥洛夫下限，而神经先验负责承载有机世界的高熵经验复杂性。</strong> 将二者有机统一为分层神经符号混合架构，正是下一代图像、视频与具身世界模型最坚实的数学蓝图。
+          从柯尔莫哥洛夫复杂度的角度来看，程序化渲染和神经视觉生成并不是互相替代的关系，而是各自擅长处理不同类型的问题。<strong>符号程序能用简洁、可编辑的方式表达场景中的结构化规律，而神经先验则适合补足自然世界的高熵视觉细节。</strong> 将这两层结合起来，是构建更可控、更逼真的图像、视频和具身世界模型的一条可行路径。
         </p>
 
         <h2 id="zh-sec-6">6. 引用与参考文献 <a class="heading-anchor" href="#zh-sec-6">#</a></h2>
@@ -1450,7 +1450,7 @@
     <p>
       © 2026 <a href="../../../index.html">Xi Ye</a> ·
       <span data-lang="en">Layout inspired by <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
-      <span data-lang="zh">排版风格致敬 <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
+      <span data-lang="zh">排版风格参考 <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
     </p>
   </footer>
 

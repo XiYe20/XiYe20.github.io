@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Xi'Log — Research Notes by Xi Ye</title>
-  <meta name="description" content="Technical essays and formal research notes by Xi Ye on generative models, world models, algorithmic information theory, and embodied AI." />
+  <meta name="description" content="Research notes by Xi Ye on generative models, world models, algorithmic information theory, and embodied AI." />
   <link rel="stylesheet" href="css/blog.css?v=20261220" />
 </head>
 <body class="list" data-title-en="Xi'Log — Research Notes by Xi Ye" data-title-zh="Xi'Log — 叶曦的技术博客">
@@ -65,8 +65,7 @@
       <div data-lang="en">
         <h1>Research Notes &amp; Essays</h1>
         <p>
-          Hi, this is Xi Ye. I document technical analyses, mathematical foundations, and open research thoughts
-          on generative models, video world models, representation learning, and embodied AI.
+          Hi, I'm Xi Ye. Here I share research notes on generative models, video world models, representation learning, and embodied AI.
         </p>
         <div class="home-info-links">
           <a href="../index.html">← Back to Xi Ye's Homepage</a>
@@ -78,7 +77,7 @@
       <div data-lang="zh">
         <h1>研究笔记与技术随笔</h1>
         <p>
-          你好，我是叶曦（Xi Ye）。这里记录我在生成式模型、视频世界模型、表征学习与具身智能方向上的形式化思考与技术笔记。
+          你好，我是叶曦（Xi Ye）。这里记录我在生成式模型、视频世界模型、表征学习与具身智能方向的技术笔记和研究思考。
         </p>
         <div class="home-info-links">
           <a href="../index.html">← 返回个人主页</a>
@@ -97,10 +96,10 @@
                 Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective
               </a>
             </h2>
-            <p class="entry-subtitle">Formal Bounds, Information Bottlenecks, and the Case for Hybrid Neuro-Symbolic Visual Generation</p>
+            <p class="entry-subtitle">Complexity Bounds, Information Bottlenecks, and Hybrid Neuro-Symbolic Visual Generation</p>
           </header>
           <p class="entry-content">
-            Two distinct paradigms now compete in image and video generation: end-to-end neural synthesis (diffusion, flow matching, GANs) and programmatic code-to-visual pipelines (agents driving renderers, vector graphics, or editing engines). Through formal Kolmogorov complexity bounds, we prove that neural models break through the bounded-budget complexity ceiling required by the organic world, while programmatic pipelines approach the Kolmogorov lower bound of the structured world—demonstrating why hierarchical neuro-symbolic architectures are the inevitable convergence for visual world models.
+            Image and video generation currently follows two main approaches: end-to-end neural models (diffusion, flow matching, GANs) and programmatic code-to-visual pipelines (agents or humans writing code for renderers, vector graphics, or editing tools). Using Kolmogorov complexity bounds, this note compares what each approach can and cannot represent well—why neural models handle high-entropy natural scenes under tight interaction budgets, why programmatic pipelines stay close to the description-length lower bound on structured scenes, and why combining them in a hierarchical neuro-symbolic design is a practical direction for visual world models.
           </p>
           <footer class="entry-footer">
             <span>Date: December 20, 2026 &nbsp;|&nbsp; Estimated Reading Time: 14 min &nbsp;|&nbsp; Authors: Xi Ye and Gemini Neon</span>
@@ -118,13 +117,13 @@
           <header class="entry-header">
             <h2>
               <a href="posts/kolmogorov-complexity-visual-generation/index.html" data-keep-lang>
-                程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的形式化分析
+                程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的分析
               </a>
             </h2>
-            <p class="entry-subtitle">形式化上下界、信息瓶颈与分层神经符号混合架构的必然性</p>
+            <p class="entry-subtitle">复杂度上下界、信息瓶颈与分层神经符号混合架构</p>
           </header>
           <p class="entry-content">
-            当前图像与视频生成正沿着两条截然不同的范式演进：以扩散模型、流匹配和 GAN 为代表的端到端神经生成，以及由智能体驱动渲染引擎、代码或编辑软件的程序化生成。本文从柯尔莫哥洛夫复杂度的形式化上下界出发，严格论证神经生成如何突破有机世界的交互预算复杂度上限、程序化路径如何逼近结构化世界的柯尔莫哥洛夫下限，并由此推导出分层神经符号混合表征为何是未来视觉生成与世界模型的必然归宿。
+            目前的图像与视频生成大致沿着两条路线发展：一类是以扩散模型、流匹配和 GAN 为代表的端到端神经生成，另一类是由人或智能体编写代码、调用渲染与编辑工具的程序化生成。本文借助柯尔莫哥洛夫复杂度分析这两种路线的表达边界：说明神经生成为什么能在有限交互预算下覆盖高熵的自然场景，程序化方法为什么能在结构化场景中接近描述长度下界，以及为什么将两者结合的分层神经符号架构是视觉生成与世界模型更务实的方向。
           </p>
           <footer class="entry-footer">
             <span>日期：2026 年 12 月 20 日 &nbsp;|&nbsp; 预计阅读时间：14 分钟 &nbsp;|&nbsp; 作者：Xi Ye and Gemini Neon</span>
@@ -145,7 +144,7 @@
     <p>
       © 2026 <a href="../index.html">Xi Ye</a> ·
       <span data-lang="en">Layout inspired by <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
-      <span data-lang="zh">排版风格致敬 <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
+      <span data-lang="zh">排版风格参考 <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
     </p>
   </footer>
 
