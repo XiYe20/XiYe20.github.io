@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective | Xi'Log</title>
+  <meta name="description" content="A formal Kolmogorov complexity comparison between programmatic code-to-visual rendering and neural generative models, establishing why hierarchical neuro-symbolic architectures are the future of image and video world models." />
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../../css/blog.css?v=20261220" />
+</head>
+<body
+  data-title-en="Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective | Xi'Log"
+  data-title-zh="程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的形式化分析 | Xi'Log"
+>
+  <header class="site-nav-header">
+    <nav class="nav-inner" aria-label="Blog navigation">
+      <div class="logo-group">
+        <a class="site-logo" href="../../index.html" data-keep-lang>Xi<span>'</span>Log</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <ul class="nav-menu">
+          <li>
+            <a href="../../../index.html">
+              <span data-lang="en">Homepage</span>
+              <span data-lang="zh">个人主页</span>
+            </a>
+          </li>
+          <li>
+            <a class="active" href="../../index.html" data-keep-lang>
+              <span data-lang="en">Posts</span>
+              <span data-lang="zh">文章</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=Woehn70AAAAJ" target="_blank" rel="noopener">Scholar</a>
+          </li>
+          <li>
+            <a href="https://github.com/XiYe20" target="_blank" rel="noopener">GitHub</a>
+          </li>
+        </ul>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../index.html">
+        <span data-lang="en">Home</span>
+        <span data-lang="zh">主页</span>
+      </a>
+      <span>/</span>
+      <a href="../../index.html" data-keep-lang>
+        <span data-lang="en">Blog</span>
+        <span data-lang="zh">博客</span>
+      </a>
+      <span>/</span>
+      <span data-lang="en">Kolmogorov Complexity &amp; Visual Generation</span>
+      <span data-lang="zh">柯尔莫哥洛夫复杂度与视觉生成</span>
+    </nav>
+
+    <!-- =========================================================
+         ENGLISH VERSION
+         ========================================================= -->
+    <article data-lang="en">
+      <header class="post-header">
+        <h1 class="post-title">Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective</h1>
+        <p class="post-subtitle">Formal Bounds, Information Bottlenecks, and the Case for Hybrid Neuro-Symbolic Visual Generation</p>
+        <div class="post-meta-bar">
+          <div class="post-meta">
+            <span>Date: December 20, 2026</span>
+            <span class="sep">|</span>
+            <span>Estimated Reading Time: 14 min</span>
+            <span class="sep">|</span>
+            <span>Authors: Xi Ye and Gemini Neon</span>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Article language switch">
+            <button type="button" class="lang-btn is-active" data-set-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文版</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="toc">
+        <details open>
+          <summary>Table of Contents</summary>
+          <div class="toc-inner">
+            <ul>
+              <li><a href="#en-sec-1">1. Two Paradigms of Visual Content Generation</a></li>
+              <li><a href="#en-sec-2">2. Algorithmic Information Theory &amp; Kolmogorov Complexity</a></li>
+              <li>
+                <a href="#en-sec-3">3. Formal Complexity Analysis of Both Paradigms</a>
+                <ul>
+                  <li><a href="#en-sec-3-1">3.1 Pathway 1: Generative Neural Synthesis</a></li>
+                  <li><a href="#en-sec-3-2">3.2 Pathway 2: Code-to-Visual &amp; Agent-Driven Synthesis</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#en-sec-4">4. Formal Comparison: Organic Ceiling vs. Structured Lower Bound</a>
+                <ul>
+                  <li><a href="#en-sec-4-1">4.1 Breaking the Bounded-Budget Complexity Ceiling in the Organic World</a></li>
+                  <li><a href="#en-sec-4-2">4.2 Approaching the Kolmogorov Lower Bound in the Structured World</a></li>
+                  <li><a href="#en-sec-4-3">4.3 Trade-Offs and Learning-Theoretic Caveats</a></li>
+                </ul>
+              </li>
+              <li><a href="#en-sec-5">5. Toward Hierarchical Neuro-Symbolic Visual World Models</a></li>
+              <li><a href="#en-sec-6">6. Citation &amp; References</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="post-content">
+        <p>
+          Modern image and video generation is rapidly splitting into two remarkably different paradigms.
+          On one side stand <strong>end-to-end generative neural models</strong>—latent diffusion, flow matching, and GANs—that map text prompts and stochastic noise directly into photorealistic pixel arrays or video tensors.
+          On the other side stand <strong>programmatic, code-to-visual pipelines</strong>, where a human designer or a frontier multimodal LLM agent translates high-level intent into executable code, vector markup, 3D scene scripts, or structured editing macros executed by a deterministic renderer.
+        </p>
+        <p>
+          Debates between these two camps often remain anecdotal: neural generators excel at photorealism yet struggle with exact geometry, counting, and editing; code-driven pipelines yield crisp, editable graphics yet look stubbornly synthetic on natural scenes.
+          In this post, we formulate both paradigms through the lens of <strong>Kolmogorov complexity</strong> ($K_U$).
+          Doing so reveals that their strengths and failure modes are not engineering accidents—they are consequences of a precise mathematical duality that points directly toward <strong>hierarchical neuro-symbolic visual generation</strong> as the inevitable convergence for future image and video world models.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$U$</td>
+                <td>A fixed prefix-free Universal Turing Machine (reference programming language).</td>
+              </tr>
+              <tr>
+                <td>$K_U(x),\, K_U(x \mid y)$</td>
+                <td>Prefix Kolmogorov complexity of $x$, and conditional complexity of $x$ given $y$.</td>
+              </tr>
+              <tr>
+                <td>$p,\, x$</td>
+                <td>Natural language prompt $p$ and generated visual artifact (image or video) $x \in \mathcal{I}_R$.</td>
+              </tr>
+              <tr>
+                <td>$R$</td>
+                <td>Spatio-temporal pixel resolution ($W \times H$ for images; $T \times W \times H$ for video).</td>
+              </tr>
+              <tr>
+                <td>$M,\, z$</td>
+                <td>Trained neural generator weights $M$ and stochastic latent/noise input $z \in \mathcal{Z}$ (or PRNG seed $s$).</td>
+              </tr>
+              <tr>
+                <td>$A,\, S_{\text{core}}$</td>
+                <td>Intelligent agent $A$ (human or LLM) and minimal formal graphics/physics rendering kernel $S_{\text{core}}$.</td>
+              </tr>
+              <tr>
+                <td>$a,\, a^*,\, B$</td>
+                <td>Action trace / scene script $a$, minimal equivalent project representation $a^*$, and prefix-free action budget $B$.</td>
+              </tr>
+              <tr>
+                <td>$E,\, r_S$</td>
+                <td>External imported assets $E$ (scanned textures, stock photos, HDRIs) and renderer random seed $r_S$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="en-sec-1">1. Two Paradigms of Visual Content Generation <a class="heading-anchor" href="#en-sec-1">#</a></h2>
+        <p>
+          Given a natural language specification $p$, let $\mathcal{V}_R(p) \subseteq \mathcal{I}_R$ denote the set of valid images or videos at resolution $R$ that faithfully satisfy $p$. Contemporary visual synthesis attacks the problem of producing $x \in \mathcal{V}_R(p)$ via two structurally distinct pathways:
+        </p>
+        <ul>
+          <li>
+            <strong>Pathway 1 — Generative Neural Synthesis ($\text{Prompt} \xrightarrow{M,\, z} \text{Pixels}$):</strong>
+            A monolithic neural network $M$ (e.g., Diffusion, Flow Matching, or GAN), trained on billions of real-world images or video clips, maps $p$ and a stochastic latent variable $z$ directly into a visual output $x_1 = M(p, z)$ in a bounded number of forward steps ($O(1)$ inference passes). Semantic knowledge, material textures, and implicit rendering physics are distributed across billions of learned weights.
+          </li>
+          <li>
+            <strong>Pathway 2 — Code-to-Visual &amp; Agent-Driven Synthesis ($\text{Prompt} \xrightarrow{A} \text{Code/Actions} \xrightarrow{S} \text{Pixels}$):</strong>
+            An intelligent agent $A$—either a human artist/engineer or a frontier LLM agent—iteratively invokes traditional rendering or editing software $S$ (e.g., Blender, Three.js, Manim, SVG/HTML, CAD, or Photoshop) to produce an explicit symbolic program or project state $a$. A deterministic graphics or physics engine then renders $a$ (optionally using external assets $E$ and a renderer seed $r_S$) into $x_2 = S(a, E, r_S)$.
+          </li>
+        </ul>
+        <p>
+          To compare these two pathways rigorously—without conflating visual plausibility, representation compactness, and compute cost—we need a machine-independent language for measuring how much information a single visual artifact contains and where that information originates.
+        </p>
+
+        <h2 id="en-sec-2">2. Algorithmic Information Theory &amp; Kolmogorov Complexity <a class="heading-anchor" href="#en-sec-2">#</a></h2>
+        <p>
+          Unlike Shannon entropy, which measures the average uncertainty of a random variable over a probability distribution, <strong>Kolmogorov complexity</strong> (independently formulated by Solomonoff, Kolmogorov, and Chaitin) measures the intrinsic information content of a <em>single</em> concrete object $x \in \{0, 1\}^*$: the length in bits of the shortest self-delimiting program that outputs $x$ and halts.
+        </p>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">Definition 1</span> Prefix Kolmogorov Complexity</div>
+          <p>
+            Fix a prefix-free Universal Turing Machine $U$. The <strong>Kolmogorov complexity</strong> of a finite binary string $x$ is
+          </p>
+          $$K_U(x) := \min \{ |q| : U(q) = x \},$$
+          <p>
+            and its <strong>conditional Kolmogorov complexity</strong> given auxiliary input $y$ is $K_U(x \mid y) := \min \{ |q| : U(q, y) = x \}$.
+          </p>
+        </div>
+
+        <p>
+          A simple illustration sharpens intuition: a $20{,}000$-bit alternating string <code>0101...01</code> has tiny complexity ($K_U \approx \log_2 n + O(1)$), whereas a truly random coin-flip string is <em>incompressible</em> ($K_U(x) \ge |x|$). Crucially, the first million digits of $\pi$ <em>look</em> statistically random yet possess tiny $K_U$ because a short algorithm generates them exactly. Four foundational properties govern our entire analysis:
+        </p>
+        <ol>
+          <li>
+            <strong>Invariance Theorem — and the Finite-Object Trap:</strong>
+            For any two universal machines $U$ and $V$, $|K_U(x) - K_V(x)| \le c_{U,V}$, where $c_{U,V}$ is the length of a simulator for $V$ written in $U$. Asymptotically as $|x| \to \infty$, this constant vanishes. For a <em>finite</em> $3\text{ MB}$ image, however, baking a $10\text{ GB}$ diffusion model $M$ into the reference machine $V$ hides $K_U(M)$ inside $c_{U,V}$—effectively cheating with the measuring ruler. We must therefore strictly separate unconditional $K_U(x)$ (under a minimal reference machine $U$) from conditional $K_U(x \mid M)$.
+          </li>
+          <li>
+            <strong>Uncomputability &amp; Upper Semi-Computability:</strong>
+            No algorithm can compute $K_U(x)$ exactly for arbitrary $x$ (reducible to the Halting Problem). However, $K_U(x)$ is <em>upper semi-computable</em>: every valid lossless program outputting $x$ establishes a concrete upper bound $|P| = |\text{Decoder}| + |\text{Encoded Data}| \ge K_U(x)$. Taking the minimum over candidate programs yields a monotonically tighter sequence $u_1 \ge u_2 \ge \dots \ge K_U(x)$—yet we can never prove we have reached the exact floor.
+          </li>
+          <li>
+            <strong>Algorithmic Data Processing Inequality (Information Non-Increase):</strong>
+            For any computable deterministic function $f$,
+            $$K_U(f(p)) \le K_U(p) + K_U(f) + c.$$
+            Algorithmic information cannot appear out of thin air: whenever $K_U(x) \gg K_U(p)$, the excess bits must enter through a complex mapping $K_U(f)$ or an external stochastic input.
+          </li>
+          <li>
+            <strong>Bennett's Logical Depth:</strong>
+            $K_U(x)$ measures <em>program length</em>, not <em>compute time</em>. Bennett's <strong>logical depth</strong> measures the runtime required by a near-shortest program to produce $x$, cleanly distinguishing <em>organized physical complexity</em> (short program + heavy computation, such as path tracing or fluid simulation) from <em>pure randomness</em> (long program + trivial printout).
+          </li>
+        </ol>
+
+        <h2 id="en-sec-3">3. Formal Complexity Analysis of Both Paradigms <a class="heading-anchor" href="#en-sec-3">#</a></h2>
+        <p>
+          Comparing the formal computation graphs of Pathway 1 and Pathway 2 immediately exposes why their complexity decompositions behave so differently.
+        </p>
+
+        <figure class="blog-figure">
+          <svg viewBox="0 0 740 310" role="img" aria-label="Computation graphs comparing monolithic neural synthesis and decoupled agent-plus-renderer synthesis">
+            <defs>
+              <marker id="arrow-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-stroke-strong)" />
+              </marker>
+              <marker id="arrow-accent-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+            </defs>
+
+            <!-- Pathway 1 Row -->
+            <text x="16" y="24" font-size="12.5" font-weight="700" fill="var(--svg-text)">Pathway 1: Monolithic Generative Neural Synthesis</text>
+            <text x="415" y="24" font-size="11" fill="var(--svg-muted)">World knowledge &amp; rendering entangled in M</text>
+
+            <rect x="16" y="42" width="110" height="44" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <text x="71" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">Prompt p</text>
+            <text x="71" y="77" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">~10² bits</text>
+
+            <rect x="16" y="96" width="110" height="40" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <text x="71" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">Noise z / Seed s</text>
+            <text x="71" y="128" text-anchor="middle" font-size="10" fill="var(--svg-muted)">64 bits or high-entropy</text>
+
+            <line x1="126" y1="64" x2="200" y2="82" stroke="var(--svg-stroke-strong)" stroke-width="1.5" marker-end="url(#arrow-en)" />
+            <line x1="126" y1="116" x2="200" y2="98" stroke="var(--svg-stroke-strong)" stroke-width="1.5" marker-end="url(#arrow-en)" />
+
+            <rect x="206" y="48" width="275" height="84" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-warm)" stroke-width="1.6" />
+            <text x="343" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Monolithic Weights M</text>
+            <text x="343" y="93" text-anchor="middle" font-size="11" fill="var(--svg-warm)">K_U(M) ~ 10¹⁰–10¹¹ bits (GBs)</text>
+            <text x="343" y="114" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">No narrow bottleneck · Direct parallel synthesis</text>
+
+            <line x1="481" y1="90" x2="578" y2="90" stroke="var(--svg-stroke-strong)" stroke-width="1.6" marker-end="url(#arrow-en)" />
+            <text x="530" y="81" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">O(1) passes</text>
+
+            <rect x="584" y="56" width="140" height="68" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.5" />
+            <text x="654" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Output x₁</text>
+            <text x="654" y="101" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Dense pixel/video</text>
+            <text x="654" y="115" text-anchor="middle" font-size="10" fill="var(--svg-muted)">10⁵–10⁷ bits (single)</text>
+
+            <!-- Divider -->
+            <line x1="16" y1="156" x2="724" y2="156" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="5 5" />
+
+            <!-- Pathway 2 Row -->
+            <text x="16" y="179" font-size="12.5" font-weight="700" fill="var(--svg-text)">Pathway 2: Decoupled Agent + Formal Renderer</text>
+            <text x="415" y="179" font-size="11" fill="var(--svg-accent)">Agent A discarded after compiling a*</text>
+
+            <!-- Search Zone Dashed Box -->
+            <rect x="12" y="192" width="276" height="106" rx="8" fill="none" stroke="var(--svg-muted)" stroke-width="1.2" stroke-dasharray="4 4" />
+            <text x="150" y="290" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Creation / Search Phase (Not needed for replay)</text>
+
+            <rect x="22" y="208" width="84" height="58" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <text x="64" y="233" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">Prompt p</text>
+            <text x="64" y="249" text-anchor="middle" font-size="10" fill="var(--svg-muted)">+ intent</text>
+
+            <line x1="106" y1="237" x2="132" y2="237" stroke="var(--svg-stroke-strong)" stroke-width="1.5" marker-end="url(#arrow-en)" />
+
+            <rect x="138" y="204" width="138" height="66" rx="7" fill="var(--svg-box-alt)" stroke="var(--svg-stroke-strong)" stroke-width="1.4" />
+            <text x="207" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Agent A</text>
+            <text x="207" y="244" text-anchor="middle" font-size="10" fill="var(--svg-muted)">LLM or Human Brain</text>
+            <text x="207" y="259" text-anchor="middle" font-size="10" fill="var(--svg-warm)">K_U(A) ≫ K_U(M)</text>
+
+            <!-- Action Bottleneck -->
+            <line x1="276" y1="237" x2="318" y2="237" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#arrow-accent-en)" />
+            <rect x="324" y="204" width="108" height="66" rx="7" fill="var(--svg-box-accent)" stroke="var(--svg-accent)" stroke-width="1.7" />
+            <text x="378" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">Code / Trace a*</text>
+            <text x="378" y="244" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">Budget |a*| ≤ B</text>
+            <text x="378" y="259" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">Info Bottleneck</text>
+
+            <!-- Replay Engine -->
+            <line x1="432" y1="237" x2="458" y2="237" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#arrow-accent-en)" />
+            <rect x="464" y="204" width="114" height="66" rx="7" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.5" />
+            <text x="521" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Kernel S_core</text>
+            <text x="521" y="243" text-anchor="middle" font-size="10" fill="var(--svg-accent)">10⁴–10⁶ bits</text>
+            <text x="521" y="258" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">(+ optional E, r_S)</text>
+
+            <line x1="578" y1="237" x2="604" y2="237" stroke="var(--svg-stroke-strong)" stroke-width="1.6" marker-end="url(#arrow-en)" />
+            <rect x="610" y="204" width="114" height="66" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.5" />
+            <text x="667" y="228" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Output x₂</text>
+            <text x="667" y="246" text-anchor="middle" font-size="10" fill="var(--svg-muted)">O(log R) scaling</text>
+            <text x="667" y="260" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">if E = ∅</text>
+          </svg>
+          <figcaption>
+            <strong>Figure 1.</strong> Formal computation graphs of the two visual synthesis paradigms. Pathway 1 entangles empirical world priors and pixel rendering inside a monolithic parameter block $M$. Pathway 2 decouples massive cognitive search ($A$) from a compact formal rendering kernel ($S_{\text{core}}$) via an explicit programmatic bottleneck $a^*$.
+          </figcaption>
+        </figure>
+
+        <h3 id="en-sec-3-1">3.1 Pathway 1: Generative Neural Synthesis <a class="heading-anchor" href="#en-sec-3-1">#</a></h3>
+        <p>
+          In Pathway 1, $x_1 = M(p, z)$ admits two fundamentally different valid programs on $U$: (i) packing the model weights $M$, prompt $p$, and noise/seed $z$ to run inference, or (ii) discarding the generative lineage completely and pairing a standard lossless image/video decoder (e.g., PNG, JPEG-XL, FFV1) with the compressed bitstring $\text{Compress}(x_1)$. Because $K_U(x_1)$ is bounded by the shortest valid program among <em>all</em> programs outputting $x_1$, we obtain the two-branch upper bound:
+        </p>
+        $$K_U(x_1) \le \min\Big( K_U(M) + K_U(p) + K_U(z),\; |\text{Compress}(x_1)| \Big) + c.$$
+        <p>
+          Why is including $|\text{Compress}(x_1)|$ inside the $\min$ essential? Consider concrete magnitudes for a single $1024 \times 1024$ image $x_1$:
+        </p>
+        <ul>
+          <li>
+            <strong>Single-sample regime:</strong> A modern diffusion or video generator has weights $|M| \sim 10^{10}\text{–}10^{11}$ bits (several to tens of GB), whereas lossless PNG/WebP compression of $x_1$ requires only $\sim 1\text{ MB}$ ($8 \times 10^6$ bits). Thus the generative bound is vastly loose for a single output, and $|\text{Compress}(x_1)|$ immediately tightens the bound by four orders of magnitude.
+          </li>
+          <li>
+            <strong>Amortized multi-sample regime:</strong> Conversely, if we generate $N = 10^5$ images $(x_1, \dots, x_N)$ using the same model $M$ and short $64$-bit PRNG seeds $s_i$, the fixed model cost $K_U(M)$ is paid only once and amortized as $K_U(M)/N \to 0$. Now the generative branch dominates $\sum_i |\text{Compress}(x_i)|$—the algorithmic essence of why generative models are distribution-level compressors.
+          </li>
+          <li>
+            <strong>Does $x_1$ contain more information than $p$?</strong> Unconditionally, almost always $K_U(x_1) \gg K_U(p)$ (typically $10^5\text{–}10^7$ bits vs. $\sim 10^2$ bits for a sentence). This does not violate information non-increase: the prompt $p$ acts as a low-bit <em>addressing query</em> retrieving empirical visual priors stored in $M$, while $z$ breaks the severe under-determination of $p$. Conditioned on $M$, however, the complexity collapses to
+            $$K_U(x_1 \mid M) \le K_U(p) + K_U(z) + c,$$
+            which adds at most $|s| \approx 64$ bits when a deterministic PRNG seed is used, or substantial entropy when true high-dimensional noise $z$ is injected.
+          </li>
+        </ul>
+
+        <h3 id="en-sec-3-2">3.2 Pathway 2: Code-to-Visual &amp; Agent-Driven Synthesis <a class="heading-anchor" href="#en-sec-3-2">#</a></h3>
+        <p>
+          Pathway 2 operates in two stages. During <strong>creation</strong>, agent $A$ interacts with software $S$ in a closed visual feedback loop—inspecting intermediate renders $x_t$ to decide action $a_{t+1}$—producing a raw trajectory $a_{\text{raw}}$. Crucially, once creation finishes, <strong>closed-loop feedback is no longer required for replay</strong>: stripping undone steps and occluded strokes leaves a minimal equivalent project/script $a^*$ executed open-loop by only the subset of graphics primitives actually invoked, $S_{\text{core}}$, yielding $x_2 = S_{\text{core}}(a^*, E, r_S)$.
+        </p>
+        <p>
+          Consequently, Pathway 2 admits <strong>three</strong> unconditional upper bounds:
+        </p>
+        $$\begin{aligned}
+          K_U(x_2) &\le K_U(A) + K_U(S) + K_U(E) + K_U(p) + K_U(r_A) + K_U(r_S) + c && \text{(Full Agent Replay)} \\
+          K_U(x_2) &\le K_U(S_{\text{core}}) + K_U(a^*) + K_U(E) + K_U(r_S) + c && \text{(Decoupled Replay)} \\
+          K_U(x_2) &\le |\text{Compress}(x_2)| + c && \text{(Pixel Compression)}
+        \end{aligned}$$
+        <p>
+          The middle inequality—the <strong>Decoupled Replay Bound</strong>—is the structural pivot of the entire comparison. Although $K_U(A)$ (a frontier trillion-parameter LLM or a human brain) is even larger than $K_U(M)$, <strong>$A$ vanishes completely once $a^*$ is compiled</strong>. All that remains is the compact mathematical kernel $S_{\text{core}}$ (rasterization, Bezier curves, compositing, path-tracing optics: $10^4\text{–}10^6$ bits, $4\text{–}6$ orders of magnitude smaller than $M$).
+        </p>
+        <p>
+          Within Pathway 2, two starkly different complexity regimes emerge depending on how $a^*$ and $E$ are used:
+        </p>
+        <ul>
+          <li>
+            <strong>Regime A (Procedural / Vector / 3D Code, $E = \emptyset$, concise $a^*$):</strong>
+            Typical of LLM agents writing SVG, HTML, Manim, or Blender scripts. With deterministic rendering ($K_U(r_S) = O(1)$), $K_U(x_2)$ can be orders of magnitude smaller than PNG size—and scaling resolution $R$ by $100\times$ only updates integer dimensions in $a^*$, growing complexity by merely $O(\log R)$.
+          </li>
+          <li>
+            <strong>Regime B (Heavy Manual Painting / Photobashing, massive $a^*$ or photographic $E$):</strong>
+            When a human artist spends dozens of hours laying down $50{,}000$ organic stylus strokes or importing photographic textures $E$, $K_U(a^*) + K_U(E)$ inflates to pixel-compression scale or beyond. Moreover, because painted-over strokes are irreversibly erased during flattening, the raw creation log suffers massive information dissipation: $K_U(a_{\text{raw}}) \gg K_U(x_2)$.
+          </li>
+        </ul>
+
+        <h2 id="en-sec-4">4. Formal Comparison: Organic Ceiling vs. Structured Lower Bound <a class="heading-anchor" href="#en-sec-4">#</a></h2>
+        <p>
+          To formalize why the two paradigms dominate complementary domains, we explicitly define two target regimes at resolution $R$ and compare the reachable sets $\mathcal{R}_1(p) := \{ M(p, z) : z \in \mathcal{Z} \}$ and $\mathcal{R}_2(B) := \{ S_{\text{core}}(a, r_S) : |a| \le B \}$ (for Pathway 2 without external photographic assets, $E = \emptyset$, under a prefix-free action bit budget $B$ and $K_U(r_S) = O(1)$).
+        </p>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">Definition 2</span> Organic vs. Structured Visual Worlds</div>
+          <ul>
+            <li>
+              <strong>Organic World $\mathcal{V}_R^{\text{org}}(p)$:</strong> Real-world photographic images and videos containing non-algorithmic empirical micro-variations (skin pores, asymmetric wrinkles, organic foliage, weathered surfaces). Formally, relative to any compact analytical graphics kernel $S_{\text{core}}$, every authentic sample satisfies a high complexity floor $\Theta_{\text{org}}(R)$ (typically $10^5\text{–}10^7$ bits at standard visual scales):
+              $$\forall x \in \mathcal{V}_R^{\text{org}}(p),\quad K_U(x \mid S_{\text{core}}) \ge \Theta_{\text{org}}(R).$$
+              <em>(This excludes low-$K_U$ procedural noise shaders such as Perlin noise, focusing on high-entropy empirical reality.)</em>
+            </li>
+            <li>
+              <strong>Structured World $\mathcal{X}_{\text{struct}}$:</strong> Rule-governed visual families $\{x^{(R)}\}$ (diagrams, UIs, CAD, typography, analytical 3D scenes) generated by a resolution-independent program $a^*$ on $S_{\text{core}}$, i.e., $x^{(R)} = S_{\text{core}}(a^*, R)$, whose true complexity grows at most logarithmically in $R$:
+              $$K_U(x^{(R)}) \le K_U(S_{\text{core}}) + K_U(a^*) + \log_2 R + c = O(\log R) + C_{\text{scene}}.$$
+            </li>
+          </ul>
+        </div>
+
+        <h3 id="en-sec-4-1">4.1 Breaking the Bounded-Budget Complexity Ceiling in the Organic World <a class="heading-anchor" href="#en-sec-4-1">#</a></h3>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">Lemma 1 &amp; Corollary 1</span> Action-Channel Bottleneck and Organic Impossibility</div>
+          <p>
+            For every output $x_2 \in \mathcal{R}_2(B)$ produced by Pathway 2 without external photographic assets ($E = \emptyset$) under action budget $|a| \le B$, there exists a small constant $c'$ independent of $B$ such that:
+          </p>
+          $$\sup_{x_2 \in \mathcal{R}_2(B)} K_U(x_2 \mid S_{\text{core}}) \le B + c'.$$
+          <p>
+            Consequently, whenever the organic empirical complexity threshold exceeds the action budget ($\Theta_{\text{org}}(R) \gt B + c'$), Pathway 2 cannot reach any authentic organic sample:
+          </p>
+          $$\mathcal{R}_2(B) \cap \mathcal{V}_R^{\text{org}}(p) = \emptyset.$$
+          <p>
+            <em>Proof.</em> If there existed $x \in \mathcal{R}_2(B) \cap \mathcal{V}_R^{\text{org}}(p)$, then $B + c' \ge K_U(x \mid S_{\text{core}}) \ge \Theta_{\text{org}}(R) \gt B + c'$, a contradiction. $\blacksquare$
+          </p>
+        </div>
+
+        <p>
+          Lemma 1 exposes an ironclad bottleneck: no matter how intelligent agent $A$ is, every bit of visual detail not already derivable from $S_{\text{core}}$ must squeeze through the narrow channel $a$ of width $B$. When an LLM agent emits $2{,}000$ tokens of Blender or Photoshop commands ($\lesssim 10^4$ compressed bits), the rendered output is mathematically trapped below $10^4 + c'$ bits relative to $S_{\text{core}}$—visually manifesting as the unmistakable "clean CG / synthetic" aesthetic.
+        </p>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">Proposition 1</span> Neural Synthesis Breaks the Local Budget Ceiling</div>
+          <p>
+            Because Pathway 1 bypasses any narrow symbolic bottleneck $B$ and injects empirical statistical priors directly from $M$ in parallel across dense spatial-temporal grids, its conditional complexity is governed by $K_U(M \mid S_{\text{core}}) \gg \Theta_{\text{org}}(R) \gt B + c'$. Thus Pathway 1 breaks through Pathway 2's online budget ceiling:
+          </p>
+          $$\sup_{x_1 \in \mathcal{R}_1(p)} K_U(x_1 \mid S_{\text{core}}) \;\ge\; \Theta_{\text{org}}(R) \;\gt\; B + c' \;\ge\; \sup_{x_2 \in \mathcal{R}_2(B)} K_U(x_2 \mid S_{\text{core}}),$$
+          <p>
+            making $\mathcal{R}_1(p) \cap \mathcal{V}_R^{\text{org}}(p) \neq \emptyset$ attainable in $O(1)$ forward passes.
+          </p>
+        </div>
+
+        <p>
+          <strong>Why do real-world photographs and videos resist compact programmatic synthesis?</strong> One might object that physical reality itself obeys compact equations (Maxwell, Navier–Stokes, quantum mechanics). Yet two barriers block compact programmatic synthesis of real video: (1) <em>Contingent initial and boundary conditions</em>—while the laws $S_{\text{physics}}$ have tiny $K_U$, real-world scenes encode high-entropy historical particulars accumulated over billions of years of chaotic evolution (a specific person's wrinkles, every crack on an asphalt road); and (2) <em>Astronomical logical depth</em>—even simple micro-scale rules (turbulence, cloth folding) exhibit computational irreducibility, making forward simulation intractable.
+        </p>
+        <p>
+          Even Hollywood VFX—often cited as evidence that photorealistic video can be constructed purely via graphics pipelines—actually confirms our bound $L_2 = |S_{\text{core}}| + |a| + |E|$: visual-effects studios achieve photorealism precisely by inflating <em>both</em> $|a|$ (hundreds of artist-months) and $|E|$ (photogrammetry Megascans, LiDAR scans, motion capture, and real HDRIs—importing empirical entropy directly from physical reality rather than synthesizing it from compact procedural rules).
+        </p>
+
+        <h3 id="en-sec-4-2">4.2 Approaching the Kolmogorov Lower Bound in the Structured World <a class="heading-anchor" href="#en-sec-4-2">#</a></h3>
+        <p>
+          By Definition 1, $K_U(x)$ is the <strong>universal lower bound</strong> on the length of every valid lossless description $P$ of $x$ ($|P| \ge K_U(x)$). Define the <strong>description redundancy</strong> of a representation $P$ as $\Delta_U(P, x) := |P| - K_U(x) \ge 0$.
+        </p>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">Proposition 2</span> Programmatic Representations Approach the Structured Lower Bound</div>
+          <p>
+            Let $x^{(R)} = S_{\text{core}}(a^*, R) \in \mathcal{X}_{\text{struct}}$, and suppose agent $A$ compiles $p$ into an equivalent script $\hat{a}$ on a Turing-complete scripting interface of $S_{\text{core}}$ with coding sub-optimality $\varepsilon := |\hat{a}| - K_U(x^{(R)} \mid S_{\text{core}}, R) \ge 0$. Then Pathway 2 yields an explicit representation $P_2 = (S_{\text{core}}, \hat{a}, R)$ of total length
+          </p>
+          $$L_2(x^{(R)}) := |S_{\text{core}}| + |\hat{a}| + \log_2 R + c$$
+          <p>
+            satisfying: (i) conditionally on $(S_{\text{core}}, R)$, redundancy is strictly bounded by $L_2(x^{(R)} \mid S_{\text{core}}, R) - K_U(x^{(R)} \mid S_{\text{core}}, R) = \varepsilon + O(1)$; and (ii) in the high-resolution regime ($R$ large) or amortized over $N$ structured scenes,
+          </p>
+          $$K_U(x^{(R)}) \;\le\; L_2(x^{(R)}) = O(\log R) + C_2 \;\ll\; \min\Big( L_1^{\text{pix}}(x^{(R)}),\; L_1^{\text{gen}}(x^{(R)}) \Big).$$
+        </div>
+
+        <p>
+          Pathway 1 fails both halves of this inequality on $\mathcal{X}_{\text{struct}}$: its generative description $L_1^{\text{gen}} = |M| + |p| + |z| \ge K_U(M) \sim 10^{10}$ bits carries an astronomical constant redundancy for individual scenes (and often suffers exact-structure errors or neural quantization noise, inflating $K_U(x_1) \gg K_U(x^{(R)})$), while falling back to lossless pixel compression $L_1^{\text{pix}} = |\text{Compress}(x^{(R)})|$ scales polynomially with resolution (typically $\Omega(\sqrt{R})$ to $\Omega(R)$ for anti-aliased contours, continuous gradients, and raytraced shading) rather than $O(\log R)$.
+        </p>
+
+        <figure class="blog-figure">
+          <svg viewBox="0 0 740 315" role="img" aria-label="Log-log style schematic comparing description length versus pixel resolution in structured and organic regimes">
+            <!-- Left Panel: Structured World -->
+            <text x="182" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">A. Structured World (X_struct)</text>
+            <rect x="44" y="34" width="295" height="225" rx="4" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.2" />
+
+            <!-- Grid lines Left -->
+            <line x1="44" y1="88" x2="339" y2="88" stroke="var(--svg-grid)" stroke-width="1" />
+            <line x1="44" y1="145" x2="339" y2="145" stroke="var(--svg-grid)" stroke-width="1" />
+            <line x1="44" y1="202" x2="339" y2="202" stroke="var(--svg-grid)" stroke-width="1" />
+
+            <!-- Axes labels Left -->
+            <text x="16" y="146" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)" transform="rotate(-90 16 146)">Description Length (log bits)</text>
+            <text x="192" y="280" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Resolution R = W × H (log scale) →</text>
+
+            <!-- Curves Left -->
+            <!-- L1^gen (flat high ~10^10) -->
+            <line x1="52" y1="54" x2="330" y2="54" stroke="var(--svg-warm)" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="326" y="48" text-anchor="end" font-size="10" font-weight="600" fill="var(--svg-warm)">L₁ᵍᵉⁿ ≈ K_U(M) (~10¹⁰)</text>
+
+            <!-- L1^pix (rises steeply) -->
+            <path d="M 55 215 Q 160 175, 330 92" fill="none" stroke="var(--svg-stroke-strong)" stroke-width="2.1" />
+            <text x="328" y="111" text-anchor="end" font-size="10" font-weight="600" fill="var(--svg-stroke-strong)">L₁ᵖⁱˣ = |Compress(x)|</text>
+
+            <!-- L2 (O(log R), stays flat & close to K_U) -->
+            <path d="M 55 196 Q 190 189, 330 183" fill="none" stroke="var(--svg-accent)" stroke-width="2.4" />
+            <text x="326" y="176" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--svg-accent)">L₂ = O(log R) + C₂</text>
+
+            <!-- True K_U lower bound -->
+            <path d="M 55 224 Q 190 218, 330 212" fill="none" stroke="var(--svg-text)" stroke-width="1.8" stroke-dasharray="3 3" />
+            <text x="326" y="230" text-anchor="end" font-size="10" font-weight="600" fill="var(--svg-text)">Lower bound K_U(x⁽ᴿ⁾)</text>
+
+            <!-- Gap bracket Left -->
+            <line x1="255" y1="186" x2="255" y2="215" stroke="var(--svg-accent)" stroke-width="1.2" />
+            <text x="249" y="204" text-anchor="end" font-size="9.5" fill="var(--svg-accent)">small ε</text>
+
+            <!-- Right Panel: Organic World -->
+            <text x="556" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">B. Organic World (V_Rᵒʳᵍ)</text>
+            <rect x="408" y="34" width="295" height="225" rx="4" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.2" />
+
+            <!-- Grid lines Right -->
+            <line x1="408" y1="88" x2="703" y2="88" stroke="var(--svg-grid)" stroke-width="1" />
+            <line x1="408" y1="145" x2="703" y2="145" stroke="var(--svg-grid)" stroke-width="1" />
+            <line x1="408" y1="202" x2="703" y2="202" stroke="var(--svg-grid)" stroke-width="1" />
+
+            <!-- Unreachable / Reachable shaded zone -->
+            <rect x="409" y="196" width="293" height="62" fill="var(--svg-box-accent)" opacity="0.65" />
+            <line x1="409" y1="196" x2="702" y2="196" stroke="var(--svg-accent)" stroke-width="2.2" stroke-dasharray="6 3" />
+            <text x="418" y="214" font-size="10" font-weight="700" fill="var(--svg-accent)">Pathway 2 Ceiling: B + c' (E = ∅)</text>
+            <text x="556" y="242" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Reachable by R₂(B)</text>
+
+            <!-- Organic Threshold curve -->
+            <path d="M 418 166 Q 555 148, 694 102" fill="none" stroke="var(--svg-warm)" stroke-width="2.4" />
+            <text x="692" y="92" text-anchor="end" font-size="10.2" font-weight="700" fill="var(--svg-warm)">Organic Floor Θ_org(R)</text>
+
+            <!-- Pathway 1 Reachable region annotation (cleanly above curve) -->
+            <text x="526" y="56" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-text)">Reachable by Pathway 1 R₁(p)</text>
+            <text x="526" y="71" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">via empirical prior K_U(M) ≫ Θ_org(R)</text>
+
+            <!-- Gap indicator (cleanly between curve and ceiling) -->
+            <line x1="572" y1="143" x2="572" y2="194" stroke="var(--svg-warm)" stroke-width="1.4" stroke-dasharray="2 2" />
+            <text x="580" y="173" font-size="9.8" font-weight="600" fill="var(--svg-warm)">R₂(B) ∩ V_Rᵒʳᵍ = ∅</text>
+
+            <text x="556" y="280" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Resolution R = W × H (log scale) →</text>
+
+            <!-- Footer legend strip -->
+            <text x="370" y="304" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">Duality: Pathway 2 tracks the O(log R) lower bound on structured scenes; Pathway 1 surpasses the budget ceiling B on organic scenes.</text>
+          </svg>
+          <figcaption>
+            <strong>Figure 2.</strong> Schematic scaling of Kolmogorov complexity and description lengths across resolution $R$. <em>Left:</em> On structured scenes, programmatic synthesis $L_2$ grows only logarithmically, staying close to the Kolmogorov lower bound $K_U(x^{(R)})$. <em>Right:</em> On authentic organic scenes, the empirical complexity floor $\Theta_{\text{org}}(R)$ lies well above Pathway 2's bounded-action ceiling $B + c'$, requiring the high-capacity empirical prior $M$ of Pathway 1.
+          </figcaption>
+        </figure>
+
+        <h3 id="en-sec-4-3">4.3 Trade-Offs and Learning-Theoretic Caveats <a class="heading-anchor" href="#en-sec-4-3">#</a></h3>
+        <p>
+          The table below synthesizes the full complexity-theoretic comparison between the two pathways.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Pathway 1: Neural Generator ($M$)</th>
+                <th>Pathway 2: Agent ($A$) + Formal Renderer ($S$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Computation Graph</strong></td>
+                <td>Single-stage monolithic map: $x_1 = M(p, z)$</td>
+                <td>Decoupled two-stage: $A \to a^*$, then $x_2 = S_{\text{core}}(a^*, E, r_S)$</td>
+              </tr>
+              <tr>
+                <td><strong>Priors vs. Rendering</strong></td>
+                <td>Entangled inside massive weights $M$ ($10^{10}+$ bits)</td>
+                <td>Decoupled: huge prior $A$ discarded; compact laws $S_{\text{core}}$ ($10^4\text{–}10^6$ bits)</td>
+              </tr>
+              <tr>
+                <td><strong>Typical Single-Sample $K_U(x)$</strong></td>
+                <td>Near lossless pixel compression ($10^5\text{–}10^7$ bits)</td>
+                <td><strong>Code/3D:</strong> Ultra-low ($O(\log R) + C_2$)<br /><strong>Painterly/Photobash:</strong> High ($K_U(a^*) + K_U(E)$)</td>
+              </tr>
+              <tr>
+                <td><strong>Resolution Scaling ($R \uparrow$)</strong></td>
+                <td>Grows substantially with synthesized micro-detail</td>
+                <td>$O(\log R)$ in procedural/vector/3D mode ($E = \emptyset$)</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Bottleneck</strong></td>
+                <td>Symbolic precision, exact counting, compositional fidelity</td>
+                <td>Narrow action channel $B$ blocks organic micro-textures</td>
+              </tr>
+              <tr>
+                <td><strong>Resource Trade-Off</strong></td>
+                <td><strong>Space for time:</strong> huge $K_U(M)$ enables $O(1)$ sampling</td>
+                <td><strong>Search &amp; logical depth for brevity:</strong> $A$ finds short $a^*$; $S_{\text{core}}$ simulates physics</td>
+              </tr>
+              <tr>
+                <td><strong>Amortization ($N \to \infty$)</strong></td>
+                <td>Per-sample cost $\to K_U(p_i) + K_U(s_i)$</td>
+                <td>Keeping $A$: $\to K_U(p_i) + K_U(r_{A,i})$; Replay-only: $\to K_U(a^*_i)$</td>
+              </tr>
+              <tr>
+                <td><strong>Local Edit Complexity $K_U(x' \mid x)$</strong></td>
+                <td>High (requires re-invoking $M$; global pixel drift risk)</td>
+                <td>$K_U(x'_2 \mid a^*, S_{\text{core}}) = O(1)$ (parametric edit &amp; re-render)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formal-box is-remark">
+          <div class="formal-box-title"><span class="box-label">Critical Caveat</span> Why Training Directly on Explicit Authoring Representations Is Not Universally Superior</div>
+          <p>
+            Proposition 2 naturally invites a representation-learning hypothesis: if human-authored code, vector hierarchies, or layered project files offer far more compact descriptions than raw pixels, generative models trained directly in this explicit authoring space might systematically outperform pixel-space modeling. While highly effective in structured domains, four theoretical and practical limitations prevent this paradigm from serving as a universal replacement:
+          </p>
+          <ol>
+            <li>
+              <strong>A good learnable representation $\neq$ the literal incompressible $K_U$ minimum:</strong> The literal shortest program $p^*$ achieving $K_U(x)$ is maximally incompressible (algorithmically random, like a <code>.7z</code> archive)—flipping one bit causes total collapse, making it <em>horrible</em> for neural networks to fit. Modular code and scene graphs excel in ML precisely because they strip away pixel redundancy while retaining <em>structured, human-interpretable redundancy</em> and causal disentanglement.
+            </li>
+            <li>
+              <strong>Freehand artistic trajectories $\neq$ compact symbolic code:</strong> While vector and 3D scripts are compact, raw painterly stroke histories accumulate extensive revision, undo, and overpainting dissipation ($K_U(a_{\text{raw}}) \gg K_U(x)$) alongside fine motor noise.
+            </li>
+            <li>
+              <strong>Gauge symmetry (non-uniqueness) &amp; discrete fragility:</strong> Thousands of distinct scripts render to the identical pixel array $x$ (penalizing valid alternatives under token cross-entropy unless paired with rendering-space RL feedback), and a single misplaced sign or bracket can catastrophically break the rendered frame.
+            </li>
+            <li>
+              <strong>Data scarcity &amp; inverse graphics:</strong> Internet-scale pixel/video data is abundant, whereas clean paired $(\text{prompt}, \text{clean code})$ supervision is scarce, and inverting pixels to programs is severely ill-posed.
+            </li>
+          </ol>
+        </div>
+
+        <h2 id="en-sec-5">5. Toward Hierarchical Neuro-Symbolic Visual World Models <a class="heading-anchor" href="#en-sec-5">#</a></h2>
+        <p>
+          Our formal complexity analysis rules out both extremes. Pure pixel-level fitting wastes massive capacity rediscovering deterministic geometry, camera projection, and long-horizon identity conservation, while failing on exact compositional edits. Conversely, purely symbolic programmatic synthesis hits an unbreakable budget ceiling $B + c' \lt \Theta_{\text{org}}(R)$ on real-world photography and video.
+        </p>
+        <p>
+          This leads directly to the most principled evolutionary path for modern visual generation and world models: <strong>neither pure pixel-space modeling nor purely symbolic programmatic authoring, but a hierarchical neuro-symbolic hybrid representation</strong>:
+        </p>
+        <ul>
+          <li>
+            <strong>Upper Layer (Structural Skeleton):</strong> A compact, editable explicit representation $a$—encoding 3D geometry, camera trajectories, kinematic/physical constraints, object identities, and layout scripts—executed by a lightweight formal engine $S_{\text{core}}$ to anchor low-$K_U$ macroscopic logic, geometric fidelity, and long-horizon spatio-temporal consistency.
+          </li>
+          <li>
+            <strong>Lower Layer (Organic Flesh):</strong> A high-capacity neural latent space and generative prior $M_\theta$ (such as latent diffusion, flow-matching video models, or neural renderers) conditioned on the rendered structural scaffold to synthesize high-entropy organic micro-textures, photorealistic illumination, and stochastic dynamics beyond the symbolic budget $B$.
+          </li>
+        </ul>
+
+        <figure class="blog-figure">
+          <svg viewBox="0 0 740 280" role="img" aria-label="Hierarchical neuro-symbolic visual generation architecture combining upper structural skeleton and lower neural generative prior">
+            <defs>
+              <marker id="arrow-h-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+              <marker id="arrow-w-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-warm)" />
+              </marker>
+            </defs>
+
+            <!-- Input -->
+            <rect x="14" y="102" width="102" height="64" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.5" />
+            <text x="65" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Prompt p</text>
+            <text x="65" y="146" text-anchor="middle" font-size="10" fill="var(--svg-muted)">+ User Controls</text>
+
+            <!-- Split Arrows -->
+            <path d="M 116 122 L 146 122 L 146 68 L 168 68" fill="none" stroke="var(--svg-accent)" stroke-width="1.7" marker-end="url(#arrow-h-en)" />
+            <path d="M 116 146 L 146 146 L 146 204 L 168 204" fill="none" stroke="var(--svg-warm)" stroke-width="1.7" marker-end="url(#arrow-w-en)" />
+
+            <!-- Upper Tier: Structural Skeleton -->
+            <rect x="174" y="18" width="404" height="104" rx="8" fill="var(--svg-box-accent)" stroke="var(--svg-accent)" stroke-width="1.6" />
+            <text x="188" y="39" font-size="10.6" font-weight="750" fill="var(--svg-accent)">UPPER LAYER · STRUCTURAL SKELETON (Low K_U · Editable)</text>
+
+            <rect x="188" y="52" width="174" height="56" rx="6" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.2" />
+            <text x="275" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">Explicit Program a</text>
+            <text x="275" y="90" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">3D geometry · Camera path</text>
+            <text x="275" y="102" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">Physics · Layout · Identity</text>
+
+            <line x1="362" y1="80" x2="390" y2="80" stroke="var(--svg-accent)" stroke-width="1.6" marker-end="url(#arrow-h-en)" />
+
+            <rect x="396" y="52" width="168" height="56" rx="6" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.2" />
+            <text x="480" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">Formal Engine S_core</text>
+            <text x="480" y="90" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">Coarse render / Depth /</text>
+            <text x="480" y="102" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">Warped conditioning guide</text>
+
+            <!-- Vertical Conditioning Bridge (label placed cleanly to LEFT of arrow) -->
+            <line x1="480" y1="122" x2="480" y2="152" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#arrow-h-en)" />
+            <text x="470" y="142" text-anchor="end" font-size="9.8" font-weight="600" fill="var(--svg-accent)">Structural guide S_core(a, r_S)</text>
+
+            <!-- Lower Tier: Organic Flesh -->
+            <rect x="174" y="158" width="404" height="96" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-warm)" stroke-width="1.6" />
+            <text x="188" y="179" font-size="10.6" font-weight="750" fill="var(--svg-warm)">LOWER LAYER · ORGANIC FLESH (High Entropy · Realism)</text>
+
+            <rect x="188" y="192" width="376" height="48" rx="6" fill="var(--svg-box)" stroke="var(--svg-warm)" stroke-width="1.2" />
+            <text x="376" y="213" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">Generative Neural Prior M_θ (Diffusion / Flow Matching)</text>
+            <text x="376" y="229" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Synthesizes organic textures, lighting &amp; micro-dynamics beyond B</text>
+
+            <!-- Output -->
+            <line x1="578" y1="206" x2="610" y2="156" stroke="var(--svg-warm)" stroke-width="1.8" marker-end="url(#arrow-w-en)" />
+            <rect x="616" y="100" width="110" height="72" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.6" />
+            <text x="671" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Visual World</text>
+            <text x="671" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-accent)">Output x</text>
+            <text x="671" y="160" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Exact + Realistic</text>
+
+            <text x="370" y="272" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">Hybrid Equation: x = M_θ( S_core(a, r_S), p, z ) — separating macroscopic program bits from organic neural priors.</text>
+          </svg>
+          <figcaption>
+            <strong>Figure 3.</strong> The hierarchical neuro-symbolic paradigm. An explicit structural program $a$ rendered by $S_{\text{core}}$ locks down macroscopic geometry, camera trajectories, and physical constraints; a neural generative prior $M_\theta$ fills in high-entropy organic detail beyond the symbolic budget $B$.
+          </figcaption>
+        </figure>
+
+        <p>
+          Formally, this hybrid pipeline writes visual synthesis as a conditional neural refinement over a compact programmatic scaffold:
+        </p>
+        $$x = M_\theta\!\Big(S_{\text{core}}(a, r_S),\; p,\; z\Big),$$
+        <p>
+          yielding a clean algorithmic complexity decomposition:
+        </p>
+        $$K_U(x \mid M_\theta, S_{\text{core}}) \;\le\; \underbrace{K_U(a)}_{\text{explicit macro-structure}} \;+\; \underbrace{K_U(p, z \mid a)}_{\text{residual organic stochasticity}} \;+\; c.$$
+        <p>
+          Each component now operates strictly inside its optimal regime:
+        </p>
+        <ul>
+          <li>
+            <strong>Bit allocation by complexity density:</strong> Low-entropy, high-precision macroscopic variables (3D pose, camera motion, physics rules, layout, text) are allocated explicitly to $a$, achieving near-optimal $O(\log R)$ compression, $O(1)$ editability, and zero geometric drift.
+          </li>
+          <li>
+            <strong>Organic realism without blowing up $B$:</strong> High-entropy empirical micro-textures and lighting nuances are absorbed seamlessly by the learned prior $M_\theta$, bypassing Corollary 1's reachability barrier in $O(1)$ neural passes.
+          </li>
+          <li>
+            <strong>Unified test-time compute:</strong> At inference time, compute splits naturally between <em>symbolic search</em> (agent planning to refine $a^*$) and <em>probabilistic latent refinement</em> (conditional sampling/guidance in $M_\theta$ to reconcile the structural evidence with the natural visual manifold).
+          </li>
+        </ul>
+        <p>
+          Seen through the lens of Kolmogorov complexity, the apparent tension between "code-to-visual" and "neural rendering" resolves completely. Neither replaces the other: <strong>symbolic programs compress the structured laws of a scene down toward its Kolmogorov lower bound, while neural priors supply the empirical complexity of the organic world.</strong> Unifying both layers into a single hierarchical architecture is the mathematical blueprint for next-generation image, video, and embodied world models.
+        </p>
+
+        <h2 id="en-sec-6">6. Citation &amp; References <a class="heading-anchor" href="#en-sec-6">#</a></h2>
+        <p>Please cite this post as:</p>
+        <blockquote>
+          <p>Ye, Xi and Gemini Neon. "Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective." <em>Xi'Log</em> (Dec 2026). https://xiye20.github.io/blog/posts/kolmogorov-complexity-visual-generation/</p>
+        </blockquote>
+        <div class="bibtex-wrap">
+          <button type="button" class="copy-code-btn" data-copy-target="bibtex-en">Copy</button>
+          <pre><code id="bibtex-en">@article{ye2026kolmogorov,
+  title   = {Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective},
+  author  = {Ye, Xi and {Gemini Neon}},
+  journal = {xiye20.github.io},
+  year    = {2026},
+  month   = {December},
+  url     = "https://xiye20.github.io/blog/posts/kolmogorov-complexity-visual-generation/"
+}</code></pre>
+        </div>
+
+        <h3>References</h3>
+        <ol class="references-list">
+          <li><span class="ref-num">[1]</span> A. N. Kolmogorov. "Three approaches to the quantitative definition of information." <em>Problems of Information Transmission</em>, 1(1):1–7, 1965.</li>
+          <li><span class="ref-num">[2]</span> R. J. Solomonoff. "A formal theory of inductive inference. Part I &amp; II." <em>Information and Control</em>, 7(1–2), 1964.</li>
+          <li><span class="ref-num">[3]</span> G. J. Chaitin. "On the length of programs for computing finite binary sequences." <em>Journal of the ACM</em>, 13(4):547–569, 1966.</li>
+          <li><span class="ref-num">[4]</span> M. Li and P. Vitányi. <em>An Introduction to Kolmogorov Complexity and Its Applications</em> (4th ed.). Springer, 2019.</li>
+          <li><span class="ref-num">[5]</span> C. H. Bennett. "Logical Depth and Physical Complexity." In <em>The Universal Turing Machine: A Half-Century Survey</em>, pp. 227–257, 1988.</li>
+          <li><span class="ref-num">[6]</span> J. Rissanen. "Modeling by shortest data description." <em>Automatica</em>, 14(5):465–471, 1978.</li>
+          <li><span class="ref-num">[7]</span> C. E. Shannon. "A mathematical theory of communication." <em>Bell System Technical Journal</em>, 27(3):379–423, 1948.</li>
+          <li><span class="ref-num">[8]</span> I. Goodfellow et al. "Generative Adversarial Nets." <em>NeurIPS</em>, 2014.</li>
+          <li><span class="ref-num">[9]</span> J. Ho, A. Jain, and P. Abbeel. "Denoising Diffusion Probabilistic Models." <em>NeurIPS</em>, 2020.</li>
+          <li><span class="ref-num">[10]</span> R. Rombach et al. "High-Resolution Image Synthesis with Latent Diffusion Models." <em>CVPR</em>, 2022.</li>
+          <li><span class="ref-num">[11]</span> Y. Lipman et al. "Flow Matching for Generative Modeling." <em>ICLR</em>, 2023.</li>
+        </ol>
+      </div>
+
+      <footer class="post-footer">
+        <div class="post-tags">
+          <span class="tag-chip">Kolmogorov Complexity</span>
+          <span class="tag-chip">Generative Models</span>
+          <span class="tag-chip">Code-to-Visual</span>
+          <span class="tag-chip">World Models</span>
+          <span class="tag-chip">Neuro-Symbolic AI</span>
+        </div>
+        <div class="post-nav-links">
+          <a href="../../index.html" data-keep-lang>← All Posts</a>
+          <a href="../../../index.html">Xi Ye's Homepage →</a>
+        </div>
+      </footer>
+    </article>
+
+    <!-- =========================================================
+         CHINESE VERSION
+         ========================================================= -->
+    <article data-lang="zh">
+      <header class="post-header">
+        <h1 class="post-title">程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的形式化分析</h1>
+        <p class="post-subtitle">形式化上下界、信息瓶颈与分层神经符号混合架构的必然性</p>
+        <div class="post-meta-bar">
+          <div class="post-meta">
+            <span>日期：2026 年 12 月 20 日</span>
+            <span class="sep">|</span>
+            <span>预计阅读时间：14 分钟</span>
+            <span class="sep">|</span>
+            <span>作者：Xi Ye and Gemini Neon</span>
+          </div>
+          <div class="lang-switch" role="group" aria-label="文章语言切换">
+            <button type="button" class="lang-btn is-active" data-set-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文版</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="toc">
+        <details open>
+          <summary>目录</summary>
+          <div class="toc-inner">
+            <ul>
+              <li><a href="#zh-sec-1">1. 当代视觉内容生成的两条核心范式</a></li>
+              <li><a href="#zh-sec-2">2. 算法信息论与柯尔莫哥洛夫复杂度</a></li>
+              <li>
+                <a href="#zh-sec-3">3. 两条生成路径的形式化复杂度分析</a>
+                <ul>
+                  <li><a href="#zh-sec-3-1">3.1 路径一：端到端神经视觉生成</a></li>
+                  <li><a href="#zh-sec-3-2">3.2 路径二：程序化代码渲染与智能体操控</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#zh-sec-4">4. 形式化对比：有机世界复杂度上限 vs. 结构化世界下限</a>
+                <ul>
+                  <li><a href="#zh-sec-4-1">4.1 前者如何突破有机世界的交互预算复杂度上限</a></li>
+                  <li><a href="#zh-sec-4-2">4.2 后者如何逼近结构化世界的柯尔莫哥洛夫下限</a></li>
+                  <li><a href="#zh-sec-4-3">4.3 优劣势总结与学习理论层面的关键修正</a></li>
+                </ul>
+              </li>
+              <li><a href="#zh-sec-5">5. 必然归宿：分层神经符号混合表征与世界模型</a></li>
+              <li><a href="#zh-sec-6">6. 引用与参考文献</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="post-content">
+        <p>
+          当前的图像与视频内容生成正分化为两条截然不同的技术路线。
+          一侧是以扩散模型（Diffusion）、流匹配（Flow Matching）和 GAN 为代表的<strong>端到端神经生成范式</strong>，将自然语言提示与随机噪声直接映射为逼真的像素矩阵或视频张量；
+          另一侧则是<strong>程序化生成范式（Code-to-Visual）</strong>，由人类创作者或前沿多模态大模型智能体（Agent）将高层语义需求编译为可执行代码、矢量描述、3D 场景脚本或专业软件操作序列，再由确定性渲染引擎输出视觉结果。
+        </p>
+        <p>
+          业内关于两条路线的争论常停留在经验直觉层面：神经生成画面逼真，却常在精确几何、文字排版、计数与局部编辑上失守；程序化渲染精准可控、逻辑严密，面对真实自然场景却总带着难以消除的“CG 合成感”。
+          本文将借助<strong>柯尔莫哥洛夫复杂度</strong>（$K_U$）构建一套统一的形式化分析框架。
+          严谨的数学推导表明，两条路径的能力边界并非偶然的工程短板，而是算法信息论下的必然对偶——这一结论直接指明了<strong>分层神经符号混合架构</strong>是未来图像与视频世界模型最合理的演化方向。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>符号</th>
+                <th>形式化含义</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$U$</td>
+                <td>固定的前缀无歧义通用图灵机（标准参考编程语言）。</td>
+              </tr>
+              <tr>
+                <td>$K_U(x),\, K_U(x \mid y)$</td>
+                <td>对象 $x$ 的前缀柯尔莫哥洛夫复杂度，及给定辅助信息 $y$ 下的条件复杂度。</td>
+              </tr>
+              <tr>
+                <td>$p,\, x$</td>
+                <td>自然语言输入提示词 $p$，以及生成的视觉内容（图像或视频）$x \in \mathcal{I}_R$。</td>
+              </tr>
+              <tr>
+                <td>$R$</td>
+                <td>时空像素分辨率（图像为 $W \times H$；视频为 $T \times W \times H$）。</td>
+              </tr>
+              <tr>
+                <td>$M,\, z$</td>
+                <td>训练完成的神经生成模型权重 $M$，及潜空间随机噪声 $z \in \mathcal{Z}$（或伪随机种子 $s$）。</td>
+              </tr>
+              <tr>
+                <td>$A,\, S_{\text{core}}$</td>
+                <td>创作智能体 $A$（人类或前沿 LLM Agent），及实际调用的最小图形/物理渲染内核 $S_{\text{core}}$。</td>
+              </tr>
+              <tr>
+                <td>$a,\, a^*,\, B$</td>
+                <td>操作序列/代码脚本 $a$、剔除废步后的最小等价工程表示 $a^*$，以及前缀码比特预算 $B$。</td>
+              </tr>
+              <tr>
+                <td>$E,\, r_S$</td>
+                <td>导入的外部资产 $E$（真实照片贴图、3D 扫描模型、HDRI）及渲染器随机种子 $r_S$。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="zh-sec-1">1. 当代视觉内容生成的两条核心范式 <a class="heading-anchor" href="#zh-sec-1">#</a></h2>
+        <p>
+          给定自然语言描述 $p$，记 $\mathcal{V}_R(p) \subseteq \mathcal{I}_R$ 为在分辨率 $R$ 下在语义与真实度上均严格满足 $p$ 的合法视觉内容集合。生成目标 $x \in \mathcal{V}_R(p)$ 的主流方法可分为两条结构迥异的路径：
+        </p>
+        <ul>
+          <li>
+            <strong>路径一：端到端神经视觉生成（$\text{提示词} \xrightarrow{M,\, z} \text{像素}$）</strong>
+            基于海量真实图文/视频数据训练出的巨型神经网络 $M$（Diffusion、Flow Matching 或 GAN），输入提示词 $p$ 与随机潜变量 $z$，在常数步前向推理内直接输出像素或视频张量 $x_1 = M(p, z)$。世界知识、物体纹理与隐式渲染规律高度纠缠地分布在数十亿乃至上百亿参数中。
+          </li>
+          <li>
+            <strong>路径二：程序化代码与智能体渲染（$\text{提示词} \xrightarrow{A} \text{代码/操作} \xrightarrow{S} \text{像素}$）</strong>
+            由人类或前沿多模态智能体 $A$ 逐步操控传统渲染或编辑软件 $S$（如 Blender、Three.js、Manim、SVG/HTML、CAD 或 Photoshop），生成显式的符号脚本或分层工程文件 $a$，最终由确定性渲染引擎执行 $x_2 = S(a, E, r_S)$ 输出结果。
+          </li>
+        </ul>
+        <p>
+          为了不混淆“视觉真实感”“表征紧致度”与“计算代价”，我们需要引入不依赖概率分布与特定硬件的算法信息度量工具。
+        </p>
+
+        <h2 id="zh-sec-2">2. 算法信息论与柯尔莫哥洛夫复杂度 <a class="heading-anchor" href="#zh-sec-2">#</a></h2>
+        <p>
+          与依赖概率分布、度量信源平均不确定性的香农熵不同，<strong>柯尔莫哥洛夫复杂度</strong>（由 Solomonoff、Kolmogorov 和 Chaitin 独立提出）直接衡量<strong>单个具体对象</strong> $x \in \{0, 1\}^*$ 的固有信息量：能够精确输出 $x$ 并停机的最短自定界计算机程序的长度。
+        </p>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">定义 1</span> 前缀柯尔莫哥洛夫复杂度</div>
+          <p>
+            固定一台前缀无歧义通用图灵机 $U$，任意有限二进制串 $x$ 的<strong>柯尔莫哥洛夫复杂度</strong>定义为：
+          </p>
+          $$K_U(x) := \min \{ |q| : U(q) = x \},$$
+          <p>
+            给定辅助信息 $y$ 时的<strong>条件复杂度</strong>定义为 $K_U(x \mid y) := \min \{ |q| : U(q, y) = x \}$。
+          </p>
+        </div>
+
+        <p>
+          直观来看，重复 $10{,}000$ 次的 <code>01</code> 串复杂度极低（$K_U \approx \log_2 n + O(1)$）；抛硬币生成的完全随机串不可压缩（$K_U(x) \ge |x|$）；而圆周率 $\pi$ 的前百万位虽看似随机，但因为存在极短计算公式，其 $K_U$ 实际非常小。本文后续推导依赖以下四条核心性质：
+        </p>
+        <ol>
+          <li>
+            <strong>不变性定理与“有限对象陷阱”：</strong>
+            任意两台通用图灵机 $U, V$ 测出的复杂度最多相差与 $x$ 无关的常数：$|K_U(x) - K_V(x)| \le c_{U,V}$。但在处理仅有几 MB 的有限图片时，若将 $10\text{ GB}$ 的大模型 $M$ 写死进参考机器 $V$，这个“常数” $c_{U,V} \ge K_U(M)$ 比图片本身大数千倍，本质上是把模型信息量藏进了度量尺子。因此，讨论有限视觉对象时必须严格区分无条件 $K_U(x)$ 与条件复杂度 $K_U(x \mid M)$。
+          </li>
+          <li>
+            <strong>不可计算性与上半可计算性：</strong>
+            不存在通用算法对任意 $x$ 精确算出 $K_U(x)$（等价于图灵停机问题）。但 $K_U(x)$ 具有<strong>上半可计算性</strong>：任何能无损还原 $x$ 的合法程序（总长 $= |\text{解码器/引擎}| + |\text{编码数据}|$）都构成有效上界；不断取最小值可单调逼近真值 $u_1 \ge u_2 \ge \dots \ge K_U(x)$，但永远无法证明当前上界已触底。
+          </li>
+          <li>
+            <strong>算法数据处理不等式（信息不增原理）：</strong>
+            对任意可计算确定性函数 $f$，恒有
+            $$K_U(f(p)) \le K_U(p) + K_U(f) + c.$$
+            算法信息绝不能无中生有；若输出满足 $K_U(x) \gg K_U(p)$，多出的比特必然来自庞大的映射 $K_U(f)$ 或外部随机源。
+          </li>
+          <li>
+            <strong>贝内特逻辑深度（Logical Depth）：</strong>
+            $K_U(x)$ 只衡量<strong>程序长度</strong>而非<strong>运行时间</strong>。逻辑深度衡量“近最短程序输出 $x$ 所需的计算步数”，用以区分<strong>有组织的物理复杂性</strong>（短程序 + 长计算，如光线追踪或流体模拟）与<strong>纯粹的随机杂乱</strong>（长程序 + 直接打印）。
+          </li>
+        </ol>
+
+        <h2 id="zh-sec-3">3. 两条生成路径的形式化复杂度分析 <a class="heading-anchor" href="#zh-sec-3">#</a></h2>
+        <p>
+          将两条路径抽象为严格的形式化计算图，可以一眼看清二者在信息流拓扑与复杂度分解上的本质分歧。
+        </p>
+
+        <figure class="blog-figure">
+          <svg viewBox="0 0 740 310" role="img" aria-label="两条视觉生成路径的形式化计算图对比">
+            <defs>
+              <marker id="arrow-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-stroke-strong)" />
+              </marker>
+              <marker id="arrow-accent-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+            </defs>
+
+            <!-- 路径一 -->
+            <text x="16" y="24" font-size="12.5" font-weight="700" fill="var(--svg-text)">路径一：端到端神经视觉生成（单阶段黑盒）</text>
+            <text x="452" y="24" font-size="11" fill="var(--svg-muted)">世界先验与像素渲染高度纠缠于 M 中</text>
+
+            <rect x="16" y="42" width="110" height="44" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <text x="71" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">提示词 p</text>
+            <text x="71" y="77" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">约 10² 比特</text>
+
+            <rect x="16" y="96" width="110" height="40" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <text x="71" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">噪声 z / 种子 s</text>
+            <text x="71" y="128" text-anchor="middle" font-size="10" fill="var(--svg-muted)">64 bit 或高熵噪声</text>
+
+            <line x1="126" y1="64" x2="200" y2="82" stroke="var(--svg-stroke-strong)" stroke-width="1.5" marker-end="url(#arrow-zh)" />
+            <line x1="126" y1="116" x2="200" y2="98" stroke="var(--svg-stroke-strong)" stroke-width="1.5" marker-end="url(#arrow-zh)" />
+
+            <rect x="206" y="48" width="275" height="84" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-warm)" stroke-width="1.6" />
+            <text x="343" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">巨型静态模型权重 M</text>
+            <text x="343" y="93" text-anchor="middle" font-size="11" fill="var(--svg-warm)">K_U(M) ~ 10¹⁰–10¹¹ 比特（GB 级）</text>
+            <text x="343" y="114" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">无窄符号通道 · 像素/潜空间并行注入纹理</text>
+
+            <line x1="481" y1="90" x2="578" y2="90" stroke="var(--svg-stroke-strong)" stroke-width="1.6" marker-end="url(#arrow-zh)" />
+            <text x="530" y="81" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">O(1) 步推理</text>
+
+            <rect x="584" y="56" width="140" height="68" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.5" />
+            <text x="654" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">输出 x₁</text>
+            <text x="654" y="101" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">稠密像素/视频</text>
+            <text x="654" y="115" text-anchor="middle" font-size="10" fill="var(--svg-muted)">单图约 10⁵–10⁷ 比特</text>
+
+            <!-- 分隔线 -->
+            <line x1="16" y1="156" x2="724" y2="156" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="5 5" />
+
+            <!-- 路径二 -->
+            <text x="16" y="179" font-size="12.5" font-weight="700" fill="var(--svg-text)">路径二：智能体 + 传统渲染内核（两阶段解耦）</text>
+            <text x="452" y="179" font-size="11" fill="var(--svg-accent)">产出 a* 后，重放阶段可彻底丢弃智能体 A</text>
+
+            <rect x="12" y="192" width="276" height="106" rx="8" fill="none" stroke="var(--svg-muted)" stroke-width="1.2" stroke-dasharray="4 4" />
+            <text x="150" y="290" text-anchor="middle" font-size="10" fill="var(--svg-muted)">创作/搜索阶段（重放还原时不再需要）</text>
+
+            <rect x="22" y="208" width="84" height="58" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <text x="64" y="233" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">提示词 p</text>
+            <text x="64" y="249" text-anchor="middle" font-size="10" fill="var(--svg-muted)">+ 任务约束</text>
+
+            <line x1="106" y1="237" x2="132" y2="237" stroke="var(--svg-stroke-strong)" stroke-width="1.5" marker-end="url(#arrow-zh)" />
+
+            <rect x="138" y="204" width="138" height="66" rx="7" fill="var(--svg-box-alt)" stroke="var(--svg-stroke-strong)" stroke-width="1.4" />
+            <text x="207" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">智能体 A</text>
+            <text x="207" y="244" text-anchor="middle" font-size="10" fill="var(--svg-muted)">前沿 LLM 或人类大脑</text>
+            <text x="207" y="259" text-anchor="middle" font-size="10" fill="var(--svg-warm)">K_U(A) ≫ K_U(M)</text>
+
+            <line x1="276" y1="237" x2="318" y2="237" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#arrow-accent-zh)" />
+            <rect x="324" y="204" width="108" height="66" rx="7" fill="var(--svg-box-accent)" stroke="var(--svg-accent)" stroke-width="1.7" />
+            <text x="378" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">代码/工程 a*</text>
+            <text x="378" y="244" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">预算 |a*| ≤ B</text>
+            <text x="378" y="259" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">窄信息瓶颈</text>
+
+            <line x1="432" y1="237" x2="458" y2="237" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#arrow-accent-zh)" />
+            <rect x="464" y="204" width="114" height="66" rx="7" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.5" />
+            <text x="521" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">内核 S_core</text>
+            <text x="521" y="243" text-anchor="middle" font-size="10" fill="var(--svg-accent)">10⁴–10⁶ 比特</text>
+            <text x="521" y="258" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">（可选素材 E, r_S）</text>
+
+            <line x1="578" y1="237" x2="604" y2="237" stroke="var(--svg-stroke-strong)" stroke-width="1.6" marker-end="url(#arrow-zh)" />
+            <rect x="610" y="204" width="114" height="66" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.5" />
+            <text x="667" y="228" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">输出 x₂</text>
+            <text x="667" y="246" text-anchor="middle" font-size="10" fill="var(--svg-muted)">O(log R) 放缩</text>
+            <text x="667" y="260" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">（当 E = ∅）</text>
+          </svg>
+          <figcaption>
+            <strong>图 1.</strong> 两条视觉生成路径的形式化计算图。路径一将经验世界先验与像素渲染高度纠缠在巨型参数 $M$ 内部；路径二通过显式中间程序 $a^*$ 将昂贵的智能搜索（$A$）与极简的形式渲染内核（$S_{\text{core}}$）彻底解耦。
+          </figcaption>
+        </figure>
+
+        <h3 id="zh-sec-3-1">3.1 路径一：端到端神经视觉生成 <a class="heading-anchor" href="#zh-sec-3-1">#</a></h3>
+        <p>
+          对于 $x_1 = M(p, z)$，在通用图灵机 $U$ 上至少存在两种完全合法的无损还原程序：（1）打包模型权重 $M$、提示词 $p$ 和随机源 $z$ 重新推理；（2）完全不管其生成历史，直接打包通用无损解压器（如 PNG、无损 WebP、FFV1）与压缩文件 $\text{Compress}(x_1)$。因为 $K_U(x_1)$ 是<strong>全世界所有能输出 $x_1$ 的程序中的最短长度</strong>，必然同时小于等于两者，从而得到双分支上界：
+        </p>
+        $$K_U(x_1) \le \min\Big( K_U(M) + K_U(p) + K_U(z),\; |\text{Compress}(x_1)| \Big) + c.$$
+        <p>
+          为什么必须在 $\min$ 中保留 $|\text{Compress}(x_1)|$？代入真实量级便一目了然：
+        </p>
+        <ul>
+          <li>
+            <strong>单样本场景：</strong> 主流文生图/视频大模型权重 $|M| \sim 10^{10}\text{–}10^{11}$ 比特（数 GB 至数十 GB），而单张 $1024 \times 1024$ 图像的无损 PNG 仅约 $1\text{ MB}$（$8 \times 10^6$ 比特）。此时生成路径上界极度宽松，起紧致约束作用的是右侧的 $|\text{Compress}(x_1)|$。
+          </li>
+          <li>
+            <strong>大批量摊销场景：</strong> 若用同一个 $M$ 配合短 $64$ 位种子 $s_i$ 生成 $N = 10^5$ 张图片，$K_U(M)$ 仅支付一次并摊薄为 $K_U(M)/N \to 0$，生成路径总长将反杀逐张无损压缩之和——这正是“生成模型本质上是数据分布压缩器”的算法信息论解释。
+          </li>
+          <li>
+            <strong>输出 $x_1$ 包含的信息比输入 $p$ 多吗？</strong> 在标准无条件意义下，绝大多数情况下 $K_U(x_1) \gg K_U(p)$（往往相差 $3\text{–}5$ 个数量级）。这并未违反信息不增原理：$p$ 充当低比特的<strong>检索索引</strong>，从庞大的先验知识库 $M$ 中提取并组合海量视觉细节，而 $z$ 负责打破自然语言的高度欠约束。一旦将模型 $M$ 作为已知条件，条件复杂度立即收缩为
+            $$K_U(x_1 \mid M) \le K_U(p) + K_U(z) + c,$$
+            使用 $64$-bit 伪随机种子时最多仅比 $p$ 多出几十比特，而注入真随机高维噪声时仍可引入可观的新增熵。
+          </li>
+        </ul>
+
+        <h3 id="zh-sec-3-2">3.2 路径二：程序化代码渲染与智能体操控 <a class="heading-anchor" href="#zh-sec-3-2">#</a></h3>
+        <p>
+          路径二在结构上分为两阶段。在<strong>创作阶段</strong>，智能体 $A$ 与软件 $S$ 构成闭环视觉反馈（边画边看、不断修正），产生原始操作轨迹 $a_{\text{raw}}$。但关键在于，一旦创作完成，<strong>重放阶段完全不再需要闭环反馈与智能体 $A$</strong>：剔除撤销步骤和被完全遮挡的废笔触后，得到最小等价工程/脚本 $a^*$，由实际调用的最小图形/物理内核 $S_{\text{core}}$ 开环确定性执行：$x_2 = S_{\text{core}}(a^*, E, r_S)$。
+        </p>
+        <p>
+          因此，路径二拥有<strong>三条</strong>无条件复杂度上界：
+        </p>
+        $$\begin{aligned}
+          K_U(x_2) &\le K_U(A) + K_U(S) + K_U(E) + K_U(p) + K_U(r_A) + K_U(r_S) + c && \text{（端到端智能体重放）} \\
+          K_U(x_2) &\le K_U(S_{\text{core}}) + K_U(a^*) + K_U(E) + K_U(r_S) + c && \text{（脱钩重放上界）} \\
+          K_U(x_2) &\le |\text{Compress}(x_2)| + c && \text{（直接像素压缩）}
+        \end{aligned}$$
+        <p>
+          第二条<strong>脱钩重放上界</strong>是整场对比的转折点：尽管 $K_U(A)$（万亿参数大模型或人类大脑）甚至比 $K_U(M)$ 更庞大，但<strong>编译出 $a^*$ 后即可彻底丢弃 $A$</strong>，仅保留极简的数学与光学渲染内核 $S_{\text{core}}$（贝塞尔光栅化、图层混合、光线追踪方程，约 $10^4\text{–}10^6$ 比特，比 $M$ 小 $4\text{–}6$ 个数量级）。
+        </p>
+        <p>
+          路径二内部依据 $a^*$ 与 $E$ 的形态分化为两种截然不同的状态：
+        </p>
+        <ul>
+          <li>
+            <strong>形态 A（程序化 / 矢量 / 3D 脚本，$E = \emptyset$，$a^*$ 精简）：</strong>
+            典型代表是 LLM Agent 编写 SVG、HTML、Manim 或 Blender 代码。若渲染种子确定（$K_U(r_S) = O(1)$），$K_U(x_2)$ 可远小于 PNG 文件体积；即便将分辨率 $R$ 放大 $100$ 倍，也仅需修改脚本中的宽高整数，复杂度仅增长 $O(\log R)$。
+          </li>
+          <li>
+            <strong>形态 B（重度手绘厚涂 / 照片拼贴，海量 $a^*$ 或真实照片素材 $E$）：</strong>
+            当人类画师耗时数十小时绘制数万条高熵笔触，或导入真实扫描素材 $E$ 时，$K_U(a^*) + K_U(E)$ 膨胀至像素压缩同量级甚至更高；且由于反复覆写遮盖，原始创作轨迹往往伴随剧烈的信息耗散：$K_U(a_{\text{raw}}) \gg K_U(x_2)$。
+          </li>
+        </ul>
+
+        <h2 id="zh-sec-4">4. 形式化对比：有机世界复杂度上限 vs. 结构化世界下限 <a class="heading-anchor" href="#zh-sec-4">#</a></h2>
+        <p>
+          为严格论证两条路径的互补性，我们形式化刻画分辨率 $R$ 下的两类视觉世界，并比较两条路径的可达输出集：$\mathcal{R}_1(p) := \{ M(p, z) : z \in \mathcal{Z} \}$ 与无外部照片素材（$E = \emptyset$）、短渲染种子（$K_U(r_S) = O(1)$）、前缀码动作预算为 $B$ 的路径二可达集 $\mathcal{R}_2(B) := \{ S_{\text{core}}(a, r_S) : |a| \le B \}$。
+        </p>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">定义 2</span> 有机世界与结构化世界的形式化划分</div>
+          <ul>
+            <li>
+              <strong>有机世界目标集 $\mathcal{V}_R^{\text{org}}(p)$：</strong> 富含非解析经验微细节的真实自然界摄影与视频（皮肤毛孔、不对称皱纹、杂乱植被、风化表面）。相对于任意精简解析图形内核 $S_{\text{core}}$，其中任意真实样本都满足高复杂度门槛 $\Theta_{\text{org}}(R)$（常规视觉尺度下通常在 $10^5\text{–}10^7$ 比特量级）：
+              $$\forall x \in \mathcal{V}_R^{\text{org}}(p),\quad K_U(x \mid S_{\text{core}}) \ge \Theta_{\text{org}}(R).$$
+              <em>（该定义排除了低 $K_U$ 的 Perlin 噪声等伪随机程序化纹理，聚焦高经验熵的真实自然界对象。）</em>
+            </li>
+            <li>
+              <strong>结构化世界目标族 $\mathcal{X}_{\text{struct}}$：</strong> 由精确几何、排版、符号规则或解析光学生成的同场景不同分辨率序列 $\{x^{(R)}\}$，满足 $x^{(R)} = S_{\text{core}}(a^*, R)$（场景程序 $a^*$ 不随分辨率 $R$ 增长），其真实柯尔莫哥洛夫复杂度至多呈对数增长：
+              $$K_U(x^{(R)}) \le K_U(S_{\text{core}}) + K_U(a^*) + \log_2 R + c = O(\log R) + C_{\text{scene}}.$$
+            </li>
+          </ul>
+        </div>
+
+        <h3 id="zh-sec-4-1">4.1 前者如何突破有机世界的交互预算复杂度上限 <a class="heading-anchor" href="#zh-sec-4-1">#</a></h3>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">引理 1 与推论 1</span> 动作通道信息瓶颈与有机世界不可达性</div>
+          <p>
+            对路径二在无外部照片资产（$E = \emptyset$）且动作预算 $|a| \le B$ 下生成的任意输出 $x_2 \in \mathcal{R}_2(B)$，存在与 $B$ 无关的微小常数 $c'$ 使得：
+          </p>
+          $$\sup_{x_2 \in \mathcal{R}_2(B)} K_U(x_2 \mid S_{\text{core}}) \le B + c'.$$
+          <p>
+            由此推论，只要真实有机图像的经验复杂度门槛超过交互预算（$\Theta_{\text{org}}(R) \gt B + c'$），路径二便绝对无法抵达有机世界目标集：
+          </p>
+          $$\mathcal{R}_2(B) \cap \mathcal{V}_R^{\text{org}}(p) = \emptyset.$$
+          <p>
+            <em>证明：</em> 反证法。若存在 $x \in \mathcal{R}_2(B) \cap \mathcal{V}_R^{\text{org}}(p)$，则同时有 $B + c' \ge K_U(x \mid S_{\text{core}}) \ge \Theta_{\text{org}}(R) \gt B + c'$，矛盾。$\blacksquare$
+          </p>
+        </div>
+
+        <p>
+          引理 1 揭示了一条冷酷的数学铁律：无论智能体 $A$ 多么聪明，所有不能由固定内核 $S_{\text{core}}$ 推导出的新细节，都必须一比特一比特挤过宽度为 $B$ 的窄通道 $a$。若 LLM Agent 输出 $2{,}000$ 个 token 的软件指令（压缩后 $\lesssim 10^4$ 比特），其渲染结果相对于内核的复杂度就被死死锁在 $10^4 + c'$ 比特以内——在视觉上直接表现为“过于规整、缺乏有机微纹理的 CG 感”。
+        </p>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">命题 1</span> 神经视觉生成突破在线交互预算上限</div>
+          <p>
+            路径一绕开了窄符号通道 $B$，借助离线预训练积累的庞大经验先验 $K_U(M \mid S_{\text{core}}) \gg \Theta_{\text{org}}(R) \gt B + c'$ 直接在稠密像素/潜空间并行注入高熵细节，从而突破路径二的预算上限：
+          </p>
+          $$\sup_{x_1 \in \mathcal{R}_1(p)} K_U(x_1 \mid S_{\text{core}}) \;\ge\; \Theta_{\text{org}}(R) \;\gt\; B + c' \;\ge\; \sup_{x_2 \in \mathcal{R}_2(B)} K_U(x_2 \mid S_{\text{core}}),$$
+          <p>
+            在 $O(1)$ 步前向推理内即可实现 $\mathcal{R}_1(p) \cap \mathcal{V}_R^{\text{org}}(p) \neq \emptyset$（并未违反信息守恒，而是以离线参数空间 $K_U(M)$ 置换了在线交互预算 $B$）。
+          </p>
+        </div>
+
+        <p>
+          <strong>为何真实自然图像与视频难以由简短程序从零合成？</strong> 尽管底层物理定律 $S_{\text{physics}}$（麦克斯韦方程、流体力学等）本身的 $K_U$ 很短，但存在两道不可逾越的物理与计算鸿沟：（1）<strong>高熵偶然初值与边界条件</strong>——真实画面编码了宇宙与生物界几十亿年混沌演化沉淀下来的偶然状态（某张面孔独有的皱纹、墙面风化裂痕），无法由简短规则推导；（2）<strong>天文级的逻辑深度（计算不可约性）</strong>——即便湍流、布料褶皱等微观规则简短，正向模拟出真实视频的计算步数也大到完全不可行。
+        </p>
+        <p>
+          即便是常被当作反例的好莱坞写实特效（VFX / Unreal Engine / Houdini），也恰恰印证了我们的公式 $L_2 = |S_{\text{core}}| + |a| + |E|$：电影工业实现肉眼难辨真假的写实效果，靠的绝非紧凑的纯程序化描述，而是同时大幅抬高了 $|a|$（数百名艺术家耗时数月精雕细琢）与 $|E|$（大规模导入 Megascans 实拍扫描贴图、LiDAR、真人动捕与 HDRI——本质上是直接从现实世界采样搬运高熵经验信息）。
+        </p>
+
+        <h3 id="zh-sec-4-2">4.2 后者如何逼近结构化世界的柯尔莫哥洛夫下限 <a class="heading-anchor" href="#zh-sec-4-2">#</a></h3>
+        <p>
+          由定义 1，对任意对象 $x$，$K_U(x)$ 是所有合法无损描述/程序长度的<strong>理论下限</strong>（$|P| \ge K_U(x)$）。定义任意表示 $P$ 距离该下限的<strong>描述冗余度</strong>为 $\Delta_U(P, x) := |P| - K_U(x) \ge 0$。
+        </p>
+
+        <div class="formal-box">
+          <div class="formal-box-title"><span class="box-label">命题 2</span> 程序化显式表征逼近结构化世界的柯尔莫哥洛夫下限</div>
+          <p>
+            设目标为结构化图像族 $x^{(R)} = S_{\text{core}}(a^*, R) \in \mathcal{X}_{\text{struct}}$。若强推理智能体 $A$ 在图灵完备脚本接口上将 $p$ 逆向编译为等价程序 $\hat{a}$（编码次优度 $\varepsilon := |\hat{a}| - K_U(x^{(R)} \mid S_{\text{core}}, R) \ge 0$），则路径二输出的显式程序 $P_2 = (S_{\text{core}}, \hat{a}, R)$ 总长为：
+          </p>
+          $$L_2(x^{(R)}) := |S_{\text{core}}| + |\hat{a}| + \log_2 R + c,$$
+          <p>
+            它满足：（1）给定 $(S_{\text{core}}, R)$ 时，条件冗余度仅为 $L_2(x^{(R)} \mid S_{\text{core}}, R) - K_U(x^{(R)} \mid S_{\text{core}}, R) = \varepsilon + O(1)$；（2）在高分辨率 $R$ 足够大或跨 $N$ 张结构化场景摊销 $|S_{\text{core}}|$ 时，形成严格分层不等式：
+          </p>
+          $$K_U(x^{(R)}) \;\le\; L_2(x^{(R)}) = O(\log R) + C_2 \;\ll\; \min\Big( L_1^{\text{pix}}(x^{(R)}),\; L_1^{\text{gen}}(x^{(R)}) \Big).$$
+        </div>
+
+        <p>
+          反观路径一，在结构化世界上两端皆不占优：其模型生成描述 $L_1^{\text{gen}} = |M| + |p| + |z| \ge K_U(M) \sim 10^{10}$ 比特对单图带有天文数字级别的常数冗余（且常因缺少符号引擎导致文字/几何误差或引入神经高频噪点，使 $K_U(x_1) \gg K_U(x^{(R)})$）；退回无损像素压缩 $L_1^{\text{pix}} = |\text{Compress}(x^{(R)})|$ 时，面对连续渐变、抗锯齿与 3D 折射光影，其长度通常随分辨率呈多项式增长（典型为 $\Omega(\sqrt{R})$ 至 $\Omega(R)$），远逊于路径二的 $O(\log R)$。
+        </p>
+
+        <figure class="blog-figure">
+          <svg viewBox="0 0 740 315" role="img" aria-label="结构化世界与有机世界中复杂度和描述长度随分辨率变化的对比图">
+            <!-- 左图：结构化世界 -->
+            <text x="182" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">A. 结构化世界 (X_struct)</text>
+            <rect x="44" y="34" width="295" height="225" rx="4" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.2" />
+
+            <line x1="44" y1="88" x2="339" y2="88" stroke="var(--svg-grid)" stroke-width="1" />
+            <line x1="44" y1="145" x2="339" y2="145" stroke="var(--svg-grid)" stroke-width="1" />
+            <line x1="44" y1="202" x2="339" y2="202" stroke="var(--svg-grid)" stroke-width="1" />
+
+            <text x="16" y="146" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)" transform="rotate(-90 16 146)">描述长度 / 复杂度（对数比特）</text>
+            <text x="192" y="280" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">分辨率 R = W × H（对数尺度） →</text>
+
+            <line x1="52" y1="54" x2="330" y2="54" stroke="var(--svg-warm)" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="326" y="48" text-anchor="end" font-size="10" font-weight="600" fill="var(--svg-warm)">L₁ᵍᵉⁿ ≈ K_U(M) (~10¹⁰)</text>
+
+            <path d="M 55 215 Q 160 175, 330 92" fill="none" stroke="var(--svg-stroke-strong)" stroke-width="2.1" />
+            <text x="328" y="111" text-anchor="end" font-size="10" font-weight="600" fill="var(--svg-stroke-strong)">像素压缩 L₁ᵖⁱˣ = |Compress(x)|</text>
+
+            <path d="M 55 196 Q 190 189, 330 183" fill="none" stroke="var(--svg-accent)" stroke-width="2.4" />
+            <text x="326" y="176" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--svg-accent)">路径二 L₂ = O(log R) + C₂</text>
+
+            <path d="M 55 224 Q 190 218, 330 212" fill="none" stroke="var(--svg-text)" stroke-width="1.8" stroke-dasharray="3 3" />
+            <text x="326" y="230" text-anchor="end" font-size="10" font-weight="600" fill="var(--svg-text)">柯尔莫哥洛夫下限 K_U(x⁽ᴿ⁾)</text>
+
+            <line x1="255" y1="186" x2="255" y2="215" stroke="var(--svg-accent)" stroke-width="1.2" />
+            <text x="249" y="204" text-anchor="end" font-size="9.5" fill="var(--svg-accent)">极小冗余 ε</text>
+
+            <!-- 右图：有机世界 -->
+            <text x="556" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">B. 有机世界 (V_Rᵒʳᵍ)</text>
+            <rect x="408" y="34" width="295" height="225" rx="4" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.2" />
+
+            <line x1="408" y1="88" x2="703" y2="88" stroke="var(--svg-grid)" stroke-width="1" />
+            <line x1="408" y1="145" x2="703" y2="145" stroke="var(--svg-grid)" stroke-width="1" />
+            <line x1="408" y1="202" x2="703" y2="202" stroke="var(--svg-grid)" stroke-width="1" />
+
+            <rect x="409" y="196" width="293" height="62" fill="var(--svg-box-accent)" opacity="0.65" />
+            <line x1="409" y1="196" x2="702" y2="196" stroke="var(--svg-accent)" stroke-width="2.2" stroke-dasharray="6 3" />
+            <text x="418" y="214" font-size="10" font-weight="700" fill="var(--svg-accent)">路径二预算上限：B + c' (E = ∅)</text>
+            <text x="556" y="242" text-anchor="middle" font-size="10" fill="var(--svg-muted)">路径二可达区间 R₂(B)</text>
+
+            <path d="M 418 166 Q 555 148, 694 102" fill="none" stroke="var(--svg-warm)" stroke-width="2.4" />
+            <text x="692" y="92" text-anchor="end" font-size="10.2" font-weight="700" fill="var(--svg-warm)">有机复杂度门槛 Θ_org(R)</text>
+
+            <text x="526" y="56" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-text)">路径一可达区域 R₁(p)</text>
+            <text x="526" y="71" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">由巨量先验 K_U(M) ≫ Θ_org(R) 支撑</text>
+
+            <line x1="572" y1="143" x2="572" y2="194" stroke="var(--svg-warm)" stroke-width="1.4" stroke-dasharray="2 2" />
+            <text x="580" y="173" font-size="9.8" font-weight="600" fill="var(--svg-warm)">R₂(B) ∩ V_Rᵒʳᵍ = ∅</text>
+
+            <text x="556" y="280" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">分辨率 R = W × H（对数尺度） →</text>
+
+            <text x="370" y="304" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">核心对偶：路径二在结构化世界紧贴 O(log R) 下限；路径一在有机世界突破预算天花板 B。</text>
+          </svg>
+          <figcaption>
+            <strong>图 2.</strong> 复杂度与描述长度随分辨率 $R$ 演化的对偶图景。<em>左图：</em>在结构化世界中，程序化表征 $L_2$ 仅随分辨率对数增长，紧贴柯尔莫哥洛夫下限 $K_U(x^{(R)})$；<em>右图：</em>在真实有机世界中，经验复杂度门槛 $\Theta_{\text{org}}(R)$ 远高于路径二的动作预算上限 $B + c'$，必须借助路径一的高容量先验 $M$ 才能跨越。
+          </figcaption>
+        </figure>
+
+        <h3 id="zh-sec-4-3">4.3 优劣势总结与学习理论层面的关键修正 <a class="heading-anchor" href="#zh-sec-4-3">#</a></h3>
+        <p>
+          下表从复杂度视角系统对比两条路径的核心特征与优劣势：
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>路径一：端到端神经生成 ($M$)</th>
+                <th>路径二：智能体 ($A$) + 传统渲染内核 ($S$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>核心计算结构</strong></td>
+                <td>单阶段黑盒映射：$x_1 = M(p, z)$</td>
+                <td>两阶段解耦：$A \to a^*$，再 $x_2 = S_{\text{core}}(a^*, E, r_S)$</td>
+              </tr>
+              <tr>
+                <td><strong>先验与渲染机制</strong></td>
+                <td>高度纠缠在巨量权重 $M$（$10^{10}+$ bit）中</td>
+                <td>彻底解耦：巨量先验 $A$ 可丢弃，保留极简内核 $S_{\text{core}}$（$10^4\text{–}10^6$ bit）</td>
+              </tr>
+              <tr>
+                <td><strong>单样本典型 $K_U(x)$</strong></td>
+                <td>接近图像极限无损压缩（$10^5\text{–}10^7$ bit）</td>
+                <td><strong>代码/3D 模式：</strong>极低（$O(\log R) + C_2$）<br /><strong>厚涂/照片拼贴：</strong>高（$K_U(a^*) + K_U(E)$）</td>
+              </tr>
+              <tr>
+                <td><strong>分辨率放缩 ($R \uparrow$)</strong></td>
+                <td>随新合成像素高频细节显著增长</td>
+                <td>程序化/矢量/3D 模式下仅对数增长 $O(\log R)$</td>
+              </tr>
+              <tr>
+                <td><strong>主要信息瓶颈</strong></td>
+                <td>符号精确性、精准计数与复杂组合约束</td>
+                <td>窄操作通道 $B$ 锁死有机微纹理上限</td>
+              </tr>
+              <tr>
+                <td><strong>资源权衡机制</strong></td>
+                <td><strong>空间换时间：</strong>巨量 $K_U(M)$ 换 $O(1)$ 步快速采样</td>
+                <td><strong>搜索与逻辑深度换简洁：</strong>$A$ 寻找短 $a^*$，$S_{\text{core}}$ 物理计算展开</td>
+              </tr>
+              <tr>
+                <td><strong>大批量摊销 ($N \to \infty$)</strong></td>
+                <td>均摊成本 $\to K_U(p_i) + K_U(s_i)$</td>
+                <td>保留 $A$：$\to K_U(p_i) + K_U(r_{A,i})$；仅重放：$\to K_U(a^*_i)$</td>
+              </tr>
+              <tr>
+                <td><strong>局部精确编辑 $K_U(x' \mid x)$</strong></td>
+                <td>较高（需重调庞大 $M$，易引发非目标区域漂移）</td>
+                <td>极低：$K_U(x'_2 \mid a^*, S_{\text{core}}) = O(1)$（改参数重渲染）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formal-box is-remark">
+          <div class="formal-box-title"><span class="box-label">关键修正</span> 为什么直接拟合显式程序或创作表征并非普适最优解？</div>
+          <p>
+            由命题 2 可以自然引出一个表征学习层面的设想：既然人类编写的代码、矢量层级或分层工程文件在结构化场景下远比原始像素紧致，且更贴近对象的内在生成规律，直接训练模型去拟合这类显式创作表征，是否会系统性地优于在像素空间建模？这一思路在结构化领域确实优势显著，但从理论与工程角度审视，仍受限于四项根本约束：
+          </p>
+          <ol>
+            <li>
+              <strong>“好拟合的紧致表征” $\neq$ 字面意义上的 $K_U$ 极限下界：</strong> 真正达到 $K_U(x)$ 极限的最短程序 $p^*$ 本身是极致不可压缩、算法随机且零冗余的（如同 <code>.7z</code> 压缩流）——错 1 比特即彻底崩毁，反而是神经网络最难拟合的对象。模块化代码与场景图之所以优异，是因为它们在消除像素渲染冗余的同时，保留了<strong>可读、平滑、因果解耦的“良性结构冗余”</strong>。
+            </li>
+            <li>
+              <strong>自由手绘轨迹 $\neq$ 紧致符号代码：</strong> 矢量图与 3D 脚本固然紧凑，但写实厚涂画作的原始笔触记录包含大量草稿试错、撤销与覆写遮盖所带来的信息耗散（$K_U(a_{\text{raw}}) \gg K_U(x)$），其冗余度往往高于最终像素。
+            </li>
+            <li>
+              <strong>规范对称性（多对一非唯一性）与离散脆弱性：</strong> 同一张图对应无数种等价代码或笔触顺序，纯表征空间交叉熵监督容易误罚等价解法（常需结合像素空间的渲染闭环或强化学习）；同时代码空间错一个负号或括号就会导致整帧崩溃。
+            </li>
+            <li>
+              <strong>数据稀缺与逆图形学病态性：</strong> 互联网上有万亿级像素/视频，却极缺干净的 $(\text{提示词}, \text{工程代码})$ 配对数据，且从成品像素反推干净程序（Inverse Graphics）高度病态。
+            </li>
+          </ol>
+        </div>
+
+        <h2 id="zh-sec-5">5. 必然归宿：分层神经符号混合表征与世界模型 <a class="heading-anchor" href="#zh-sec-5">#</a></h2>
+        <p>
+          上述形式化分析同时排除了两种极端：纯像素拟合浪费海量容量去死记确定性的几何投影、字体光栅化与长程物体一致性，且难以支持精确局部编辑；而纯粹的显式程序化构建又在真实有机图像与视频面前撞上不可逾越的预算壁垒 $B + c' \lt \Theta_{\text{org}}(R)$。
+        </p>
+        <p>
+          这也顺理成章地指向了当前视觉生成与世界模型最合理的演化方向——<strong>既非纯像素空间拟合，也非纯显式符号编码，而是“分层神经符号混合表征”</strong>：
+        </p>
+        <ul>
+          <li>
+            <strong>上层（结构骨架）：</strong> 用紧凑、可编辑的显式表征 $a$（3D 几何、相机轨迹、物理约束、布局脚本、物体身份标识）配合轻量级形式内核 $S_{\text{core}}$，锁定低 $K_U$ 的宏观逻辑、几何精度与长程时空一致性；
+          </li>
+          <li>
+            <strong>下层（有机血肉）：</strong> 用高容量的神经潜空间与生成先验 $M_\theta$（如 Latent Diffusion、视频流匹配模型或神经渲染器），以结构化骨架为条件，拟合和补全突破预算 $B$ 的高熵有机纹理、真实光影与随机微观动态。
+          </li>
+        </ul>
+
+        <figure class="blog-figure">
+          <svg viewBox="0 0 740 280" role="img" aria-label="分层神经符号混合视觉生成架构图：上层结构骨架与下层有机血肉协同">
+            <defs>
+              <marker id="arrow-h-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+              <marker id="arrow-w-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-warm)" />
+              </marker>
+            </defs>
+
+            <rect x="14" y="102" width="102" height="64" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.5" />
+            <text x="65" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">提示词 p</text>
+            <text x="65" y="146" text-anchor="middle" font-size="10" fill="var(--svg-muted)">+ 用户控制信号</text>
+
+            <path d="M 116 122 L 146 122 L 146 68 L 168 68" fill="none" stroke="var(--svg-accent)" stroke-width="1.7" marker-end="url(#arrow-h-zh)" />
+            <path d="M 116 146 L 146 146 L 146 204 L 168 204" fill="none" stroke="var(--svg-warm)" stroke-width="1.7" marker-end="url(#arrow-w-zh)" />
+
+            <!-- 上层 -->
+            <rect x="174" y="18" width="404" height="104" rx="8" fill="var(--svg-box-accent)" stroke="var(--svg-accent)" stroke-width="1.6" />
+            <text x="188" y="39" font-size="10.8" font-weight="750" fill="var(--svg-accent)">上层 · 结构骨架（低 K_U · 可编辑 · 宏观逻辑一致）</text>
+
+            <rect x="188" y="52" width="174" height="56" rx="6" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.2" />
+            <text x="275" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">紧凑显式表征 a</text>
+            <text x="275" y="90" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">3D 几何 · 相机轨迹</text>
+            <text x="275" y="102" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">物理约束 · 布局脚本</text>
+
+            <line x1="362" y1="80" x2="390" y2="80" stroke="var(--svg-accent)" stroke-width="1.6" marker-end="url(#arrow-h-zh)" />
+
+            <rect x="396" y="52" width="168" height="56" rx="6" fill="var(--svg-box)" stroke="var(--svg-accent)" stroke-width="1.2" />
+            <text x="480" y="73" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">形式渲染内核 S_core</text>
+            <text x="480" y="90" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">几何投影 / 深度重投影 /</text>
+            <text x="480" y="102" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">结构引导条件帧</text>
+
+            <line x1="480" y1="122" x2="480" y2="152" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#arrow-h-zh)" />
+            <text x="470" y="142" text-anchor="end" font-size="9.8" font-weight="600" fill="var(--svg-accent)">显式结构条件 S_core(a, r_S)</text>
+
+            <!-- 下层 -->
+            <rect x="174" y="158" width="404" height="96" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-warm)" stroke-width="1.6" />
+            <text x="188" y="179" font-size="10.8" font-weight="750" fill="var(--svg-warm)">下层 · 有机血肉（高熵先验 · 真实纹理与自然光影）</text>
+
+            <rect x="188" y="192" width="376" height="48" rx="6" fill="var(--svg-box)" stroke="var(--svg-warm)" stroke-width="1.2" />
+            <text x="376" y="213" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--svg-text)">高容量神经生成先验 M_θ（潜空间扩散 / 流匹配 / 神经渲染）</text>
+            <text x="376" y="229" text-anchor="middle" font-size="9.6" fill="var(--svg-muted)">在结构骨架之上补全突破预算 B 的有机微观纹理与真实光影动态</text>
+
+            <line x1="578" y1="206" x2="610" y2="156" stroke="var(--svg-warm)" stroke-width="1.8" marker-end="url(#arrow-w-zh)" />
+            <rect x="616" y="100" width="110" height="72" rx="7" fill="var(--svg-box)" stroke="var(--svg-stroke-strong)" stroke-width="1.6" />
+            <text x="671" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">视觉世界输出</text>
+            <text x="671" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-accent)">图像 / 视频 x</text>
+            <text x="671" y="160" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">精准可控 + 逼真</text>
+
+            <text x="370" y="272" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">混合形式化方程：x = M_θ( S_core(a, r_S), p, z ) —— 宏观程序比特与微观神经先验按复杂度分层协同。</text>
+          </svg>
+          <figcaption>
+            <strong>图 3.</strong> 分层神经符号混合架构。上层由紧凑显式程序 $a$ 与形式内核 $S_{\text{core}}$ 锚定宏观几何、相机运动与物理约束；下层由神经生成先验 $M_\theta$ 补全突破符号预算 $B$ 的高熵有机纹理与真实光影。
+          </figcaption>
+        </figure>
+
+        <p>
+          形式化地，混合架构将视觉生成写为基于程序化结构骨架的条件神经精修：
+        </p>
+        $$x = M_\theta\!\Big(S_{\text{core}}(a, r_S),\; p,\; z\Big),$$
+        <p>
+          其算法复杂度自然分解为两个正交的层次：
+        </p>
+        $$K_U(x \mid M_\theta, S_{\text{core}}) \;\le\; \underbrace{K_U(a)}_{\text{显式宏观结构比特}} \;+\; \underbrace{K_U(p, z \mid a)}_{\text{残差有机随机细节}} \;+\; c.$$
+        <p>
+          这一架构使每一类组件都精准落在自身最优的复杂度区间内：
+        </p>
+        <ul>
+          <li>
+            <strong>按复杂度密度精准分配比特：</strong> 低熵、高精度的宏观控制量（3D 几何、相机轨迹、物理律、文字布局）交由显式程序 $a$ 承载，获得 $O(\log R)$ 的紧致压缩、$O(1)$ 的可编辑性与严格的长程一致性。
+          </li>
+          <li>
+            <strong>无须撑爆预算 $B$ 即可拥抱有机真实：</strong> 高熵经验纹理、次表面散射光照与自然微动态交由神经先验 $M_\theta$ 在 $O(1)$ 步内并行补全，绕开推论 1 的不可达壁垒。
+          </li>
+          <li>
+            <strong>统一的测试时算力（Test-Time Compute）分配：</strong> 推理算力可自然拆分为上层的<strong>符号规划搜索</strong>（优化更简洁准确的 $a^*$）与下层的<strong>概率潜空间条件精修</strong>（使神经生成流形与结构化证据严格对齐）。
+          </li>
+        </ul>
+        <p>
+          站在柯尔莫哥洛夫复杂度的制高点回望，“程序化渲染”与“神经视觉生成”从未是零和博弈。<strong>符号程序负责把结构化世界的规律压缩至逼近其柯尔莫哥洛夫下限，而神经先验负责承载有机世界的高熵经验复杂性。</strong> 将二者有机统一为分层神经符号混合架构，正是下一代图像、视频与具身世界模型最坚实的数学蓝图。
+        </p>
+
+        <h2 id="zh-sec-6">6. 引用与参考文献 <a class="heading-anchor" href="#zh-sec-6">#</a></h2>
+        <p>如需引用本文，请使用以下格式：</p>
+        <blockquote>
+          <p>Ye, Xi and Gemini Neon. "Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective." <em>Xi'Log</em> (2026 年 12 月). https://xiye20.github.io/blog/posts/kolmogorov-complexity-visual-generation/</p>
+        </blockquote>
+        <div class="bibtex-wrap">
+          <button type="button" class="copy-code-btn" data-copy-target="bibtex-zh">复制</button>
+          <pre><code id="bibtex-zh">@article{ye2026kolmogorov,
+  title   = {Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective},
+  author  = {Ye, Xi and {Gemini Neon}},
+  journal = {xiye20.github.io},
+  year    = {2026},
+  month   = {December},
+  url     = "https://xiye20.github.io/blog/posts/kolmogorov-complexity-visual-generation/"
+}</code></pre>
+        </div>
+
+        <h3>参考文献</h3>
+        <ol class="references-list">
+          <li><span class="ref-num">[1]</span> A. N. Kolmogorov. "Three approaches to the quantitative definition of information." <em>Problems of Information Transmission</em>, 1(1):1–7, 1965.</li>
+          <li><span class="ref-num">[2]</span> R. J. Solomonoff. "A formal theory of inductive inference. Part I &amp; II." <em>Information and Control</em>, 7(1–2), 1964.</li>
+          <li><span class="ref-num">[3]</span> G. J. Chaitin. "On the length of programs for computing finite binary sequences." <em>Journal of the ACM</em>, 13(4):547–569, 1966.</li>
+          <li><span class="ref-num">[4]</span> M. Li and P. Vitányi. <em>An Introduction to Kolmogorov Complexity and Its Applications</em> (4th ed.). Springer, 2019.</li>
+          <li><span class="ref-num">[5]</span> C. H. Bennett. "Logical Depth and Physical Complexity." In <em>The Universal Turing Machine: A Half-Century Survey</em>, pp. 227–257, 1988.</li>
+          <li><span class="ref-num">[6]</span> J. Rissanen. "Modeling by shortest data description." <em>Automatica</em>, 14(5):465–471, 1978.</li>
+          <li><span class="ref-num">[7]</span> C. E. Shannon. "A mathematical theory of communication." <em>Bell System Technical Journal</em>, 27(3):379–423, 1948.</li>
+          <li><span class="ref-num">[8]</span> I. Goodfellow et al. "Generative Adversarial Nets." <em>NeurIPS</em>, 2014.</li>
+          <li><span class="ref-num">[9]</span> J. Ho, A. Jain, and P. Abbeel. "Denoising Diffusion Probabilistic Models." <em>NeurIPS</em>, 2020.</li>
+          <li><span class="ref-num">[10]</span> R. Rombach et al. "High-Resolution Image Synthesis with Latent Diffusion Models." <em>CVPR</em>, 2022.</li>
+          <li><span class="ref-num">[11]</span> Y. Lipman et al. "Flow Matching for Generative Modeling." <em>ICLR</em>, 2023.</li>
+        </ol>
+      </div>
+
+      <footer class="post-footer">
+        <div class="post-tags">
+          <span class="tag-chip">柯尔莫哥洛夫复杂度</span>
+          <span class="tag-chip">生成式模型</span>
+          <span class="tag-chip">程序化渲染</span>
+          <span class="tag-chip">世界模型</span>
+          <span class="tag-chip">神经符号架构</span>
+        </div>
+        <div class="post-nav-links">
+          <a href="../../index.html" data-keep-lang>← 返回文章列表</a>
+          <a href="../../../index.html">返回个人主页 →</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © 2026 <a href="../../../index.html">Xi Ye</a> ·
+      <span data-lang="en">Layout inspired by <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
+      <span data-lang="zh">排版风格致敬 <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
+    </p>
+  </footer>
+
+  <button type="button" id="top-link" class="top-link" aria-label="Go to top" title="Back to top">
+    <svg viewBox="0 0 12 6" width="12" height="6" fill="currentColor" aria-hidden="true">
+      <path d="M12 6H0l6-6z"></path>
+    </svg>
+  </button>
+
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/auto-render.min.js"></script>
+  <script src="../../js/blog.js?v=20261220"></script>
+</body>
+</html>

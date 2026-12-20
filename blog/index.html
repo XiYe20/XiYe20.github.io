@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xi'Log — Research Notes by Xi Ye</title>
+  <meta name="description" content="Technical essays and formal research notes by Xi Ye on generative models, world models, algorithmic information theory, and embodied AI." />
+  <link rel="stylesheet" href="css/blog.css?v=20261220" />
+</head>
+<body class="list" data-title-en="Xi'Log — Research Notes by Xi Ye" data-title-zh="Xi'Log — 叶曦的技术博客">
+  <header class="site-nav-header">
+    <nav class="nav-inner" aria-label="Blog navigation">
+      <div class="logo-group">
+        <a class="site-logo" href="index.html" data-keep-lang>Xi<span>'</span>Log</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <ul class="nav-menu">
+          <li>
+            <a href="../index.html">
+              <span data-lang="en">Homepage</span>
+              <span data-lang="zh">个人主页</span>
+            </a>
+          </li>
+          <li>
+            <a class="active" href="index.html" data-keep-lang>
+              <span data-lang="en">Posts</span>
+              <span data-lang="zh">文章</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=Woehn70AAAAJ" target="_blank" rel="noopener">Scholar</a>
+          </li>
+          <li>
+            <a href="https://github.com/XiYe20" target="_blank" rel="noopener">GitHub</a>
+          </li>
+        </ul>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="home-info">
+      <div data-lang="en">
+        <h1>Research Notes &amp; Essays</h1>
+        <p>
+          Hi, this is Xi Ye. I document technical analyses, mathematical foundations, and open research thoughts
+          on generative models, video world models, representation learning, and embodied AI.
+        </p>
+        <div class="home-info-links">
+          <a href="../index.html">← Back to Xi Ye's Homepage</a>
+          <a href="https://scholar.google.com/citations?user=Woehn70AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://github.com/XiYe20" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div data-lang="zh">
+        <h1>研究笔记与技术随笔</h1>
+        <p>
+          你好，我是叶曦（Xi Ye）。这里记录我在生成式模型、视频世界模型、表征学习与具身智能方向上的形式化思考与技术笔记。
+        </p>
+        <div class="home-info-links">
+          <a href="../index.html">← 返回个人主页</a>
+          <a href="https://scholar.google.com/citations?user=Woehn70AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://github.com/XiYe20" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Blog posts">
+      <article class="post-entry">
+        <div data-lang="en">
+          <header class="entry-header">
+            <h2>
+              <a href="posts/kolmogorov-complexity-visual-generation/index.html" data-keep-lang>
+                Code-to-Visual vs. Neural Synthesis: A Kolmogorov Complexity Perspective
+              </a>
+            </h2>
+            <p class="entry-subtitle">Formal Bounds, Information Bottlenecks, and the Case for Hybrid Neuro-Symbolic Visual Generation</p>
+          </header>
+          <p class="entry-content">
+            Two distinct paradigms now compete in image and video generation: end-to-end neural synthesis (diffusion, flow matching, GANs) and programmatic code-to-visual pipelines (agents driving renderers, vector graphics, or editing engines). Through formal Kolmogorov complexity bounds, we prove that neural models break through the bounded-budget complexity ceiling required by the organic world, while programmatic pipelines approach the Kolmogorov lower bound of the structured world—demonstrating why hierarchical neuro-symbolic architectures are the inevitable convergence for visual world models.
+          </p>
+          <footer class="entry-footer">
+            <span>Date: December 20, 2026 &nbsp;|&nbsp; Estimated Reading Time: 14 min &nbsp;|&nbsp; Authors: Xi Ye and Gemini Neon</span>
+            <div class="entry-tags">
+              <span class="tag-chip">Kolmogorov Complexity</span>
+              <span class="tag-chip">Generative Models</span>
+              <span class="tag-chip">World Models</span>
+              <span class="tag-chip">Neuro-Symbolic AI</span>
+            </div>
+          </footer>
+          <a class="entry-read-link" href="posts/kolmogorov-complexity-visual-generation/index.html" data-keep-lang>Read full essay →</a>
+        </div>
+
+        <div data-lang="zh">
+          <header class="entry-header">
+            <h2>
+              <a href="posts/kolmogorov-complexity-visual-generation/index.html" data-keep-lang>
+                程序化渲染与神经视觉生成：柯尔莫哥洛夫复杂度视角下的形式化分析
+              </a>
+            </h2>
+            <p class="entry-subtitle">形式化上下界、信息瓶颈与分层神经符号混合架构的必然性</p>
+          </header>
+          <p class="entry-content">
+            当前图像与视频生成正沿着两条截然不同的范式演进：以扩散模型、流匹配和 GAN 为代表的端到端神经生成，以及由智能体驱动渲染引擎、代码或编辑软件的程序化生成。本文从柯尔莫哥洛夫复杂度的形式化上下界出发，严格论证神经生成如何突破有机世界的交互预算复杂度上限、程序化路径如何逼近结构化世界的柯尔莫哥洛夫下限，并由此推导出分层神经符号混合表征为何是未来视觉生成与世界模型的必然归宿。
+          </p>
+          <footer class="entry-footer">
+            <span>日期：2026 年 12 月 20 日 &nbsp;|&nbsp; 预计阅读时间：14 分钟 &nbsp;|&nbsp; 作者：Xi Ye and Gemini Neon</span>
+            <div class="entry-tags">
+              <span class="tag-chip">柯尔莫哥洛夫复杂度</span>
+              <span class="tag-chip">生成式模型</span>
+              <span class="tag-chip">世界模型</span>
+              <span class="tag-chip">神经符号架构</span>
+            </div>
+          </footer>
+          <a class="entry-read-link" href="posts/kolmogorov-complexity-visual-generation/index.html" data-keep-lang>阅读全文 →</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © 2026 <a href="../index.html">Xi Ye</a> ·
+      <span data-lang="en">Layout inspired by <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
+      <span data-lang="zh">排版风格致敬 <a href="https://lilianweng.github.io/" target="_blank" rel="noopener">Lil'Log</a> (PaperMod)</span>
+    </p>
+  </footer>
+
+  <script src="js/blog.js?v=20261220"></script>
+</body>
+</html>
