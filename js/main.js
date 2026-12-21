@@ -49,3 +49,31 @@ if (emailButton) {
     }
   });
 }
+
+const newsList = document.querySelector(".news-list[data-visible-items]");
+
+if (newsList) {
+  const visibleCount = Number.parseInt(newsList.dataset.visibleItems, 10) || 6;
+
+  const syncNewsListHeight = () => {
+    const items = newsList.querySelectorAll(":scope > li");
+    if (items.length <= visibleCount) {
+      newsList.style.maxHeight = "";
+      return;
+    }
+
+    const lastVisibleItem = items[visibleCount - 1];
+    const targetHeight = Math.ceil(lastVisibleItem.offsetTop + lastVisibleItem.offsetHeight);
+    newsList.style.maxHeight = `${targetHeight}px`;
+  };
+
+  syncNewsListHeight();
+  window.addEventListener("load", syncNewsListHeight);
+
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(syncNewsListHeight);
+    observer.observe(newsList);
+  } else {
+    window.addEventListener("resize", syncNewsListHeight);
+  }
+}

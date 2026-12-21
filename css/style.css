@@ -397,9 +397,39 @@ main > section {
 }
 
 .news-list {
-  padding: 0;
+  position: relative;
+  max-height: 20rem;
+  padding: 0 0.65rem 0 0;
   margin: 0;
   list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 100, 114, 0.28) transparent;
+}
+
+.news-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.news-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(11, 100, 114, 0.24);
+}
+
+.news-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 100, 114, 0.42);
+}
+
+.news-list:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .news-list li {
